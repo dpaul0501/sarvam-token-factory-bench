@@ -1,0 +1,53 @@
+{
+ "overhead": {
+  "sarvam-105b": 11,
+  "glm5.3-flash": 13,
+  "gemma4": 14,
+  "deepseekv4.1-flash-1017": 31,
+  "qwen38-27b": 53
+ },
+ "tokens": {
+  "english": {
+   "sarvam-105b": 27,
+   "glm5.3-flash": 27,
+   "gemma4": 27,
+   "deepseekv4.1-flash-1017": 27,
+   "qwen38-27b": 27
+  },
+  "hindi": {
+   "sarvam-105b": 36,
+   "glm5.3-flash": 118,
+   "gemma4": 36,
+   "deepseekv4.1-flash-1017": 77,
+   "qwen38-27b": 50
+  },
+  "hinglish": {
+   "sarvam-105b": 40,
+   "glm5.3-flash": 50,
+   "gemma4": 40,
+   "deepseekv4.1-flash-1017": 51,
+   "qwen38-27b": 49
+  },
+  "marathi": {
+   "sarvam-105b": 32,
+   "glm5.3-flash": 120,
+   "gemma4": 32,
+   "deepseekv4.1-flash-1017": 81,
+   "qwen38-27b": 60
+  },
+  "tamil": {
+   "sarvam-105b": 31,
+   "glm5.3-flash": 194,
+   "gemma4": 31,
+   "deepseekv4.1-flash-1017": 73,
+   "qwen38-27b": 67
+  }
+ },
+ "chars": {
+  "english": 145,
+  "hindi": 132,
+  "hinglish": 157,
+  "marathi": 132,
+  "tamil": 145
+ }
+}
