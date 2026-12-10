@@ -1,5 +1,9 @@
 # India's Cheapest Hindi Tokens
 
+*Sarvam serves Indic text cheaper than anyone else on its platform, and the
+advantage is inherited from Gemma rather than built — but serving is still the
+only route left to the compute and the data a training run needs.*
+
 On 16 November Sarvam opened Token Factory: its own 105-billion-parameter model
 served from Mumbai alongside GLM, DeepSeek, Gemma, Qwen and Kimi, all behind one
 OpenAI-compatible endpoint. The pricing page lists fourteen models. Eleven of
@@ -77,7 +81,10 @@ The cache is strictly prefix-keyed, which is what produces the spread. A
 hundred and twenty-eight random characters at the front of a prompt drop its
 cached share to zero on every model tested. The same characters at the end leave
 it at 0.97. Prefix matching runs left to right and stops at the first difference,
-so a prompt that varies early pays full price for everything after it.
+so a prompt that varies early pays full price for everything after it. Agent
+traffic with a long stable system prompt sits at the cheap end of that by
+construction. A retrieval pipeline that pastes fetched chunks above its
+instructions sits at the expensive end, and the fix is ordering, not spend.
 
 On identical prompts, `sarvam-105b` caches 99.7% where `glm5.3-flash` caches
 83.3%. Same hardware, same cache, same control plane. That 16-point difference is
@@ -93,7 +100,8 @@ they are emitted first.
 A median request on the Hindi triage set produced 2,692 characters of reasoning
 to classify a one-line support message. At `max_tokens=300` — the value most
 OpenAI-shaped clients carry by default — the budget is gone before the first
-visible character. The response arrives empty.
+visible character. The response arrives empty. Raising the budget to 2,000
+tokens is enough to clear the median reasoning block and get an answer back.
 
 Setting `reasoning_effort: "none"` takes median time to first visible token from
 2.02 seconds to 0.65, and makes the same weights the fastest configuration on
@@ -231,6 +239,16 @@ from 6%. Blended price per million paid tokens fell roughly 84% across 2026.
 A serving business on those terms is a volume business with a shrinking revenue
 share, built on licences its suppliers are revising. It can fund a model lab for
 a while. It cannot be the destination.
+
+Which makes the thesis testable on a schedule. The introductory rates on
+`sarvam-105b` expire at the end of 2026, so the first check is whether Indic
+pricing holds into 2027 without them — a serving business would let it drift
+toward the Gemma line. The second is whether a Sarvam model appears whose
+tokenizer is not Gemma's, since that is the point at which the Indic advantage
+stops being inherited. The third is a training run at a scale the serving fleet
+cannot absorb: the fabric is what inference never exercises, and nothing on
+Token Factory demonstrates it. If none of those has happened by the end of 2027,
+the consensus reading was right and this one was wrong.
 
 ---
 

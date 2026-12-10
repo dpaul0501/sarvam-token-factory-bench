@@ -73,6 +73,11 @@ figure{margin:2.4rem 0}
 .ftitle{font-family:var(--ui);font-size:.9375rem;font-weight:600;letter-spacing:-.005em;
   margin:0 0 .2rem}
 .fsub{font-family:var(--ui);font-size:.8125rem;color:var(--text-2);margin:0 0 1.1rem;line-height:1.45}
+.deck{font-family:var(--ui);font-size:.95rem;line-height:1.55;color:var(--text-2);
+  margin:.9rem 0 0;max-width:34rem}
+.fnote{font-family:var(--ui);font-size:.6875rem;line-height:1.45;color:var(--text-3);
+  border-top:1px solid var(--line);margin-top:.9rem;padding-top:.5rem;
+  letter-spacing:.01em}
 figcaption{font-family:var(--ui);font-size:.8125rem;line-height:1.5;color:var(--text-2);
   margin-top:.85rem}
 
@@ -140,6 +145,7 @@ svg{display:block;max-width:100%;height:auto}
   <div class="eyebrow">Indian AI infrastructure</div>
   <h1>India's Cheapest Hindi Tokens</h1>
   <p class="meta"><b>Debjyoti Paul</b> · December 2026 · 1,100 requests against Sarvam's Token Factory, <b>₹12.59</b></p>
+  <p class="deck">Sarvam serves Indic text cheaper than anyone else on its platform, and the advantage is inherited from Gemma rather than built &mdash; but serving is still the only route left to the compute and the data a training run needs.</p>
 </header>
 
 <p class="lede">On 16 November Sarvam opened Token Factory: its own 105-billion-parameter model served from Mumbai alongside GLM, DeepSeek, Gemma, Qwen and Kimi, all behind one OpenAI-compatible endpoint. The pricing page lists fourteen models. Eleven of them Sarvam did not train.</p>
@@ -188,8 +194,9 @@ svg{display:block;max-width:100%;height:auto}
     </div></div>
     <div class="axis"><span>0</span><span>50</span><span>100</span><span>150</span><span>194 tokens</span></div>
   </div>
+  <p class="fnote">sarvam-105b · gemma4 · qwen38-27b · deepseekv4.1-flash-1017 · glm5.3-flash  |  /v2/tokenize, 2026-12-09</p>
 </div>
-<figcaption>Gemma 4 returns counts identical to sarvam-105b on all five languages; Qwen 3.8 sits between Sarvam and DeepSeek.</figcaption>
+<figcaption>Tokens returned by each model&rsquo;s own tokenizer for one sentence per language. Measured 2026-12-09 via Sarvam Token Factory <code>/v2</code>. Source: SarvamBench.</figcaption>
 </figure>
 
 <p>English is 27 tokens on all five, which is the control: the method is counting tokenizer behaviour and not something else. Tamil on GLM-5.3 Flash is 194.</p>
@@ -243,13 +250,16 @@ svg{display:block;max-width:100%;height:auto}
     </div></div>
   </div>
   <div class="axis"><span>1×</span><span>2×</span><span>5×</span><span>10×</span><span>30×</span></div>
+  <p class="fnote">openai-python 2.36.0 · api.sarvam.ai/v2 · 1 concurrent request · 30 tasks × 3 reps · FX ₹90/$ · bar ends are modelled, not billed</p>
 </div>
-<figcaption>Percentile bootstrap over tasks, 10,000 resamples. The spread within each bar is wider than the gap between any two models.</figcaption>
+<figcaption><strong>Modelled.</strong> Cost recomputed from measured token counts under two cache counterfactuals; the bar ends are not billed amounts. Ratios to <code>sarvam-105b</code> reasoning-off, percentile bootstrap over 30 tasks, 10,000 resamples, 95% interval. Units: &#8377; per successful task. Source: SarvamBench estimates.</figcaption>
 </figure>
 
 <p>DeepSeek V4.1 Flash is the comparison that matters, because Sarvam prices its cached input at ₹0.25 per million and DeepSeek's is also ₹0.25. Holding the cached rate equal removes the tariff from the comparison and leaves the model. On cold traffic Sarvam is about a third cheaper per correct answer. On agent traffic with a long stable system prompt, four times.</p>
 
 <p>The spread between those columns is wider than the gap between any two models, so a single cost multiple for Token Factory is not a meaningful number without the workload attached.</p>
+
+<p>The cache is strictly prefix-keyed, which is what produces the spread. A hundred and twenty-eight random characters at the front of a prompt drop its cached share to zero on every model tested; the same characters at the end leave it at 0.97. Prefix matching runs left to right and stops at the first difference, so a prompt that varies early pays full price for everything after it. Agent traffic with a long stable system prompt sits at the cheap end of that by construction. A retrieval pipeline that pastes fetched chunks above its instructions sits at the expensive end, and the fix is ordering, not spend.</p>
 
 <figure class="wide">
 <div class="card">
@@ -275,8 +285,9 @@ svg{display:block;max-width:100%;height:auto}
     <text x="600" y="200" font-weight="600" font-variant-numeric="tabular-nums">97.1%</text>
   </g>
 </svg>
+  <p class="fnote">cache-bust probe: secrets.token_hex(64) at position 0 vs tail · 2026-12-09</p>
 </div>
-<figcaption>A prompt that varies early pays full price for everything after it. Agent traffic with a long stable system prompt sits at the top row; a RAG pipeline that puts retrieved chunks before its instructions sits at the middle one.</figcaption>
+<figcaption>Cached-token share as reported by the API, with 128 random hex characters placed at the head or the tail of an otherwise identical prompt. Three models, three repetitions each. Source: SarvamBench.</figcaption>
 </figure>
 
 <p>On identical prompts, <code>sarvam-105b</code> caches 99.7% where <code>glm5.3-flash</code> caches 83.3%. Same hardware, same cache, same control plane. That 16-point difference is serving engineering rather than pricing, and it is the only thing measured here that is.</p>
@@ -306,11 +317,12 @@ svg{display:block;max-width:100%;height:auto}
     <text x="0" y="178" fill="var(--s2)" font-weight="600">budget exhausted mid-reasoning · the answer is never reached · response is empty</text>
   </g>
 </svg>
+  <p class="fnote">max_tokens=300 · reasoning_effort default vs "none" · hindi triage subset · 2026-12-09</p>
 </div>
-<figcaption>A median request on this set produced 2,692 characters of reasoning to classify a one-line support message. Setting the budget to 2,000 fixes the truncation; turning reasoning off removes the cost.</figcaption>
+<figcaption>Reasoning characters per response, Hindi triage set, n=30 tasks &times; 3 repetitions. Budget shown is <code>max_tokens=300</code>. Units: tokens. Source: SarvamBench.</figcaption>
 </figure>
 
-<p>At <code>max_tokens=300</code> — the value most OpenAI-shaped clients carry by default — the budget is gone before the first visible character. The response arrives empty.</p>
+<p>At <code>max_tokens=300</code> — the value most OpenAI-shaped clients carry by default — the budget is gone before the first visible character. The response arrives empty. Raising the budget to 2,000 tokens is enough to clear the median reasoning block and get an answer back.</p>
 
 <figure class="wide">
 <div class="card">
@@ -333,7 +345,9 @@ svg{display:block;max-width:100%;height:auto}
     <span><i class="key" style="background:var(--s3)"></i>gemma4, glm5.3-flash, deepseek-v4.1</span>
     <span><i class="key" style="background:var(--s2)"></i>sarvam-105b, reasoning on</span>
   </div>
+  <p class="fnote">client outside India · 1 concurrent request · medians over 90 requests per arm · 2026-12-09</p>
 </div>
+<figcaption>Median time to first visible token, 30 tasks &times; 3 repetitions, 1 request at a time. Client outside India, so absolute values are not comparable to Sarvam&rsquo;s own published figures; only the paired within-run differences are. Units: seconds. Source: SarvamBench.</figcaption>
 </figure>
 
 <p>Setting <code>reasoning_effort: "none"</code> takes median time to first visible token from 2.02 seconds to 0.65, and makes the same weights the fastest configuration on the platform. It costs roughly a tenth as much. On these tasks it loses no accuracy.</p>
@@ -363,8 +377,9 @@ svg{display:block;max-width:100%;height:auto}
     <span><i class="key" style="background:var(--s2)"></i>sarvam-105b — Sarvam's own model</span>
     <span><i class="key" style="background:var(--s1)"></i>gemma4, glm5.2→5.3 — hosted</span>
   </div>
+  <p class="fnote">list prices GST-excl · 2026-08-15 via web.archive.org · 2026-12-09 read direct</p>
 </div>
-<figcaption>Cached input on sarvam-105b went from ₹10.98 to ₹0.25, a 97.7% cut, against Gemma's 27%.</figcaption>
+<figcaption>Published list prices, GST excluded, blended 3:1 input:output. August figures from the Internet Archive capture of 2026-08-15; December read directly 2026-12-09. Source: Sarvam pricing page.</figcaption>
 </figure>
 
 <p>The arithmetic checks out against Sarvam's own claim: the August blend at 3:1 is ₹40.26, or $0.447 at ₹90 per dollar, and Sarvam's 1711 announcement says the blended price fell from $0.44 to $0.15. Today's list gives $0.153.</p>
@@ -412,6 +427,8 @@ svg{display:block;max-width:100%;height:auto}
 <p>Two deadlines press on the answer. The open-weight licences Token Factory depends on are tightening: GLM-5.3 left MIT in August 2026 for a licence requiring security review of large serving operators, and Kimi K3 requires negotiation above $20M of revenue in any twelve months. And the economics are thinning. Open weights reached roughly 78% of tokens on OpenRouter by late November 2026 but about a quarter of spend; in enterprise it is 19% of tokens and 4% of spend, down from 6%. Blended price per million paid tokens fell roughly 84% across 2026.</p>
 
 <p>A serving business on those terms is a volume business with a shrinking revenue share, built on licences its suppliers are revising. It can fund a model lab for a while. It cannot be the destination.</p>
+
+<p>Which makes the thesis testable on a schedule. The introductory rates on <code>sarvam-105b</code> expire at the end of 2026, so the first check is whether Indic pricing holds into 2027 without them &mdash; a serving business would let it drift toward the Gemma line. The second is whether a Sarvam model appears whose tokenizer is not Gemma&rsquo;s, since that is the point at which the Indic advantage stops being inherited. The third is a training run at a scale the serving fleet cannot absorb: the fabric is what inference never exercises, and nothing on Token Factory demonstrates it. If none of those has happened by the end of 2027, the consensus reading was right and this one was wrong.</p>
 
 <div class="method">
 <h2>How this was measured</h2>
