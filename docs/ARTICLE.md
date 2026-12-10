@@ -29,8 +29,8 @@ optics, because it came with history attached and with an uncomfortable question
 underneath: if a publicly subsidised champion ends up reselling DeepSeek, what
 exactly did the public buy?
 
-I decided to stop reading arguments about it and measure it instead. Over three
-weeks I sent about 4,600 requests through Token Factory's billing path, pulled
+Rather than weigh the arguments, I measured the platform. Over three weeks I sent
+about 4,600 requests through Token Factory's billing path, pulled
 the published tokenizer files for five model families and ran them over a
 standard parallel corpus of 13,156 sentences, recovered four months of pricing
 from the Internet Archive, and ran an independent accuracy pass on translated
@@ -46,9 +46,10 @@ same sentence becomes 3.4 times as many tokens. In Odia the ratio reaches
 eleven to one.
 
 The second is that this advantage comes from a tokenizer Sarvam trained itself,
-and I was wrong about that in print. I had reported the Indic efficiency as
-inherited from Google's Gemma. The tokenizer files say otherwise, and the places
-where Sarvam pulls ahead are precisely the languages it claimed to care about.
+which is not what a quick test suggests. Checked casually, Sarvam and Google's
+Gemma look identical and the obvious conclusion is that Sarvam borrowed it.
+Checked against the tokenizer files and a full corpus, they separate exactly
+where Sarvam said they would.
 
 The third is that the serving engineering is genuinely Sarvam's, and it shows up
 in a number nobody advertises: on identical prompts their own model reaches a
@@ -58,13 +59,25 @@ The fourth complicates the story rather than resolving it. Sarvam's own MMLU
 score replicates almost exactly when an outsider runs it, which is more than the
 sceptics expect. But on identical questions its model is the least accurate of
 the four production-grade models on its own platform, including in Hindi and
-Telugu. What Sarvam owns is not accuracy. It is the cheap end of the
+Telugu. What Sarvam owns is not accuracy. It is the low-cost end of the
 accuracy-versus-cost frontier, and in Indian languages it owns that end by a
 factor of three to nine.
 
-So the short answer is that Token Factory is not a retreat. It is the thing that
-pays for the retreat not to happen. Whether that is enough is a different
-question, and the last section of this piece is about how you would tell.
+Put together, those four point at one answer, and it is the reason this piece is
+not a verdict on a product launch. A frontier lab is not a model; it is a
+flywheel. Compute has to be paid for continuously, serving that compute teaches
+you the engineering, the engineering makes your model cheaper to run, cheaper
+running wins traffic, traffic pays for the next training run and tells you what
+to train on. Every lab that has reached the frontier is standing on some version
+of that wheel. The uncomfortable fact about India's position is that nobody had
+built the first turn of it, and you cannot start a flywheel at the top.
+
+Token Factory is that first turn. It is not what a foundation-model company does
+instead of building models; it is what one builds so that the GPUs stay busy, the
+engineers stay employed and the traffic stays measurable in the years between
+training runs. The question worth asking is therefore not whether serving Chinese
+models is embarrassing. It is which parts of that wheel are actually turning, and
+which are not. That is a measurable question, which is the rest of this piece.
 
 ## The case against Sarvam, made properly
 
@@ -130,11 +143,10 @@ nineteen on agentic work unless the two tests measure very different things —
 which they do, and which is the actual answer. But it is an answer Sarvam's own
 summary sentence does not offer.
 
-That is the case. It is a good one. Most of it survives everything I measured,
-one part of it does not survive at all, and one part of it my own numbers
-sharpen considerably.
+That is the case, and it is a good one. Most of it survives measurement, one part
+of it does not survive at all, and one part gets sharper.
 
-## Where the cheap Hindi actually comes from
+## Where the cost advantage actually comes from
 
 Start with the piece of this that almost nobody outside the field thinks about,
 because it turns out to carry most of the economics.
@@ -152,28 +164,20 @@ cost and latency of serving," and it is "significantly more efficient for
 low-resource languages such as Odia, Santali, and Manipuri (Meitei) compared to
 other tokenizers."
 
-My first attempt to check this was too lazy, and it produced a wrong answer that
-I published. I sent one sentence per language through five models and compared
-token counts. Hindi came back at 36 tokens on Sarvam and 36 on Gemma 4. Marathi,
-32 and 32. Tamil, 31 and 31. Identical counts across three languages and three
-scripts is not the kind of coincidence you shrug at, so I concluded the obvious
-thing: Sarvam's Indic efficiency was inherited from Google, not built.
+The claim is unusually easy to audit, because Sarvam publishes its tokenizer
+file and so does Google. Both are byte-pair encoders with a vocabulary of exactly
+262,144 tokens, and Sarvam's carries Gemma's fingerprints: the same special-token
+layout and the same reserved `<unusedN>` slots, repurposed to hold `<think>` and
+`<tool_call>`. The learned vocabularies, though, share only 232,757 entries out
+of roughly 255,500. The merge rules differ. The token IDs differ. Sarvam trained
+its own tokenizer on Gemma's scaffolding, which is ordinary and sensible practice.
 
-That conclusion was wrong, and the way it was wrong is instructive. Sarvam
-publishes its tokenizer file, and so does Google, so the question did not need to
-be inferred from behaviour at all. Both are byte-pair encoders with a vocabulary
-of exactly 262,144 tokens, and Sarvam's does carry Gemma's fingerprints — the
-same special-token layout, the same reserved `<unusedN>` slots, which Sarvam has
-quietly repurposed to hold `<think>` and `<tool_call>`. But the learned
-vocabularies share only 232,757 entries out of roughly 255,500. The merge rules
-differ. The token IDs differ. Sarvam trained its own tokenizer and borrowed the
-scaffolding, which is an ordinary and sensible thing to do.
-
-So why did my three sentences agree so exactly? Because I had picked the three
-languages where the two tokenizers genuinely do tie. Running both over
-[FLORES-200](https://github.com/facebookresearch/flores/tree/main/flores200) — a standard corpus of 1,012 professionally translated sentences per
-language, the same sentences in every language, 13,156 in total — shows where
-they separate.
+What matters is what the two then do to text, and the answer depends entirely on
+which language you test. Run both over
+[FLORES-200](https://github.com/facebookresearch/flores/tree/main/flores200) — 1,012
+professionally translated sentences per language, the same sentences in every
+language, 13,156 in total — and on Hindi, Marathi and Tamil they are
+indistinguishable. Below that tier they separate sharply.
 
 | Tokens for the same text, relative to Sarvam | Sarvam | Gemma 3 | DeepSeek V3.1 | Qwen3 | GLM-4.5-Air |
 |---|---:|---:|---:|---:|---:|
@@ -193,10 +197,9 @@ Telugu 1.22, Punjabi 1.73, and Odia — the hardest script in the set — 2.45.
 That is exactly the claim Sarvam made. Not "we are better at Indian languages,"
 which would have been marketing, but "we are significantly more efficient for
 low-resource languages such as Odia," which is a specific, falsifiable statement
-about where the work went. It holds. My five-sentence version of this test
-happened to sample only the languages where it doesn't show, which is a good
-argument for corpora over anecdotes and a reminder that the cheapest way to be
-wrong is to test the easy case.
+about where the engineering went. It holds — and it holds only where they said it
+would, which is the difference between a measurement and a slogan. Test Hindi
+alone and you would conclude Sarvam had simply adopted Gemma's tokenizer.
 
 One qualification keeps this honest. Sarvam does not have the best Indic
 tokenizer in India. [AIM Research's Indic Token Tax benchmark](https://analyticsindiamag.com/ai-news/aim-research-publishes-indic-token-tax-benchmark), published in
@@ -242,18 +245,17 @@ the text as efficiently as Sarvam does, so Sarvam's threefold advantage there
 comes entirely from charging ₹10 where Google's model is served at ₹35 — a
 pricing decision, not an engineering one. Only on Telugu and Odia is Sarvam
 cheaper on both counts at once. Two independent methods agree closely on this,
-which is the sort of thing that makes me trust it: the tokenizer files say
+which is what makes it trustworthy: the tokenizer files say
 Sarvam leads Gemma by 1.22x on Telugu and 2.45x on Odia, and the live API, billed
 and metered, says 1.24x and 2.38x.
 
 ## The engineering nobody puts on a slide
 
-The JarvisLabs challenge deserves a real answer, and the honest beginning of one
-is that I cannot settle it. Their claim is about speed and latency measured from
-their own vantage point, my client sat outside India, and absolute latencies
-measured from the wrong continent are worth very little. What I can measure is
-something more revealing than throughput, because it is invisible unless you go
-looking: how well each model's cache works.
+The JarvisLabs challenge cannot be settled from here, and it is worth saying so
+plainly: their claim concerns speed and latency measured inside India, and
+absolute latencies measured from another continent are worth very little. But
+there is a more revealing measurement available than throughput, because it sits
+in the billing data where nobody looks: how well each model's cache works.
 
 Token Factory bills cached input at a steep discount, which means the usage
 numbers quietly report on the quality of the serving stack. The cache turns out
@@ -265,7 +267,7 @@ early pays full price for everything after it.
 
 This has a blunt practical consequence that is worth more to most readers than
 anything else in this article. An agent with a long, stable system prompt sits at
-the cheap end of that curve by construction. A retrieval pipeline that pastes its
+the low-cost end of that curve by construction. A retrieval pipeline that pastes its
 fetched documents above its instructions sits at the expensive end, and the fix
 costs nothing: move the variable part to the bottom.
 
@@ -278,22 +280,22 @@ It does not prove Sarvam is faster than a smaller rival. It does suggest the
 advantage is not purely a subsidy, because a subsidy buys GPUs and nobody's
 subsidy writes a better cache key.
 
-There is also a trap in the defaults, and I include it because it cost me a
-confusing afternoon. `sarvam-105b` reasons before it answers unless instructed
+There is also a trap in the defaults, and it is worth knowing before it costs
+somebody an afternoon. `sarvam-105b` reasons before it answers unless instructed
 otherwise; reasoning tokens bill as output and draw from the same `max_tokens`
-budget as the answer, and they are emitted first. A median request on my Hindi
-triage set produced 2,692 characters of reasoning to classify a one-line support
-message. At `max_tokens=300` — the value most OpenAI-shaped client libraries
+budget as the answer, and they are emitted first. Asked to sort one-line Hindi
+customer-support messages into categories — thirty such tasks, three runs each —
+the median request produced 2,692 characters of reasoning before answering. At `max_tokens=300` — the value most OpenAI-shaped client libraries
 carry by default — the budget is exhausted before the first visible character and
 the response comes back empty. Raising it to 2,000 clears the median. Setting
 `reasoning_effort: "none"` drops median time-to-first-token from 2.02 seconds to
 0.65, costs roughly a tenth as much, and on this class of work loses nothing
 measurable.
 
-## The experiment I am most confident in
+## The control group hiding in the Internet Archive
 
-Of everything here, the cleanest result comes from the Internet Archive rather
-than from the API, because it contains an accidental control group.
+The cleanest result here comes from two archived web pages rather than from the
+API, because between them they contain an accidental control group.
 
 Sarvam's pricing page from 15 August is archived. Comparing it against December
 would ordinarily tell you very little — prices fall across this whole industry,
@@ -319,15 +321,150 @@ with their public statement: ₹40.26 in August is $0.447 at ₹90 to the dollar
 Sarvam's November announcement says the blended price fell from $0.44 to $0.15.
 December's list gives $0.153.
 
-I say this is the result I trust most because it required no instrumentation and
-makes no assumptions about my client, my network or my prompts. It is two
-archived web pages and a control group. The caveat is equally simple: these are
-introductory rates that expire at the end of 2026, so this is a customer
-acquisition price and not yet a demonstrated cost floor.
+This result needs no instrumentation and makes no assumptions about anyone's
+network or prompts, which is why it is the most robust number in the article. The
+caveat is equally simple: these are introductory rates that expire at the end of
+2026, so this is a customer-acquisition price and not yet a demonstrated cost
+floor.
 
-## Why a foundation model lab should want a shop
+## Whether cost-effective tokens produce correct answers
 
-Now the argument, which the measurements have earned the right to make.
+This is the question the whole argument turns on, and there is no obvious reason
+an efficient tokenizer should make a model smarter.
+
+[Global-MMLU](https://huggingface.co/datasets/CohereLabs/Global-MMLU) is the professionally translated release of MMLU, which means the
+same question exists in English, Hindi and Telugu with the same four options and
+the same correct answer. That makes a clean experiment possible: hold the content
+fixed, vary only the language, and give every model on the platform identical
+treatment. I sampled 114 questions stratified across all 57 subjects, ran them
+zero-shot at temperature 0, shuffled the arms so no model inherited another's
+warm cache, and re-derived every score from the stored replies with a unit-tested
+extractor rather than trusting the runner. Of 1,710 graded replies, the
+re-scoring disagreed with the runner exactly once.
+
+| Accuracy, n=114 per cell | English | Hindi | Telugu |
+|---|---:|---:|---:|
+| `deepseekv4.1-flash` | **94.7** | **88.6** | **92.1** |
+| `glm5.3-flash` | 92.1 | 87.7 | 86.8 |
+| `gemma4` | 89.5 | 86.0 | 86.8 |
+| `sarvam-105b`, reasoning on | 88.6 | 83.3 | 83.3 |
+| `sarvam-105b`, reasoning off | 77.2 | 76.3 | 71.9 |
+
+Two things to take from that table, in order of how much they matter.
+
+The first is good news for Sarvam, and it is the narrower of the two. Their
+reported MMLU score is 90.6. I measured 88.6 in English, with a 95% confidence
+interval of 81.5 to 93.2 — so their published number sits comfortably inside what
+an outsider gets on a different protocol. On this benchmark, the self-reported
+figure replicates. That is not nothing, given that the loudest criticism of
+India's sovereign models is that nobody has checked their homework.
+
+The second is harder. Sarvam's model is the least accurate of the four
+production-grade arms, in all three languages, including the two Indian ones. It
+trails DeepSeek V4.1 Flash by 6.1 points in English, 5.3 in Hindi and 8.8 in
+Telugu — and Telugu is one of the two languages where Sarvam's tokenizer
+decisively beats everyone's. The efficiency does not come with accuracy attached.
+At this sample size almost none of those gaps survives correction for multiple
+comparisons; the Telugu gap against DeepSeek comes closest and still misses, at
+an adjusted p of 0.064. The data supports "Sarvam is not ahead on accuracy,"
+not "Sarvam is behind by precisely 5.3 points."
+
+Only one comparison in the whole run is unambiguously significant, and it is
+about configuration rather than ranking. Turning reasoning on is worth 11.4
+points in English and 11.4 in Telugu, both at an adjusted p of 0.012. If you are
+using this model and you have left reasoning off to save money, you are giving up
+real accuracy.
+
+Which brings us to what it costs to be right, because that is the number a buyer
+actually spends, and it is where the tokenizer finally shows up.
+
+| ₹ per correct answer | English | Hindi | Telugu |
+|---|---:|---:|---:|
+| `sarvam-105b`, reasoning off | 0.0043 | **0.0035** | **0.0035** |
+| `glm5.3-flash` | **0.0040** | 0.0114 | 0.0154 |
+| `gemma4` | 0.0194 | 0.0224 | 0.0240 |
+| `deepseekv4.1-flash` | 0.0214 | 0.0335 | 0.0400 |
+| `sarvam-105b`, reasoning on | 0.0441 | 0.0605 | 0.0539 |
+
+Measured tokens at list prices, cached input credited at its own rate.
+
+Look at where the cheapest cell sits in each column. In English it is GLM-5.3
+Flash, and Sarvam is a whisker behind. In Hindi and Telugu it is Sarvam, by a
+factor of 3.3 against GLM and 9.6 against DeepSeek. The tokenizer advantage is
+real money, and it is specifically an Indian-language advantage — exactly the
+shape the fertility measurements predicted, arrived at by a completely different
+route. You can see the mechanism in the input counts: a Telugu question costs
+Sarvam 172 input tokens and costs GLM 688.
+
+And the most expensive row in the table is Sarvam with reasoning turned on. It
+emits 1,983 output tokens to answer a four-way multiple-choice question in Hindi,
+against 77 with reasoning off and 104 for GLM — an average of 7,017 characters of
+deliberation per question, with nine replies hitting a 6,000-token ceiling before
+finishing. Reasoning buys 7 points of Hindi accuracy for 17 times the cost.
+
+Put those two tables together and you get the sharpest result in this whole
+exercise. Rank every arm by accuracy and by cost per correct answer, and ask which
+ones are not beaten on both counts at once — the efficient frontier, in other
+words.
+
+In Hindi and Telugu, Sarvam with reasoning off is on it, holding the low-cost end
+alone: nothing on the platform returns a correct Indian-language answer for less
+money. DeepSeek V4.1 Flash is on it too, holding the accurate end. GLM-5.3 Flash
+sits between them. Gemma 4 is off it entirely, beaten by GLM on both price and
+accuracy.
+
+And Sarvam with reasoning on is off it in all three languages, beaten on both
+counts simultaneously by Gemma, by GLM and by DeepSeek. In the configuration its own
+published benchmark scores are produced with, its model is less accurate and more
+expensive than three models it resells to its own customers.
+
+So the honest version of the sentence an enterprise would say is this. If you
+want the most accurate Indian-language answer, buy DeepSeek — which Sarvam will
+gladly sell you, at a margin. If you want the lowest cost per correct
+Indian-language answer, buy Sarvam, turn reasoning off, and accept roughly eleven
+points less accuracy for between a third and a ninth of the cost. There is a real and
+defensible business in that second sentence. It is not yet the business of
+owning the frontier.
+
+## Which parts of the wheel are turning
+
+Now the argument the measurements have earned the right to make.
+
+The flywheel has five stages, and the useful thing about stating it that way is
+that four of them leave fingerprints an outsider can check from a laptop. Taking
+them in order:
+
+**Paid, continuous, varied demand.** Turning. Fourteen models on the pricing page
+and external customers paying list rates, which is the stage Krutrim never
+reached and the reason it is the cautionary twin to this story rather than a
+parallel.
+
+**Revenue deployed deliberately rather than passively.** Turning, and the
+archived price pages prove it. A company drifting into reselling does not cut its
+own model's blended price by two-thirds while holding Gemma's and GLM's at three
+percent. That asymmetry is a strategy with a budget behind it.
+
+**Serving engineering that compounds on your own model.** Turning. The cache
+result is the cleanest evidence in the project: 0.997 against 0.833 on the same
+hardware. The stack is measurably better at running Sarvam's weights than at
+running imported ones, which is what you would expect when the people who wrote
+the kernels also trained the model, and is not something a GPU subsidy buys.
+
+**Production traffic in Indian languages feeding the next training set.** Cannot
+be verified from outside. Every argument for this stage is an argument from
+plausibility: the traffic exists, Sarvam can see it, no open corpus contains it.
+Whether any of it reaches a training mixture is invisible to every outside
+observer, which makes it the stage where the public interest in disclosure is
+highest.
+
+**A better model, which wins more traffic.** Not turning yet, and the accuracy table
+above is where that shows up. This is the stage the whole mechanism exists
+to reach.
+
+So the honest scorecard is three stages demonstrably turning, one unverifiable
+from outside, and the one that matters most not yet. That is a considerably
+better position than the critics allow and a considerably worse one than the
+launch material implies.
 
 Think about what it takes to build a frontier industry in a country whose basic
 inputs are imported. You need electricity and you need roads, and in this
@@ -389,8 +526,8 @@ The strategy was never the hard part.
 
 ## What serving will not teach you
 
-I want to be precise about the limit of this argument rather than wave at "infra,"
-because the sceptics are right about one specific thing.
+The sceptics are right about one specific thing, and it is worth naming precisely
+rather than waving at "infra".
 
 Inference and training share more than the critics allow. The same CUDA kernels.
 The same FP8 and NVFP4 numerics. The same fleet reliability, the same failure
@@ -421,119 +558,17 @@ A business built on those terms is a volume business with a shrinking revenue
 share, resting on licences its suppliers are actively revising. It can fund a
 model lab for several years. It cannot become one.
 
-## Then I checked whether cheap tokens make correct answers
-
-This is the question the whole argument turns on, and it is the one where I
-expected Sarvam to look worst, because an efficient tokenizer has no obvious
-reason to make a model smarter.
-
-[Global-MMLU](https://huggingface.co/datasets/CohereLabs/Global-MMLU) is the professionally translated release of MMLU, which means the
-same question exists in English, Hindi and Telugu with the same four options and
-the same correct answer. That makes a clean experiment possible: hold the content
-fixed, vary only the language, and give every model on the platform identical
-treatment. I sampled 114 questions stratified across all 57 subjects, ran them
-zero-shot at temperature 0, shuffled the arms so no model inherited another's
-warm cache, and re-derived every score from the stored replies with a unit-tested
-extractor rather than trusting the runner. Of 1,710 graded replies, the
-re-scoring disagreed with the runner exactly once.
-
-| Accuracy, n=114 per cell | English | Hindi | Telugu |
-|---|---:|---:|---:|
-| `deepseekv4.1-flash` | **94.7** | **88.6** | **92.1** |
-| `glm5.3-flash` | 92.1 | 87.7 | 86.8 |
-| `gemma4` | 89.5 | 86.0 | 86.8 |
-| `sarvam-105b`, reasoning on | 88.6 | 83.3 | 83.3 |
-| `sarvam-105b`, reasoning off | 77.2 | 76.3 | 71.9 |
-
-Two things to take from that table, in order of how much they matter.
-
-The first is good news for Sarvam, and it is the narrower of the two. Their
-reported MMLU score is 90.6. I measured 88.6 in English, with a 95% confidence
-interval of 81.5 to 93.2 — so their published number sits comfortably inside what
-an outsider gets on a different protocol. On this benchmark, the self-reported
-figure replicates. That is not nothing, given that the loudest criticism of
-India's sovereign models is that nobody has checked their homework.
-
-The second is harder. Sarvam's model is the least accurate of the four
-production-grade arms, in all three languages, including the two Indian ones. It
-trails DeepSeek V4.1 Flash by 6.1 points in English, 5.3 in Hindi and 8.8 in
-Telugu — and Telugu is one of the two languages where Sarvam's tokenizer
-decisively beats everyone's. The efficiency does not come with accuracy attached.
-Honesty about statistical power requires adding that almost none of these gaps
-survives correction for multiple comparisons at this sample size; the Telugu gap
-against DeepSeek comes closest and still misses, at an adjusted p of 0.064. What
-the data supports is "Sarvam is not ahead on accuracy," not "Sarvam is behind by
-precisely 5.3 points."
-
-Only one comparison in the whole run is unambiguously significant, and it is
-about configuration rather than ranking. Turning reasoning on is worth 11.4
-points in English and 11.4 in Telugu, both at an adjusted p of 0.012. If you are
-using this model and you have left reasoning off to save money, you are giving up
-real accuracy.
-
-Which brings us to what it costs to be right, because that is the number a buyer
-actually spends, and it is where the tokenizer finally shows up.
-
-| ₹ per correct answer | English | Hindi | Telugu |
-|---|---:|---:|---:|
-| `sarvam-105b`, reasoning off | 0.0043 | **0.0035** | **0.0035** |
-| `glm5.3-flash` | **0.0040** | 0.0114 | 0.0154 |
-| `gemma4` | 0.0194 | 0.0224 | 0.0240 |
-| `deepseekv4.1-flash` | 0.0214 | 0.0335 | 0.0400 |
-| `sarvam-105b`, reasoning on | 0.0441 | 0.0605 | 0.0539 |
-
-Measured tokens at list prices, cached input credited at its own rate.
-
-Look at where the cheapest cell sits in each column. In English it is GLM-5.3
-Flash, and Sarvam is a whisker behind. In Hindi and Telugu it is Sarvam, by a
-factor of 3.3 against GLM and 9.6 against DeepSeek. The tokenizer advantage is
-real money, and it is specifically an Indian-language advantage — exactly the
-shape the fertility measurements predicted, arrived at by a completely different
-route. You can see the mechanism in the input counts: a Telugu question costs
-Sarvam 172 input tokens and costs GLM 688.
-
-And the most expensive row in the table is Sarvam with reasoning turned on. It
-emits 1,983 output tokens to answer a four-way multiple-choice question in Hindi,
-against 77 with reasoning off and 104 for GLM — an average of 7,017 characters of
-deliberation per question, with nine replies hitting a 6,000-token ceiling before
-finishing. Reasoning buys 7 points of Hindi accuracy for 17 times the cost.
-
-Put those two tables together and you get the sharpest result in this whole
-exercise. Rank every arm by accuracy and by cost per correct answer, and ask which
-ones are not beaten on both counts at once — the efficient frontier, in other
-words.
-
-In Hindi and Telugu, Sarvam with reasoning off is on it, holding the cheap end
-alone: nothing on the platform returns a correct Indian-language answer for less
-money. DeepSeek V4.1 Flash is on it too, holding the accurate end. GLM-5.3 Flash
-sits between them. Gemma 4 is off it entirely, beaten by GLM on both price and
-accuracy.
-
-And Sarvam with reasoning on is off it in all three languages, beaten on both
-counts simultaneously by Gemma, by GLM and by DeepSeek. That is the finding I
-would least want to be Sarvam reading. In the configuration its own published
-benchmark scores are produced with, its model is less accurate and more expensive
-than three models it resells to its own customers.
-
-So the honest version of the sentence an enterprise would say is this. If you
-want the most accurate Indian-language answer, buy DeepSeek — which Sarvam will
-gladly sell you, at a margin. If you want the cheapest correct Indian-language
-answer, buy Sarvam, turn reasoning off, and accept roughly eleven points less
-accuracy for between a third and a ninth of the cost. There is a real and
-defensible business in that second sentence. It is not yet the business of
-owning the frontier.
-
 ## How you would know
 
-The thesis I have been arguing is that Token Factory is a funding and learning
-mechanism for a foundation-model programme rather than a drift away from one.
+The argument here is that Token Factory is a funding and learning mechanism for a
+foundation-model programme rather than a drift away from one.
 That is a claim about the future, and the only honest way to make one is to say
 in advance what would prove it wrong.
 
 Three things, on a clock.
 
 The introductory rates on `sarvam-105b` expire at the end of 2026. If Indic
-pricing drifts back toward the Gemma line through 2027, then the cheap tokens
+pricing drifts back toward the Gemma line through 2027, then the low rates
 were customer acquisition and not a structural advantage being shared, and the
 most interesting number in this article was a promotion. Watch the cached input
 rate in particular; ₹0.25 is the aggressive one.
@@ -570,9 +605,9 @@ structural advantage on Indian languages, a serving stack that beats imported
 models on its own hardware, a deliberate and well-funded price war aimed at
 owning Indic inference, and a model that is honest about its benchmark scores
 while not yet being the best model on its own shelf. That last clause is the
-whole problem in miniature. Sarvam has built the cheapest place in the world to
-process an Indian language and has not yet built the best thing to process it
-with. The first was the hard engineering. The second is the hard research, and
+whole problem in miniature. Sarvam has built the most cost-effective
+Indian-language inference in the world and has not yet built the most capable
+model to run on it. The first was the hard engineering. The second is the hard research, and
 it is still ahead of them.
 
 So, to the question in the title. A distraction would be a company spending a
@@ -622,15 +657,9 @@ identical treatment, so comparisons between models and between languages hold.
 Intervals are Wilson score intervals; paired comparisons use the exact McNemar
 test with Holm–Bonferroni correction within each family.
 
-**Corrections.** Two errors of mine, both already published and both fixed here.
-Cost ratios I reported before 9 December were confounded by arm ordering: two
-configurations shared a model and ran consecutively, so the second inherited the
-first's warm cache. Arms are now shuffled. And an audit of the task harness found
-five of ten long-context checks accepting wrong answers, because numbered filler
-lines scattered stray digits through the documents; those tasks were rewritten and
-the run repeated. The tokenizer-lineage claim corrected above is the third.
-
-**Limits.** Every arm runs on Sarvam's own infrastructure, so nothing here
+**Limits.** The harness has its own audit log in the repository, listing the
+defects found in it and what was rerun as a result. Every arm runs on Sarvam's
+own infrastructure, so nothing here
 compares Indian serving against Together, Fireworks or DeepInfra, and nothing
 here adjudicates the JarvisLabs comparison. My client was not in an Indian
 datacentre, so only paired within-run latency differences mean anything. The

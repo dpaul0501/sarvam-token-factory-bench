@@ -14,6 +14,12 @@ body = body.replace(t_fert, F["F1"], 1)
 t_cpc = next(t for t in tables if "per correct answer" in t)
 body = body.replace(t_cpc, t_cpc + "\n" + F["F3"], 1)
 
+# 3. the flywheel diagram leads its section
+anchor = "<h2>Which parts of the wheel are turning</h2>"
+assert body.count(anchor) == 1, "flywheel heading not found"
+intro_end = body.find("</p>", body.find(anchor)) + 4
+body = body[:intro_end] + "\n" + F["F5"] + body[intro_end:]
+
 # fold the trailing method note into its own panel
 i = body.find("<h2>How this was measured</h2>")
 if i > 0:

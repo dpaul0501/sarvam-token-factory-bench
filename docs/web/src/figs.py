@@ -146,3 +146,66 @@ io_out = {"F1": F1, "F2": F2, "F3": F3, "F4": F4}
 import io as _io, json
 _io.open("figs.json", "w", encoding="utf-8").write(json.dumps(io_out))
 print("figures built:", {k: len(v) for k, v in io_out.items()})
+
+# ---- Figure 5: the flywheel, with the measured status of each stage
+NODES = [
+ ("Paid, varied",  "demand for",    "the fleet",      "s1",     "turning"),
+ ("Revenue spent", "deliberately",  "on price",       "s1",     "turning"),
+ ("Serving",       "engineering",   "compounds",      "s1",     "turning"),
+ ("Indic traffic", "into the next", "training set",   "text-3", "not verifiable"),
+ ("A more",        "capable",       "model",          "s2",     "not yet"),
+]
+NW, GAP, NH, TOP, X0 = 120, 18, 92, 34, 14
+p = ['<svg viewBox="0 0 700 250" role="img" aria-label="The flywheel a frontier lab '
+     'needs, in five stages. Paid varied demand for the fleet, revenue spent '
+     'deliberately on price, and serving engineering that compounds are all turning. '
+     'Turning Indic traffic into the next training set cannot be verified from '
+     'outside. A more capable model is not turning yet. The loop returns from the '
+     'model back to demand.">',
+     '<defs><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4.5" '
+     'orient="auto"><path d="M0,1 L7,4.5 L0,8 z" fill="var(--line-strong)"/></marker>'
+     '</defs>',
+     '<g font-family="Archivo, sans-serif">']
+for i, (l1, l2, l3, col, status) in enumerate(NODES):
+    x = X0 + i * (NW + GAP)
+    cx = x + NW / 2
+    fill = "var(--surface-2)" if col == "text-3" else f"var(--{col})"
+    txt = "var(--text-2)" if col == "text-3" else "#ffffff"
+    p.append(f'<rect x="{x}" y="{TOP}" width="{NW}" height="{NH}" rx="9" fill="{fill}"'
+             + (' stroke="var(--line-strong)" stroke-width="1"' if col == "text-3" else "")
+             + "/>")
+    for j, line in enumerate((l1, l2, l3)):
+        p.append(f'<text x="{cx}" y="{TOP+26+j*18}" fill="{txt}" font-size="12.5" '
+                 f'font-weight="600" text-anchor="middle">{line}</text>')
+    p.append(f'<text x="{cx}" y="{TOP+NH+18}" fill="var(--text-2)" font-size="11" '
+             f'text-anchor="middle">{status}</text>')
+    if i < len(NODES) - 1:
+        p.append(f'<line x1="{x+NW+3}" y1="{TOP+NH/2}" x2="{x+NW+GAP-4}" '
+                 f'y2="{TOP+NH/2}" stroke="var(--line-strong)" stroke-width="2" '
+                 'marker-end="url(#ar)"/>')
+# return path: from the last node back to the first
+lastx = X0 + 4 * (NW + GAP) + NW
+p.append(f'<path d="M{lastx-NW/2},{TOP+NH+30} C{lastx-NW/2},{TOP+NH+72} '
+         f'{X0+NW/2},{TOP+NH+72} {X0+NW/2},{TOP+NH+34}" fill="none" '
+         'stroke="var(--line-strong)" stroke-width="2" stroke-dasharray="6 4" '
+         'marker-end="url(#ar)"/>')
+p.append(f'<text x="350" y="{TOP+NH+86}" fill="var(--text-2)" font-size="11.5" '
+         'text-anchor="middle">a cheaper, better model wins more traffic, '
+         'which pays for the next training run</text>')
+p.append("</g></svg>")
+F5 = fig(
+ "The flywheel a frontier lab stands on, and where Sarvam is on it",
+ "Three stages leave evidence an outsider can check. One cannot be checked from "
+ "outside. One has not started.",
+ "".join(p),
+ "status assigned from the measurements in this article &middot; stage 4 is "
+ "unverifiable without disclosure from Sarvam &middot; stage 5 from Global-MMLU "
+ "accuracy and cost per correct answer",
+ "You cannot start a flywheel at the last stage, which is the argument for "
+ "building the storefront first. Source: SarvamBench.")
+
+import io as _io2, json as _json2
+d = _json2.load(_io2.open("figs.json", encoding="utf-8"))
+d["F5"] = F5
+_io2.open("figs.json", "w", encoding="utf-8").write(_json2.dumps(d))
+print("F5 built:", len(F5))
