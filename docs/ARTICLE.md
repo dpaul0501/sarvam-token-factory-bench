@@ -10,7 +10,7 @@ account for — the expectation that a country of 1.4 billion people would
 eventually have a frontier model it could call its own, trained on its own
 languages, running on its own soil.
 
-In March 2026 Sarvam delivered on the literal part. Sarvam 105B is a
+In March 2026 Sarvam delivered on the literal part. [Sarvam 105B](https://www.sarvam.ai/blogs/sarvam-30b-105b) is a
 Mixture-of-Experts reasoning model trained from scratch on 12 trillion tokens,
 with the training "conducted entirely in India on compute provided under the
 IndiaAI mission," and the weights published for anyone to download. Whatever else
@@ -22,8 +22,8 @@ on Indian GPUs. Of the eight models available at launch, six came from Chinese
 labs and exactly one was Sarvam's own.
 
 You can see why that landed badly. A company funded to build India's model had
-opened a storefront for everybody else's. Analytics India Magazine captured the
-mood in its headline three days later: Sarvam's Token Factory had sparked
+opened a storefront for everybody else's. [Analytics India Magazine captured the
+mood in its headline three days later](https://analyticsindiamag.com/ai-features/sarvams-token-factory-sparks-indias-sovereign-ai-debate-again): Sarvam's Token Factory had sparked
 India's sovereign AI debate, again. And the complaint was sharper than mere
 optics, because it came with history attached and with an uncomfortable question
 underneath: if a publicly subsidised champion ends up reselling DeepSeek, what
@@ -107,13 +107,32 @@ badly underestimate the revenue global providers earn hosting models in India.
 Then there is the quality question, which Janakiram MSV has pressed twice in
 Forbes — first in February 2026, arguing that India's sovereign AI ambitions keep
 colliding with what developers actually choose, and again in March, under a
-headline that is hard to improve on: India can train a sovereign model but still
-cannot prove it works. His point is institutional rather than technical. Every
+headline that is hard to improve on: [India can train a sovereign model but still
+cannot prove it works](https://www.forbes.com/sites/janakirammsv/2026/03/07/india-can-train-a-sovereign-model-but-still-cannot-prove-it-works/). His point is institutional rather than technical. Every
 headline benchmark in Sarvam's launch material is self-reported, and India has no
 trusted body that independently verifies such claims.
 
+And the quality case has teeth beyond the institutional point.
+[Artificial Analysis](https://artificialanalysis.ai/models/sarvam-105b), which
+benchmarks models independently and sells nothing to anyone in this story, puts
+Sarvam 105B at 18 on its Intelligence Index. GLM-4.5-Air, a comparable
+106-billion-parameter open-weight model, scores 23; gpt-oss-120B scores 33. That
+ranks Sarvam last in its own weight class rather than ahead of it, which is
+awkward next to a launch post claiming the model "matches or outperforms most
+open and closed-source frontier models of its class." On Terminal-Bench Hard —
+long-horizon agentic work, where an error early compounds into failure later —
+Sarvam scores 1.5% against GLM-4.5-Air's 20.5%. On AA-Omniscience, which docks
+points for confident wrong answers instead of rewarding coverage, it scores −60.
+
+Those numbers and Sarvam's own cannot both be a complete description. A model
+that beats GLM-4.5-Air by three points on MMLU does not then lose to it by
+nineteen on agentic work unless the two tests measure very different things —
+which they do, and which is the actual answer. But it is an answer Sarvam's own
+summary sentence does not offer.
+
 That is the case. It is a good one. Most of it survives everything I measured,
-and one part of it does not survive at all.
+one part of it does not survive at all, and one part of it my own numbers
+sharpen considerably.
 
 ## Where the cheap Hindi actually comes from
 
@@ -152,7 +171,7 @@ scaffolding, which is an ordinary and sensible thing to do.
 
 So why did my three sentences agree so exactly? Because I had picked the three
 languages where the two tokenizers genuinely do tie. Running both over
-FLORES-200 — a standard corpus of 1,012 professionally translated sentences per
+[FLORES-200](https://github.com/facebookresearch/flores/tree/main/flores200) — a standard corpus of 1,012 professionally translated sentences per
 language, the same sentences in every language, 13,156 in total — shows where
 they separate.
 
@@ -180,7 +199,7 @@ argument for corpora over anecdotes and a reminder that the cheapest way to be
 wrong is to test the easy case.
 
 One qualification keeps this honest. Sarvam does not have the best Indic
-tokenizer in India. AIM Research's Indic Token Tax benchmark, published in
+tokenizer in India. [AIM Research's Indic Token Tax benchmark](https://analyticsindiamag.com/ai-news/aim-research-publishes-indic-token-tax-benchmark), published in
 December across nineteen tokenizer families, puts Sarvam at 1.39 times its
 English rate and the government-backed BharatGen models ahead of it — Param-1 7B
 at 1.18, Param2 at 1.22 — with Chariot's Indic Shift leading at 1.17. Sarvam has
@@ -408,7 +427,7 @@ This is the question the whole argument turns on, and it is the one where I
 expected Sarvam to look worst, because an efficient tokenizer has no obvious
 reason to make a model smarter.
 
-Global-MMLU is the professionally translated release of MMLU, which means the
+[Global-MMLU](https://huggingface.co/datasets/CohereLabs/Global-MMLU) is the professionally translated release of MMLU, which means the
 same question exists in English, Hindi and Telugu with the same four options and
 the same correct answer. That makes a clean experiment possible: hold the content
 fixed, vary only the language, and give every model on the platform identical
@@ -479,12 +498,30 @@ against 77 with reasoning off and 104 for GLM — an average of 7,017 characters
 deliberation per question, with nine replies hitting a 6,000-token ceiling before
 finishing. Reasoning buys 7 points of Hindi accuracy for 17 times the cost.
 
-So the fair summary is that there is a frontier here rather than a winner, and
-Sarvam sits on it twice. If you want the most accurate answer in an Indian
-language, buy DeepSeek, which Sarvam will happily sell you. If you want the
-cheapest correct answer in an Indian language, buy Sarvam with reasoning off, and
-nothing else on the platform comes close. The uncomfortable part for the sovereign
-AI story is that the first of those two is the sentence enterprises say out loud.
+Put those two tables together and you get the sharpest result in this whole
+exercise. Rank every arm by accuracy and by cost per correct answer, and ask which
+ones are not beaten on both counts at once — the efficient frontier, in other
+words.
+
+In Hindi and Telugu, Sarvam with reasoning off is on it, holding the cheap end
+alone: nothing on the platform returns a correct Indian-language answer for less
+money. DeepSeek V4.1 Flash is on it too, holding the accurate end. GLM-5.3 Flash
+sits between them. Gemma 4 is off it entirely, beaten by GLM on both price and
+accuracy.
+
+And Sarvam with reasoning on is off it in all three languages, beaten on both
+counts simultaneously by Gemma, by GLM and by DeepSeek. That is the finding I
+would least want to be Sarvam reading. In the configuration its own published
+benchmark scores are produced with, its model is less accurate and more expensive
+than three models it resells to its own customers.
+
+So the honest version of the sentence an enterprise would say is this. If you
+want the most accurate Indian-language answer, buy DeepSeek — which Sarvam will
+gladly sell you, at a margin. If you want the cheapest correct Indian-language
+answer, buy Sarvam, turn reasoning off, and accept roughly eleven points less
+accuracy for between a third and a ninth of the cost. There is a real and
+defensible business in that second sentence. It is not yet the business of
+owning the frontier.
 
 ## How you would know
 
@@ -595,3 +632,17 @@ across all runs, ₹123.
 
 Corrections are welcome, and the 5-shot rerun is the obvious next thing — the
 harness supports it.
+
+## Sources
+
+- Sarvam AI, [Open-sourcing Sarvam 30B & 105B models](https://www.sarvam.ai/blogs/sarvam-30b-105b) — training from scratch, 12T tokens, IndiaAI compute, tokenizer claims, benchmark table
+- Sarvam AI, [Sarvam-105B-1711](https://www.sarvam.ai/blogs/sarvam-105b-1711) — 160K context extension, serving figures
+- Mohit Pandey, [Sarvam's Token Factory Sparks India's Sovereign AI Debate, Again](https://analyticsindiamag.com/ai-features/sarvams-token-factory-sparks-indias-sovereign-ai-debate-again), Analytics India Magazine, 18 Nov 2026 — six-of-eight catalogue, ₹98.68 crore subsidy, Sarvam-M's 334 downloads, Deedy Das and Hemant Mohapatra quotes, the JarvisLabs comparison
+- AIM Research, [The Indic Token Tax](https://analyticsindiamag.com/ai-news/aim-research-publishes-indic-token-tax-benchmark) — 19 tokenizer families across 12 Indian languages; the benchmark that places BharatGen and Chariot ahead of Sarvam
+- Janakiram MSV, [India Can Train A Sovereign Model But Still Cannot Prove It Works](https://www.forbes.com/sites/janakirammsv/2026/03/07/india-can-train-a-sovereign-model-but-still-cannot-prove-it-works/), Forbes, 7 Mar 2026
+- Janakiram MSV, [India's Sovereign AI Trap](https://www.forbes.com/sites/janakirammsv/2026/02/23/indias-sovereign-ai-trap-national-pride-meets-developer-pragmatism/), Forbes, 23 Feb 2026
+- [Artificial Analysis: Sarvam 105B](https://artificialanalysis.ai/models/sarvam-105b) — Intelligence Index, Terminal-Bench Hard, AA-Omniscience
+- [FLORES-200](https://github.com/facebookresearch/flores/tree/main/flores200) — the parallel corpus behind every fertility number here
+- [Global-MMLU](https://huggingface.co/datasets/CohereLabs/Global-MMLU) — the translated MMLU release behind the accuracy table
+- [sarvamai/sarvam-105b](https://huggingface.co/sarvamai/sarvam-105b) and [google/gemma-3-27b-it](https://huggingface.co/google/gemma-3-27b-it) — the tokenizer files compared above
+- [The Indic Token Tax in 2026](https://arxiv.org/abs/2611.13058) — independent academic treatment of the same tokenizer disparity
