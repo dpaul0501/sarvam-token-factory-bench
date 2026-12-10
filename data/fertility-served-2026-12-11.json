@@ -1,0 +1,9952 @@
+{
+ "overhead": {
+  "sarvam-105b": 11,
+  "gemma4": 14,
+  "qwen38-27b": 53,
+  "deepseekv4.1-flash-1017": 31,
+  "glm5.3-flash": 13
+ },
+ "n_per_lang": 50,
+ "records": [
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 0,
+   "chars": 91,
+   "tokens": 18
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 1,
+   "chars": 96,
+   "tokens": 23
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 2,
+   "chars": 146,
+   "tokens": 27
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 3,
+   "chars": 61,
+   "tokens": 17
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 4,
+   "chars": 60,
+   "tokens": 12
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 5,
+   "chars": 133,
+   "tokens": 29
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 6,
+   "chars": 185,
+   "tokens": 35
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 7,
+   "chars": 220,
+   "tokens": 50
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 8,
+   "chars": 186,
+   "tokens": 36
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 9,
+   "chars": 122,
+   "tokens": 21
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 10,
+   "chars": 140,
+   "tokens": 30
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 11,
+   "chars": 125,
+   "tokens": 20
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 12,
+   "chars": 161,
+   "tokens": 45
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 13,
+   "chars": 55,
+   "tokens": 11
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 14,
+   "chars": 57,
+   "tokens": 17
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 15,
+   "chars": 121,
+   "tokens": 23
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 16,
+   "chars": 136,
+   "tokens": 21
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 17,
+   "chars": 124,
+   "tokens": 23
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 18,
+   "chars": 125,
+   "tokens": 24
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 19,
+   "chars": 106,
+   "tokens": 26
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 20,
+   "chars": 112,
+   "tokens": 26
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 21,
+   "chars": 208,
+   "tokens": 36
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 22,
+   "chars": 100,
+   "tokens": 27
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 23,
+   "chars": 127,
+   "tokens": 24
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 24,
+   "chars": 94,
+   "tokens": 19
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 25,
+   "chars": 175,
+   "tokens": 44
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 26,
+   "chars": 108,
+   "tokens": 25
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 27,
+   "chars": 140,
+   "tokens": 27
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 28,
+   "chars": 95,
+   "tokens": 21
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 29,
+   "chars": 111,
+   "tokens": 22
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 30,
+   "chars": 133,
+   "tokens": 22
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 31,
+   "chars": 121,
+   "tokens": 30
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 32,
+   "chars": 368,
+   "tokens": 74
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 33,
+   "chars": 109,
+   "tokens": 22
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 34,
+   "chars": 182,
+   "tokens": 43
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 35,
+   "chars": 102,
+   "tokens": 22
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 36,
+   "chars": 147,
+   "tokens": 24
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 37,
+   "chars": 99,
+   "tokens": 24
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 38,
+   "chars": 110,
+   "tokens": 20
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 39,
+   "chars": 156,
+   "tokens": 23
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 40,
+   "chars": 100,
+   "tokens": 18
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 41,
+   "chars": 106,
+   "tokens": 22
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 42,
+   "chars": 89,
+   "tokens": 18
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 43,
+   "chars": 118,
+   "tokens": 38
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 44,
+   "chars": 143,
+   "tokens": 28
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 45,
+   "chars": 158,
+   "tokens": 31
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 46,
+   "chars": 111,
+   "tokens": 22
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 47,
+   "chars": 111,
+   "tokens": 23
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 48,
+   "chars": 154,
+   "tokens": 31
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "English",
+   "idx": 49,
+   "chars": 92,
+   "tokens": 20
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 0,
+   "chars": 89,
+   "tokens": 22
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 1,
+   "chars": 117,
+   "tokens": 28
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 2,
+   "chars": 138,
+   "tokens": 32
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 3,
+   "chars": 61,
+   "tokens": 19
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 4,
+   "chars": 70,
+   "tokens": 18
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 5,
+   "chars": 125,
+   "tokens": 30
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 6,
+   "chars": 196,
+   "tokens": 48
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 7,
+   "chars": 246,
+   "tokens": 69
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 8,
+   "chars": 172,
+   "tokens": 40
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 9,
+   "chars": 131,
+   "tokens": 36
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 10,
+   "chars": 141,
+   "tokens": 36
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 11,
+   "chars": 103,
+   "tokens": 25
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 12,
+   "chars": 162,
+   "tokens": 54
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 13,
+   "chars": 43,
+   "tokens": 11
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 14,
+   "chars": 47,
+   "tokens": 18
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 15,
+   "chars": 135,
+   "tokens": 30
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 16,
+   "chars": 149,
+   "tokens": 39
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 17,
+   "chars": 147,
+   "tokens": 37
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 18,
+   "chars": 121,
+   "tokens": 30
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 19,
+   "chars": 117,
+   "tokens": 35
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 20,
+   "chars": 115,
+   "tokens": 34
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 21,
+   "chars": 183,
+   "tokens": 41
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 22,
+   "chars": 136,
+   "tokens": 34
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 23,
+   "chars": 130,
+   "tokens": 33
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 24,
+   "chars": 89,
+   "tokens": 23
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 25,
+   "chars": 143,
+   "tokens": 45
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 26,
+   "chars": 120,
+   "tokens": 30
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 27,
+   "chars": 131,
+   "tokens": 33
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 28,
+   "chars": 111,
+   "tokens": 39
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 29,
+   "chars": 110,
+   "tokens": 28
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 30,
+   "chars": 162,
+   "tokens": 38
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 31,
+   "chars": 121,
+   "tokens": 39
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 32,
+   "chars": 381,
+   "tokens": 109
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 33,
+   "chars": 103,
+   "tokens": 23
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 34,
+   "chars": 169,
+   "tokens": 55
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 35,
+   "chars": 100,
+   "tokens": 27
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 36,
+   "chars": 136,
+   "tokens": 34
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 37,
+   "chars": 108,
+   "tokens": 32
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 38,
+   "chars": 137,
+   "tokens": 33
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 39,
+   "chars": 154,
+   "tokens": 35
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 40,
+   "chars": 75,
+   "tokens": 21
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 41,
+   "chars": 118,
+   "tokens": 32
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 42,
+   "chars": 88,
+   "tokens": 20
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 43,
+   "chars": 102,
+   "tokens": 43
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 44,
+   "chars": 160,
+   "tokens": 39
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 45,
+   "chars": 161,
+   "tokens": 46
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 46,
+   "chars": 107,
+   "tokens": 26
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 47,
+   "chars": 114,
+   "tokens": 33
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 48,
+   "chars": 151,
+   "tokens": 42
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Hindi",
+   "idx": 49,
+   "chars": 73,
+   "tokens": 19
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Marathi",
+   "idx": 0,
+   "chars": 90,
+   "tokens": 24
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Marathi",
+   "idx": 1,
+   "chars": 97,
+   "tokens": 24
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Marathi",
+   "idx": 3,
+   "chars": 63,
+   "tokens": 18
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Marathi",
+   "idx": 4,
+   "chars": 70,
+   "tokens": 21
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Marathi",
+   "idx": 5,
+   "chars": 100,
+   "tokens": 29
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Marathi",
+   "idx": 8,
+   "chars": 189,
+   "tokens": 45
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Marathi",
+   "idx": 9,
+   "chars": 153,
+   "tokens": 40
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Marathi",
+   "idx": 11,
+   "chars": 129,
+   "tokens": 37
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Marathi",
+   "idx": 12,
+   "chars": 187,
+   "tokens": 59
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Marathi",
+   "idx": 13,
+   "chars": 34,
+   "tokens": 11
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Marathi",
+   "idx": 14,
+   "chars": 56,
+   "tokens": 25
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Marathi",
+   "idx": 15,
+   "chars": 135,
+   "tokens": 31
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Marathi",
+   "idx": 16,
+   "chars": 148,
+   "tokens": 40
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Marathi",
+   "idx": 17,
+   "chars": 134,
+   "tokens": 33
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Marathi",
+   "idx": 18,
+   "chars": 111,
+   "tokens": 26
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Marathi",
+   "idx": 19,
+   "chars": 105,
+   "tokens": 29
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Marathi",
+   "idx": 20,
+   "chars": 124,
+   "tokens": 39
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Marathi",
+   "idx": 21,
+   "chars": 195,
+   "tokens": 52
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Marathi",
+   "idx": 22,
+   "chars": 136,
+   "tokens": 32
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Marathi",
+   "idx": 25,
+   "chars": 174,
+   "tokens": 56
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Marathi",
+   "idx": 26,
+   "chars": 123,
+   "tokens": 35
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Marathi",
+   "idx": 27,
+   "chars": 144,
+   "tokens": 35
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Marathi",
+   "idx": 29,
+   "chars": 107,
+   "tokens": 30
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Marathi",
+   "idx": 30,
+   "chars": 169,
+   "tokens": 46
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Marathi",
+   "idx": 31,
+   "chars": 130,
+   "tokens": 43
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Marathi",
+   "idx": 32,
+   "chars": 355,
+   "tokens": 104
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Marathi",
+   "idx": 34,
+   "chars": 159,
+   "tokens": 61
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Marathi",
+   "idx": 35,
+   "chars": 96,
+   "tokens": 28
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Marathi",
+   "idx": 36,
+   "chars": 117,
+   "tokens": 35
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Marathi",
+   "idx": 37,
+   "chars": 106,
+   "tokens": 33
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Marathi",
+   "idx": 38,
+   "chars": 132,
+   "tokens": 39
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Marathi",
+   "idx": 39,
+   "chars": 149,
+   "tokens": 34
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Marathi",
+   "idx": 40,
+   "chars": 79,
+   "tokens": 25
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Marathi",
+   "idx": 41,
+   "chars": 83,
+   "tokens": 26
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Marathi",
+   "idx": 42,
+   "chars": 96,
+   "tokens": 26
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Marathi",
+   "idx": 44,
+   "chars": 134,
+   "tokens": 37
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Marathi",
+   "idx": 46,
+   "chars": 112,
+   "tokens": 31
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Marathi",
+   "idx": 47,
+   "chars": 115,
+   "tokens": 30
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Marathi",
+   "idx": 48,
+   "chars": 144,
+   "tokens": 49
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Marathi",
+   "idx": 49,
+   "chars": 91,
+   "tokens": 27
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 0,
+   "chars": 115,
+   "tokens": 25
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 1,
+   "chars": 136,
+   "tokens": 26
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 2,
+   "chars": 140,
+   "tokens": 30
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 3,
+   "chars": 66,
+   "tokens": 24
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 4,
+   "chars": 85,
+   "tokens": 23
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 5,
+   "chars": 152,
+   "tokens": 32
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 6,
+   "chars": 225,
+   "tokens": 61
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 7,
+   "chars": 305,
+   "tokens": 91
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 8,
+   "chars": 193,
+   "tokens": 44
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 9,
+   "chars": 149,
+   "tokens": 34
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 10,
+   "chars": 163,
+   "tokens": 43
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 11,
+   "chars": 153,
+   "tokens": 43
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 12,
+   "chars": 194,
+   "tokens": 68
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 13,
+   "chars": 50,
+   "tokens": 12
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 14,
+   "chars": 70,
+   "tokens": 24
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 15,
+   "chars": 148,
+   "tokens": 35
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 16,
+   "chars": 173,
+   "tokens": 42
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 17,
+   "chars": 143,
+   "tokens": 34
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 18,
+   "chars": 156,
+   "tokens": 43
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 19,
+   "chars": 119,
+   "tokens": 33
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 20,
+   "chars": 146,
+   "tokens": 38
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 21,
+   "chars": 235,
+   "tokens": 54
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 22,
+   "chars": 117,
+   "tokens": 36
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 23,
+   "chars": 190,
+   "tokens": 42
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 24,
+   "chars": 114,
+   "tokens": 29
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 25,
+   "chars": 217,
+   "tokens": 65
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 26,
+   "chars": 135,
+   "tokens": 36
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 27,
+   "chars": 158,
+   "tokens": 34
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 28,
+   "chars": 114,
+   "tokens": 28
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 29,
+   "chars": 120,
+   "tokens": 31
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 30,
+   "chars": 167,
+   "tokens": 44
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 31,
+   "chars": 116,
+   "tokens": 38
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 32,
+   "chars": 385,
+   "tokens": 110
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 33,
+   "chars": 136,
+   "tokens": 38
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 34,
+   "chars": 211,
+   "tokens": 59
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 35,
+   "chars": 103,
+   "tokens": 28
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 36,
+   "chars": 139,
+   "tokens": 32
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 37,
+   "chars": 151,
+   "tokens": 40
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 38,
+   "chars": 148,
+   "tokens": 32
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 39,
+   "chars": 177,
+   "tokens": 45
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 40,
+   "chars": 94,
+   "tokens": 23
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 41,
+   "chars": 143,
+   "tokens": 38
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 42,
+   "chars": 119,
+   "tokens": 27
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 43,
+   "chars": 119,
+   "tokens": 43
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 44,
+   "chars": 151,
+   "tokens": 38
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 45,
+   "chars": 201,
+   "tokens": 52
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 46,
+   "chars": 111,
+   "tokens": 32
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 47,
+   "chars": 154,
+   "tokens": 33
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 48,
+   "chars": 193,
+   "tokens": 54
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Tamil",
+   "idx": 49,
+   "chars": 90,
+   "tokens": 22
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 0,
+   "chars": 106,
+   "tokens": 34
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 1,
+   "chars": 85,
+   "tokens": 21
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 2,
+   "chars": 122,
+   "tokens": 29
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 3,
+   "chars": 72,
+   "tokens": 28
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 4,
+   "chars": 83,
+   "tokens": 21
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 5,
+   "chars": 108,
+   "tokens": 34
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 6,
+   "chars": 194,
+   "tokens": 47
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 7,
+   "chars": 234,
+   "tokens": 65
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 8,
+   "chars": 163,
+   "tokens": 37
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 9,
+   "chars": 125,
+   "tokens": 34
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 10,
+   "chars": 145,
+   "tokens": 41
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 11,
+   "chars": 111,
+   "tokens": 30
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 13,
+   "chars": 56,
+   "tokens": 16
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 14,
+   "chars": 72,
+   "tokens": 24
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 15,
+   "chars": 134,
+   "tokens": 40
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 16,
+   "chars": 132,
+   "tokens": 37
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 17,
+   "chars": 126,
+   "tokens": 37
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 18,
+   "chars": 129,
+   "tokens": 30
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 20,
+   "chars": 112,
+   "tokens": 37
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 21,
+   "chars": 181,
+   "tokens": 51
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 22,
+   "chars": 105,
+   "tokens": 31
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 23,
+   "chars": 150,
+   "tokens": 38
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 24,
+   "chars": 77,
+   "tokens": 25
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 25,
+   "chars": 184,
+   "tokens": 62
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 26,
+   "chars": 119,
+   "tokens": 37
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 27,
+   "chars": 112,
+   "tokens": 31
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 28,
+   "chars": 91,
+   "tokens": 27
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 29,
+   "chars": 113,
+   "tokens": 35
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 30,
+   "chars": 144,
+   "tokens": 39
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 31,
+   "chars": 124,
+   "tokens": 44
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 32,
+   "chars": 351,
+   "tokens": 114
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 33,
+   "chars": 122,
+   "tokens": 36
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 34,
+   "chars": 185,
+   "tokens": 49
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 35,
+   "chars": 137,
+   "tokens": 41
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 36,
+   "chars": 145,
+   "tokens": 36
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 38,
+   "chars": 129,
+   "tokens": 39
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 39,
+   "chars": 142,
+   "tokens": 43
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 40,
+   "chars": 86,
+   "tokens": 25
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 41,
+   "chars": 85,
+   "tokens": 27
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 42,
+   "chars": 111,
+   "tokens": 34
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 43,
+   "chars": 125,
+   "tokens": 42
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 44,
+   "chars": 124,
+   "tokens": 34
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 46,
+   "chars": 110,
+   "tokens": 28
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 47,
+   "chars": 130,
+   "tokens": 29
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 48,
+   "chars": 174,
+   "tokens": 59
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Telugu",
+   "idx": 49,
+   "chars": 82,
+   "tokens": 23
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 0,
+   "chars": 83,
+   "tokens": 26
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 1,
+   "chars": 113,
+   "tokens": 28
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 3,
+   "chars": 61,
+   "tokens": 19
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 4,
+   "chars": 55,
+   "tokens": 19
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 5,
+   "chars": 127,
+   "tokens": 35
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 7,
+   "chars": 233,
+   "tokens": 71
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 8,
+   "chars": 180,
+   "tokens": 44
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 9,
+   "chars": 149,
+   "tokens": 38
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 10,
+   "chars": 147,
+   "tokens": 38
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 11,
+   "chars": 106,
+   "tokens": 31
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 12,
+   "chars": 172,
+   "tokens": 60
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 13,
+   "chars": 67,
+   "tokens": 17
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 14,
+   "chars": 66,
+   "tokens": 22
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 15,
+   "chars": 153,
+   "tokens": 35
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 16,
+   "chars": 155,
+   "tokens": 33
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 17,
+   "chars": 146,
+   "tokens": 35
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 18,
+   "chars": 117,
+   "tokens": 32
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 19,
+   "chars": 124,
+   "tokens": 41
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 20,
+   "chars": 105,
+   "tokens": 37
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 21,
+   "chars": 191,
+   "tokens": 50
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 22,
+   "chars": 110,
+   "tokens": 31
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 23,
+   "chars": 150,
+   "tokens": 35
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 24,
+   "chars": 74,
+   "tokens": 17
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 25,
+   "chars": 184,
+   "tokens": 59
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 26,
+   "chars": 114,
+   "tokens": 28
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 27,
+   "chars": 137,
+   "tokens": 33
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 28,
+   "chars": 98,
+   "tokens": 29
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 29,
+   "chars": 104,
+   "tokens": 35
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 30,
+   "chars": 156,
+   "tokens": 45
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 31,
+   "chars": 138,
+   "tokens": 47
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 32,
+   "chars": 328,
+   "tokens": 101
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 33,
+   "chars": 137,
+   "tokens": 38
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 34,
+   "chars": 163,
+   "tokens": 63
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 35,
+   "chars": 114,
+   "tokens": 35
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 36,
+   "chars": 149,
+   "tokens": 44
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 37,
+   "chars": 111,
+   "tokens": 35
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 38,
+   "chars": 155,
+   "tokens": 40
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 39,
+   "chars": 168,
+   "tokens": 42
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 40,
+   "chars": 72,
+   "tokens": 24
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 41,
+   "chars": 88,
+   "tokens": 32
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 42,
+   "chars": 89,
+   "tokens": 32
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 43,
+   "chars": 115,
+   "tokens": 51
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 44,
+   "chars": 112,
+   "tokens": 29
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 45,
+   "chars": 157,
+   "tokens": 55
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 46,
+   "chars": 91,
+   "tokens": 26
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 47,
+   "chars": 124,
+   "tokens": 34
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 48,
+   "chars": 164,
+   "tokens": 57
+  },
+  {
+   "model": "sarvam-105b",
+   "language": "Odia",
+   "idx": 49,
+   "chars": 68,
+   "tokens": 18
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 0,
+   "chars": 91,
+   "tokens": 18
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 1,
+   "chars": 96,
+   "tokens": 23
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 2,
+   "chars": 146,
+   "tokens": 27
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 3,
+   "chars": 61,
+   "tokens": 17
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 4,
+   "chars": 60,
+   "tokens": 12
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 5,
+   "chars": 133,
+   "tokens": 29
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 6,
+   "chars": 185,
+   "tokens": 35
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 7,
+   "chars": 220,
+   "tokens": 50
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 8,
+   "chars": 186,
+   "tokens": 36
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 9,
+   "chars": 122,
+   "tokens": 21
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 10,
+   "chars": 140,
+   "tokens": 30
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 11,
+   "chars": 125,
+   "tokens": 20
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 12,
+   "chars": 161,
+   "tokens": 45
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 13,
+   "chars": 55,
+   "tokens": 11
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 14,
+   "chars": 57,
+   "tokens": 17
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 15,
+   "chars": 121,
+   "tokens": 23
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 16,
+   "chars": 136,
+   "tokens": 21
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 17,
+   "chars": 124,
+   "tokens": 23
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 18,
+   "chars": 125,
+   "tokens": 24
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 19,
+   "chars": 106,
+   "tokens": 26
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 20,
+   "chars": 112,
+   "tokens": 26
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 21,
+   "chars": 208,
+   "tokens": 36
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 22,
+   "chars": 100,
+   "tokens": 27
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 23,
+   "chars": 127,
+   "tokens": 24
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 24,
+   "chars": 94,
+   "tokens": 19
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 25,
+   "chars": 175,
+   "tokens": 44
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 26,
+   "chars": 108,
+   "tokens": 25
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 27,
+   "chars": 140,
+   "tokens": 27
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 28,
+   "chars": 95,
+   "tokens": 21
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 29,
+   "chars": 111,
+   "tokens": 22
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 30,
+   "chars": 133,
+   "tokens": 22
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 31,
+   "chars": 121,
+   "tokens": 30
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 32,
+   "chars": 368,
+   "tokens": 74
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 33,
+   "chars": 109,
+   "tokens": 22
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 34,
+   "chars": 182,
+   "tokens": 43
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 35,
+   "chars": 102,
+   "tokens": 22
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 36,
+   "chars": 147,
+   "tokens": 24
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 37,
+   "chars": 99,
+   "tokens": 24
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 38,
+   "chars": 110,
+   "tokens": 20
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 39,
+   "chars": 156,
+   "tokens": 23
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 40,
+   "chars": 100,
+   "tokens": 18
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 41,
+   "chars": 106,
+   "tokens": 22
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 42,
+   "chars": 89,
+   "tokens": 18
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 43,
+   "chars": 118,
+   "tokens": 38
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 44,
+   "chars": 143,
+   "tokens": 28
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 45,
+   "chars": 158,
+   "tokens": 31
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 46,
+   "chars": 111,
+   "tokens": 22
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 47,
+   "chars": 111,
+   "tokens": 23
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 48,
+   "chars": 154,
+   "tokens": 31
+  },
+  {
+   "model": "gemma4",
+   "language": "English",
+   "idx": 49,
+   "chars": 92,
+   "tokens": 20
+  },
+  {
+   "model": "gemma4",
+   "language": "Hindi",
+   "idx": 0,
+   "chars": 89,
+   "tokens": 22
+  },
+  {
+   "model": "gemma4",
+   "language": "Hindi",
+   "idx": 1,
+   "chars": 117,
+   "tokens": 28
+  },
+  {
+   "model": "gemma4",
+   "language": "Hindi",
+   "idx": 2,
+   "chars": 138,
+   "tokens": 32
+  },
+  {
+   "model": "gemma4",
+   "language": "Hindi",
+   "idx": 3,
+   "chars": 61,
+   "tokens": 19
+  },
+  {
+   "model": "gemma4",
+   "language": "Hindi",
+   "idx": 4,
+   "chars": 70,
+   "tokens": 18
+  },
+  {
+   "model": "gemma4",
+   "language": "Hindi",
+   "idx": 5,
+   "chars": 125,
+   "tokens": 30
+  },
+  {
+   "model": "gemma4",
+   "language": "Hindi",
+   "idx": 6,
+   "chars": 196,
+   "tokens": 48
+  },
+  {
+   "model": "gemma4",
+   "language": "Hindi",
+   "idx": 7,
+   "chars": 246,
+   "tokens": 69
+  },
+  {
+   "model": "gemma4",
+   "language": "Hindi",
+   "idx": 8,
+   "chars": 172,
+   "tokens": 40
+  },
+  {
+   "model": "gemma4",
+   "language": "Hindi",
+   "idx": 9,
+   "chars": 131,
+   "tokens": 36
+  },
+  {
+   "model": "gemma4",
+   "language": "Hindi",
+   "idx": 10,
+   "chars": 141,
+   "tokens": 36
+  },
+  {
+   "model": "gemma4",
+   "language": "Hindi",
+   "idx": 11,
+   "chars": 103,
+   "tokens": 25
+  },
+  {
+   "model": "gemma4",
+   "language": "Hindi",
+   "idx": 12,
+   "chars": 162,
+   "tokens": 54
+  },
+  {
+   "model": "gemma4",
+   "language": "Hindi",
+   "idx": 13,
+   "chars": 43,
+   "tokens": 11
+  },
+  {
+   "model": "gemma4",
+   "language": "Hindi",
+   "idx": 14,
+   "chars": 47,
+   "tokens": 18
+  },
+  {
+   "model": "gemma4",
+   "language": "Hindi",
+   "idx": 15,
+   "chars": 135,
+   "tokens": 30
+  },
+  {
+   "model": "gemma4",
+   "language": "Hindi",
+   "idx": 16,
+   "chars": 149,
+   "tokens": 39
+  },
+  {
+   "model": "gemma4",
+   "language": "Hindi",
+   "idx": 17,
+   "chars": 147,
+   "tokens": 37
+  },
+  {
+   "model": "gemma4",
+   "language": "Hindi",
+   "idx": 18,
+   "chars": 121,
+   "tokens": 30
+  },
+  {
+   "model": "gemma4",
+   "language": "Hindi",
+   "idx": 19,
+   "chars": 117,
+   "tokens": 35
+  },
+  {
+   "model": "gemma4",
+   "language": "Hindi",
+   "idx": 20,
+   "chars": 115,
+   "tokens": 34
+  },
+  {
+   "model": "gemma4",
+   "language": "Hindi",
+   "idx": 21,
+   "chars": 183,
+   "tokens": 41
+  },
+  {
+   "model": "gemma4",
+   "language": "Hindi",
+   "idx": 22,
+   "chars": 136,
+   "tokens": 34
+  },
+  {
+   "model": "gemma4",
+   "language": "Hindi",
+   "idx": 23,
+   "chars": 130,
+   "tokens": 33
+  },
+  {
+   "model": "gemma4",
+   "language": "Hindi",
+   "idx": 24,
+   "chars": 89,
+   "tokens": 23
+  },
+  {
+   "model": "gemma4",
+   "language": "Hindi",
+   "idx": 25,
+   "chars": 143,
+   "tokens": 45
+  },
+  {
+   "model": "gemma4",
+   "language": "Hindi",
+   "idx": 26,
+   "chars": 120,
+   "tokens": 30
+  },
+  {
+   "model": "gemma4",
+   "language": "Hindi",
+   "idx": 27,
+   "chars": 131,
+   "tokens": 33
+  },
+  {
+   "model": "gemma4",
+   "language": "Hindi",
+   "idx": 28,
+   "chars": 111,
+   "tokens": 39
+  },
+  {
+   "model": "gemma4",
+   "language": "Hindi",
+   "idx": 29,
+   "chars": 110,
+   "tokens": 28
+  },
+  {
+   "model": "gemma4",
+   "language": "Hindi",
+   "idx": 30,
+   "chars": 162,
+   "tokens": 38
+  },
+  {
+   "model": "gemma4",
+   "language": "Hindi",
+   "idx": 31,
+   "chars": 121,
+   "tokens": 39
+  },
+  {
+   "model": "gemma4",
+   "language": "Hindi",
+   "idx": 32,
+   "chars": 381,
+   "tokens": 109
+  },
+  {
+   "model": "gemma4",
+   "language": "Hindi",
+   "idx": 33,
+   "chars": 103,
+   "tokens": 23
+  },
+  {
+   "model": "gemma4",
+   "language": "Hindi",
+   "idx": 34,
+   "chars": 169,
+   "tokens": 55
+  },
+  {
+   "model": "gemma4",
+   "language": "Hindi",
+   "idx": 35,
+   "chars": 100,
+   "tokens": 27
+  },
+  {
+   "model": "gemma4",
+   "language": "Hindi",
+   "idx": 36,
+   "chars": 136,
+   "tokens": 34
+  },
+  {
+   "model": "gemma4",
+   "language": "Hindi",
+   "idx": 37,
+   "chars": 108,
+   "tokens": 32
+  },
+  {
+   "model": "gemma4",
+   "language": "Hindi",
+   "idx": 38,
+   "chars": 137,
+   "tokens": 33
+  },
+  {
+   "model": "gemma4",
+   "language": "Hindi",
+   "idx": 39,
+   "chars": 154,
+   "tokens": 35
+  },
+  {
+   "model": "gemma4",
+   "language": "Hindi",
+   "idx": 40,
+   "chars": 75,
+   "tokens": 21
+  },
+  {
+   "model": "gemma4",
+   "language": "Hindi",
+   "idx": 41,
+   "chars": 118,
+   "tokens": 32
+  },
+  {
+   "model": "gemma4",
+   "language": "Hindi",
+   "idx": 42,
+   "chars": 88,
+   "tokens": 20
+  },
+  {
+   "model": "gemma4",
+   "language": "Hindi",
+   "idx": 49,
+   "chars": 73,
+   "tokens": 19
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 0,
+   "chars": 90,
+   "tokens": 24
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 1,
+   "chars": 97,
+   "tokens": 24
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 2,
+   "chars": 130,
+   "tokens": 33
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 3,
+   "chars": 63,
+   "tokens": 18
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 4,
+   "chars": 70,
+   "tokens": 21
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 5,
+   "chars": 100,
+   "tokens": 29
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 6,
+   "chars": 202,
+   "tokens": 56
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 7,
+   "chars": 204,
+   "tokens": 61
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 8,
+   "chars": 189,
+   "tokens": 45
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 9,
+   "chars": 153,
+   "tokens": 40
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 10,
+   "chars": 174,
+   "tokens": 51
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 11,
+   "chars": 129,
+   "tokens": 37
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 12,
+   "chars": 187,
+   "tokens": 59
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 13,
+   "chars": 34,
+   "tokens": 11
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 14,
+   "chars": 56,
+   "tokens": 25
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 15,
+   "chars": 135,
+   "tokens": 31
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 16,
+   "chars": 148,
+   "tokens": 40
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 17,
+   "chars": 134,
+   "tokens": 33
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 18,
+   "chars": 111,
+   "tokens": 26
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 19,
+   "chars": 105,
+   "tokens": 29
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 20,
+   "chars": 124,
+   "tokens": 39
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 21,
+   "chars": 195,
+   "tokens": 52
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 22,
+   "chars": 136,
+   "tokens": 32
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 23,
+   "chars": 132,
+   "tokens": 34
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 24,
+   "chars": 92,
+   "tokens": 24
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 26,
+   "chars": 123,
+   "tokens": 35
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 27,
+   "chars": 144,
+   "tokens": 35
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 28,
+   "chars": 95,
+   "tokens": 29
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 29,
+   "chars": 107,
+   "tokens": 30
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 30,
+   "chars": 169,
+   "tokens": 46
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 31,
+   "chars": 130,
+   "tokens": 43
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 32,
+   "chars": 355,
+   "tokens": 104
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 33,
+   "chars": 96,
+   "tokens": 27
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 34,
+   "chars": 159,
+   "tokens": 61
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 35,
+   "chars": 96,
+   "tokens": 28
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 36,
+   "chars": 117,
+   "tokens": 35
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 37,
+   "chars": 106,
+   "tokens": 33
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 38,
+   "chars": 132,
+   "tokens": 39
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 39,
+   "chars": 149,
+   "tokens": 34
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 40,
+   "chars": 79,
+   "tokens": 25
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 41,
+   "chars": 83,
+   "tokens": 26
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 42,
+   "chars": 96,
+   "tokens": 26
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 43,
+   "chars": 109,
+   "tokens": 45
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 44,
+   "chars": 134,
+   "tokens": 37
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 45,
+   "chars": 156,
+   "tokens": 53
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 46,
+   "chars": 112,
+   "tokens": 31
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 47,
+   "chars": 115,
+   "tokens": 30
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 48,
+   "chars": 144,
+   "tokens": 49
+  },
+  {
+   "model": "gemma4",
+   "language": "Marathi",
+   "idx": 49,
+   "chars": 91,
+   "tokens": 27
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 0,
+   "chars": 115,
+   "tokens": 25
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 1,
+   "chars": 136,
+   "tokens": 26
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 2,
+   "chars": 140,
+   "tokens": 30
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 3,
+   "chars": 66,
+   "tokens": 24
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 4,
+   "chars": 85,
+   "tokens": 23
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 5,
+   "chars": 152,
+   "tokens": 32
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 6,
+   "chars": 225,
+   "tokens": 61
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 7,
+   "chars": 305,
+   "tokens": 91
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 8,
+   "chars": 193,
+   "tokens": 44
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 9,
+   "chars": 149,
+   "tokens": 34
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 10,
+   "chars": 163,
+   "tokens": 43
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 11,
+   "chars": 153,
+   "tokens": 43
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 12,
+   "chars": 194,
+   "tokens": 68
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 13,
+   "chars": 50,
+   "tokens": 12
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 14,
+   "chars": 70,
+   "tokens": 24
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 15,
+   "chars": 148,
+   "tokens": 35
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 16,
+   "chars": 173,
+   "tokens": 42
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 17,
+   "chars": 143,
+   "tokens": 34
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 18,
+   "chars": 156,
+   "tokens": 43
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 19,
+   "chars": 119,
+   "tokens": 33
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 20,
+   "chars": 146,
+   "tokens": 38
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 21,
+   "chars": 235,
+   "tokens": 54
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 22,
+   "chars": 117,
+   "tokens": 36
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 23,
+   "chars": 190,
+   "tokens": 42
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 24,
+   "chars": 114,
+   "tokens": 29
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 25,
+   "chars": 217,
+   "tokens": 65
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 26,
+   "chars": 135,
+   "tokens": 36
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 27,
+   "chars": 158,
+   "tokens": 34
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 28,
+   "chars": 114,
+   "tokens": 28
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 29,
+   "chars": 120,
+   "tokens": 31
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 30,
+   "chars": 167,
+   "tokens": 44
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 32,
+   "chars": 385,
+   "tokens": 110
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 33,
+   "chars": 136,
+   "tokens": 38
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 34,
+   "chars": 211,
+   "tokens": 59
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 35,
+   "chars": 103,
+   "tokens": 28
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 37,
+   "chars": 151,
+   "tokens": 40
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 38,
+   "chars": 148,
+   "tokens": 32
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 39,
+   "chars": 177,
+   "tokens": 45
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 40,
+   "chars": 94,
+   "tokens": 23
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 41,
+   "chars": 143,
+   "tokens": 38
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 42,
+   "chars": 119,
+   "tokens": 27
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 43,
+   "chars": 119,
+   "tokens": 43
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 44,
+   "chars": 151,
+   "tokens": 38
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 45,
+   "chars": 201,
+   "tokens": 52
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 46,
+   "chars": 111,
+   "tokens": 32
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 47,
+   "chars": 154,
+   "tokens": 33
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 48,
+   "chars": 193,
+   "tokens": 54
+  },
+  {
+   "model": "gemma4",
+   "language": "Tamil",
+   "idx": 49,
+   "chars": 90,
+   "tokens": 22
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 0,
+   "chars": 106,
+   "tokens": 40
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 1,
+   "chars": 85,
+   "tokens": 26
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 2,
+   "chars": 122,
+   "tokens": 40
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 3,
+   "chars": 72,
+   "tokens": 31
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 4,
+   "chars": 83,
+   "tokens": 29
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 5,
+   "chars": 108,
+   "tokens": 36
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 6,
+   "chars": 194,
+   "tokens": 62
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 7,
+   "chars": 234,
+   "tokens": 86
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 9,
+   "chars": 125,
+   "tokens": 39
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 10,
+   "chars": 145,
+   "tokens": 54
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 11,
+   "chars": 111,
+   "tokens": 37
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 12,
+   "chars": 169,
+   "tokens": 64
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 13,
+   "chars": 56,
+   "tokens": 17
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 14,
+   "chars": 72,
+   "tokens": 31
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 15,
+   "chars": 134,
+   "tokens": 50
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 16,
+   "chars": 132,
+   "tokens": 40
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 17,
+   "chars": 126,
+   "tokens": 48
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 18,
+   "chars": 129,
+   "tokens": 41
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 19,
+   "chars": 116,
+   "tokens": 41
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 20,
+   "chars": 112,
+   "tokens": 46
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 21,
+   "chars": 181,
+   "tokens": 66
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 22,
+   "chars": 105,
+   "tokens": 40
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 23,
+   "chars": 150,
+   "tokens": 54
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 24,
+   "chars": 77,
+   "tokens": 28
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 25,
+   "chars": 184,
+   "tokens": 63
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 26,
+   "chars": 119,
+   "tokens": 43
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 27,
+   "chars": 112,
+   "tokens": 41
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 29,
+   "chars": 113,
+   "tokens": 48
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 30,
+   "chars": 144,
+   "tokens": 46
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 31,
+   "chars": 124,
+   "tokens": 55
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 32,
+   "chars": 351,
+   "tokens": 129
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 33,
+   "chars": 122,
+   "tokens": 50
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 34,
+   "chars": 185,
+   "tokens": 63
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 35,
+   "chars": 137,
+   "tokens": 49
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 36,
+   "chars": 145,
+   "tokens": 46
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 37,
+   "chars": 191,
+   "tokens": 64
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 38,
+   "chars": 129,
+   "tokens": 49
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 39,
+   "chars": 142,
+   "tokens": 52
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 40,
+   "chars": 86,
+   "tokens": 24
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 41,
+   "chars": 85,
+   "tokens": 32
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 42,
+   "chars": 111,
+   "tokens": 42
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 43,
+   "chars": 125,
+   "tokens": 49
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 44,
+   "chars": 124,
+   "tokens": 44
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 45,
+   "chars": 175,
+   "tokens": 63
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 46,
+   "chars": 110,
+   "tokens": 36
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 47,
+   "chars": 130,
+   "tokens": 44
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 48,
+   "chars": 174,
+   "tokens": 68
+  },
+  {
+   "model": "gemma4",
+   "language": "Telugu",
+   "idx": 49,
+   "chars": 82,
+   "tokens": 27
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 0,
+   "chars": 83,
+   "tokens": 63
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 1,
+   "chars": 113,
+   "tokens": 72
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 2,
+   "chars": 176,
+   "tokens": 114
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 3,
+   "chars": 61,
+   "tokens": 42
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 4,
+   "chars": 55,
+   "tokens": 41
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 5,
+   "chars": 127,
+   "tokens": 84
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 6,
+   "chars": 162,
+   "tokens": 106
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 7,
+   "chars": 233,
+   "tokens": 157
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 8,
+   "chars": 180,
+   "tokens": 118
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 9,
+   "chars": 149,
+   "tokens": 96
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 10,
+   "chars": 147,
+   "tokens": 104
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 11,
+   "chars": 106,
+   "tokens": 76
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 12,
+   "chars": 172,
+   "tokens": 125
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 13,
+   "chars": 67,
+   "tokens": 49
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 14,
+   "chars": 66,
+   "tokens": 53
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 15,
+   "chars": 153,
+   "tokens": 98
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 16,
+   "chars": 155,
+   "tokens": 105
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 17,
+   "chars": 146,
+   "tokens": 106
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 18,
+   "chars": 117,
+   "tokens": 76
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 19,
+   "chars": 124,
+   "tokens": 89
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 20,
+   "chars": 105,
+   "tokens": 71
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 21,
+   "chars": 191,
+   "tokens": 131
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 22,
+   "chars": 110,
+   "tokens": 78
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 23,
+   "chars": 150,
+   "tokens": 103
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 24,
+   "chars": 74,
+   "tokens": 54
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 25,
+   "chars": 184,
+   "tokens": 129
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 26,
+   "chars": 114,
+   "tokens": 86
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 28,
+   "chars": 98,
+   "tokens": 72
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 29,
+   "chars": 104,
+   "tokens": 81
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 30,
+   "chars": 156,
+   "tokens": 98
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 31,
+   "chars": 138,
+   "tokens": 106
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 32,
+   "chars": 328,
+   "tokens": 231
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 33,
+   "chars": 137,
+   "tokens": 93
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 34,
+   "chars": 163,
+   "tokens": 122
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 35,
+   "chars": 114,
+   "tokens": 78
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 36,
+   "chars": 149,
+   "tokens": 106
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 37,
+   "chars": 111,
+   "tokens": 85
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 38,
+   "chars": 155,
+   "tokens": 98
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 39,
+   "chars": 168,
+   "tokens": 121
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 40,
+   "chars": 72,
+   "tokens": 49
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 41,
+   "chars": 88,
+   "tokens": 68
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 42,
+   "chars": 89,
+   "tokens": 65
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 43,
+   "chars": 115,
+   "tokens": 85
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 44,
+   "chars": 112,
+   "tokens": 78
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 45,
+   "chars": 157,
+   "tokens": 126
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 46,
+   "chars": 91,
+   "tokens": 63
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 47,
+   "chars": 124,
+   "tokens": 91
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 48,
+   "chars": 164,
+   "tokens": 131
+  },
+  {
+   "model": "gemma4",
+   "language": "Odia",
+   "idx": 49,
+   "chars": 68,
+   "tokens": 46
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 0,
+   "chars": 91,
+   "tokens": 19
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 1,
+   "chars": 96,
+   "tokens": 22
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 2,
+   "chars": 146,
+   "tokens": 27
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 3,
+   "chars": 61,
+   "tokens": 17
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 4,
+   "chars": 60,
+   "tokens": 12
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 5,
+   "chars": 133,
+   "tokens": 28
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 6,
+   "chars": 185,
+   "tokens": 34
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 7,
+   "chars": 220,
+   "tokens": 48
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 8,
+   "chars": 186,
+   "tokens": 39
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 9,
+   "chars": 122,
+   "tokens": 23
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 10,
+   "chars": 140,
+   "tokens": 30
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 11,
+   "chars": 125,
+   "tokens": 21
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 12,
+   "chars": 161,
+   "tokens": 46
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 13,
+   "chars": 55,
+   "tokens": 11
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 14,
+   "chars": 57,
+   "tokens": 17
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 15,
+   "chars": 121,
+   "tokens": 23
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 16,
+   "chars": 136,
+   "tokens": 21
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 17,
+   "chars": 124,
+   "tokens": 23
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 18,
+   "chars": 125,
+   "tokens": 24
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 19,
+   "chars": 106,
+   "tokens": 26
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 20,
+   "chars": 112,
+   "tokens": 25
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 21,
+   "chars": 208,
+   "tokens": 36
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 22,
+   "chars": 100,
+   "tokens": 26
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 23,
+   "chars": 127,
+   "tokens": 24
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 24,
+   "chars": 94,
+   "tokens": 18
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 25,
+   "chars": 175,
+   "tokens": 44
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 26,
+   "chars": 108,
+   "tokens": 24
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 27,
+   "chars": 140,
+   "tokens": 27
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 28,
+   "chars": 95,
+   "tokens": 23
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 29,
+   "chars": 111,
+   "tokens": 22
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 30,
+   "chars": 133,
+   "tokens": 22
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 31,
+   "chars": 121,
+   "tokens": 30
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 32,
+   "chars": 368,
+   "tokens": 76
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 33,
+   "chars": 109,
+   "tokens": 22
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 34,
+   "chars": 182,
+   "tokens": 47
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 35,
+   "chars": 102,
+   "tokens": 22
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 36,
+   "chars": 147,
+   "tokens": 24
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 37,
+   "chars": 99,
+   "tokens": 24
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 38,
+   "chars": 110,
+   "tokens": 20
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 39,
+   "chars": 156,
+   "tokens": 25
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 40,
+   "chars": 100,
+   "tokens": 19
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 41,
+   "chars": 106,
+   "tokens": 22
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 42,
+   "chars": 89,
+   "tokens": 18
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 43,
+   "chars": 118,
+   "tokens": 39
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 44,
+   "chars": 143,
+   "tokens": 28
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 45,
+   "chars": 158,
+   "tokens": 33
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 46,
+   "chars": 111,
+   "tokens": 22
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 47,
+   "chars": 111,
+   "tokens": 24
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 48,
+   "chars": 154,
+   "tokens": 32
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "English",
+   "idx": 49,
+   "chars": 92,
+   "tokens": 19
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 0,
+   "chars": 89,
+   "tokens": 36
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 1,
+   "chars": 117,
+   "tokens": 42
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 2,
+   "chars": 138,
+   "tokens": 50
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 3,
+   "chars": 61,
+   "tokens": 28
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 4,
+   "chars": 70,
+   "tokens": 28
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 5,
+   "chars": 125,
+   "tokens": 50
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 6,
+   "chars": 196,
+   "tokens": 80
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 7,
+   "chars": 246,
+   "tokens": 105
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 8,
+   "chars": 172,
+   "tokens": 67
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 9,
+   "chars": 131,
+   "tokens": 58
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 10,
+   "chars": 141,
+   "tokens": 61
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 11,
+   "chars": 103,
+   "tokens": 45
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 12,
+   "chars": 162,
+   "tokens": 79
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 13,
+   "chars": 43,
+   "tokens": 17
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 14,
+   "chars": 47,
+   "tokens": 29
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 15,
+   "chars": 135,
+   "tokens": 58
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 16,
+   "chars": 149,
+   "tokens": 60
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 17,
+   "chars": 147,
+   "tokens": 63
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 18,
+   "chars": 121,
+   "tokens": 47
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 19,
+   "chars": 117,
+   "tokens": 51
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 20,
+   "chars": 115,
+   "tokens": 48
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 21,
+   "chars": 183,
+   "tokens": 74
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 22,
+   "chars": 136,
+   "tokens": 45
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 23,
+   "chars": 130,
+   "tokens": 61
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 24,
+   "chars": 89,
+   "tokens": 31
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 25,
+   "chars": 143,
+   "tokens": 64
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 26,
+   "chars": 120,
+   "tokens": 47
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 27,
+   "chars": 131,
+   "tokens": 55
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 28,
+   "chars": 111,
+   "tokens": 47
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 29,
+   "chars": 110,
+   "tokens": 48
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 30,
+   "chars": 162,
+   "tokens": 67
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 31,
+   "chars": 121,
+   "tokens": 63
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 32,
+   "chars": 381,
+   "tokens": 163
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 33,
+   "chars": 103,
+   "tokens": 41
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 34,
+   "chars": 169,
+   "tokens": 73
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 35,
+   "chars": 100,
+   "tokens": 47
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 36,
+   "chars": 136,
+   "tokens": 52
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 37,
+   "chars": 108,
+   "tokens": 42
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 38,
+   "chars": 137,
+   "tokens": 55
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 39,
+   "chars": 154,
+   "tokens": 58
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 40,
+   "chars": 75,
+   "tokens": 35
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 41,
+   "chars": 118,
+   "tokens": 48
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 42,
+   "chars": 88,
+   "tokens": 33
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 43,
+   "chars": 102,
+   "tokens": 57
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 44,
+   "chars": 160,
+   "tokens": 69
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 45,
+   "chars": 161,
+   "tokens": 65
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 46,
+   "chars": 107,
+   "tokens": 44
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 47,
+   "chars": 114,
+   "tokens": 48
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 48,
+   "chars": 151,
+   "tokens": 62
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Hindi",
+   "idx": 49,
+   "chars": 73,
+   "tokens": 33
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Marathi",
+   "idx": 0,
+   "chars": 90,
+   "tokens": 46
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Marathi",
+   "idx": 1,
+   "chars": 97,
+   "tokens": 45
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Marathi",
+   "idx": 2,
+   "chars": 130,
+   "tokens": 53
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Marathi",
+   "idx": 3,
+   "chars": 63,
+   "tokens": 36
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Marathi",
+   "idx": 7,
+   "chars": 204,
+   "tokens": 95
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Marathi",
+   "idx": 12,
+   "chars": 187,
+   "tokens": 93
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Marathi",
+   "idx": 16,
+   "chars": 148,
+   "tokens": 73
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Marathi",
+   "idx": 17,
+   "chars": 134,
+   "tokens": 58
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Marathi",
+   "idx": 19,
+   "chars": 105,
+   "tokens": 52
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Marathi",
+   "idx": 22,
+   "chars": 136,
+   "tokens": 59
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Marathi",
+   "idx": 23,
+   "chars": 132,
+   "tokens": 67
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Marathi",
+   "idx": 26,
+   "chars": 123,
+   "tokens": 56
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Marathi",
+   "idx": 27,
+   "chars": 144,
+   "tokens": 59
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Marathi",
+   "idx": 30,
+   "chars": 169,
+   "tokens": 72
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Marathi",
+   "idx": 31,
+   "chars": 130,
+   "tokens": 68
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Marathi",
+   "idx": 32,
+   "chars": 355,
+   "tokens": 171
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Marathi",
+   "idx": 33,
+   "chars": 96,
+   "tokens": 45
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Marathi",
+   "idx": 34,
+   "chars": 159,
+   "tokens": 87
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Marathi",
+   "idx": 35,
+   "chars": 96,
+   "tokens": 48
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Marathi",
+   "idx": 36,
+   "chars": 117,
+   "tokens": 54
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Marathi",
+   "idx": 37,
+   "chars": 106,
+   "tokens": 47
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Marathi",
+   "idx": 38,
+   "chars": 132,
+   "tokens": 67
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Marathi",
+   "idx": 39,
+   "chars": 149,
+   "tokens": 69
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Marathi",
+   "idx": 40,
+   "chars": 79,
+   "tokens": 39
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Marathi",
+   "idx": 42,
+   "chars": 96,
+   "tokens": 45
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Marathi",
+   "idx": 43,
+   "chars": 109,
+   "tokens": 63
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Marathi",
+   "idx": 44,
+   "chars": 134,
+   "tokens": 53
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Marathi",
+   "idx": 45,
+   "chars": 156,
+   "tokens": 80
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Marathi",
+   "idx": 46,
+   "chars": 112,
+   "tokens": 50
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Marathi",
+   "idx": 47,
+   "chars": 115,
+   "tokens": 52
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Marathi",
+   "idx": 48,
+   "chars": 144,
+   "tokens": 73
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Marathi",
+   "idx": 49,
+   "chars": 91,
+   "tokens": 40
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 0,
+   "chars": 115,
+   "tokens": 47
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 1,
+   "chars": 136,
+   "tokens": 53
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 2,
+   "chars": 140,
+   "tokens": 62
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 3,
+   "chars": 66,
+   "tokens": 36
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 4,
+   "chars": 85,
+   "tokens": 39
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 5,
+   "chars": 152,
+   "tokens": 69
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 6,
+   "chars": 225,
+   "tokens": 102
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 7,
+   "chars": 305,
+   "tokens": 152
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 8,
+   "chars": 193,
+   "tokens": 93
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 9,
+   "chars": 149,
+   "tokens": 67
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 10,
+   "chars": 163,
+   "tokens": 73
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 11,
+   "chars": 153,
+   "tokens": 68
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 12,
+   "chars": 194,
+   "tokens": 110
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 13,
+   "chars": 50,
+   "tokens": 22
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 15,
+   "chars": 148,
+   "tokens": 63
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 16,
+   "chars": 173,
+   "tokens": 76
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 17,
+   "chars": 143,
+   "tokens": 63
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 18,
+   "chars": 156,
+   "tokens": 72
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 19,
+   "chars": 119,
+   "tokens": 57
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 20,
+   "chars": 146,
+   "tokens": 69
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 21,
+   "chars": 235,
+   "tokens": 107
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 22,
+   "chars": 117,
+   "tokens": 61
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 23,
+   "chars": 190,
+   "tokens": 92
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 24,
+   "chars": 114,
+   "tokens": 52
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 25,
+   "chars": 217,
+   "tokens": 105
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 26,
+   "chars": 135,
+   "tokens": 60
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 27,
+   "chars": 158,
+   "tokens": 66
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 28,
+   "chars": 114,
+   "tokens": 54
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 29,
+   "chars": 120,
+   "tokens": 62
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 30,
+   "chars": 167,
+   "tokens": 79
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 32,
+   "chars": 385,
+   "tokens": 178
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 33,
+   "chars": 136,
+   "tokens": 65
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 34,
+   "chars": 211,
+   "tokens": 106
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 35,
+   "chars": 103,
+   "tokens": 44
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 36,
+   "chars": 139,
+   "tokens": 69
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 38,
+   "chars": 148,
+   "tokens": 63
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 39,
+   "chars": 177,
+   "tokens": 73
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 40,
+   "chars": 94,
+   "tokens": 42
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 41,
+   "chars": 143,
+   "tokens": 66
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 42,
+   "chars": 119,
+   "tokens": 56
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 43,
+   "chars": 119,
+   "tokens": 63
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 44,
+   "chars": 151,
+   "tokens": 66
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 45,
+   "chars": 201,
+   "tokens": 96
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 46,
+   "chars": 111,
+   "tokens": 54
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 47,
+   "chars": 154,
+   "tokens": 71
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 48,
+   "chars": 193,
+   "tokens": 90
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Tamil",
+   "idx": 49,
+   "chars": 90,
+   "tokens": 40
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 0,
+   "chars": 106,
+   "tokens": 63
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 1,
+   "chars": 85,
+   "tokens": 49
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 2,
+   "chars": 122,
+   "tokens": 74
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 3,
+   "chars": 72,
+   "tokens": 48
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 4,
+   "chars": 83,
+   "tokens": 45
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 5,
+   "chars": 108,
+   "tokens": 61
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 6,
+   "chars": 194,
+   "tokens": 111
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 7,
+   "chars": 234,
+   "tokens": 140
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 8,
+   "chars": 163,
+   "tokens": 86
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 9,
+   "chars": 125,
+   "tokens": 70
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 10,
+   "chars": 145,
+   "tokens": 91
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 11,
+   "chars": 111,
+   "tokens": 63
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 12,
+   "chars": 169,
+   "tokens": 82
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 13,
+   "chars": 56,
+   "tokens": 32
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 14,
+   "chars": 72,
+   "tokens": 44
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 15,
+   "chars": 134,
+   "tokens": 70
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 16,
+   "chars": 132,
+   "tokens": 69
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 17,
+   "chars": 126,
+   "tokens": 76
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 18,
+   "chars": 129,
+   "tokens": 68
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 19,
+   "chars": 116,
+   "tokens": 67
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 20,
+   "chars": 112,
+   "tokens": 67
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 21,
+   "chars": 181,
+   "tokens": 116
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 22,
+   "chars": 105,
+   "tokens": 71
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 23,
+   "chars": 150,
+   "tokens": 86
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 24,
+   "chars": 77,
+   "tokens": 50
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 25,
+   "chars": 184,
+   "tokens": 104
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 26,
+   "chars": 119,
+   "tokens": 69
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 27,
+   "chars": 112,
+   "tokens": 65
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 29,
+   "chars": 113,
+   "tokens": 68
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 30,
+   "chars": 144,
+   "tokens": 88
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 31,
+   "chars": 124,
+   "tokens": 77
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 32,
+   "chars": 351,
+   "tokens": 206
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 33,
+   "chars": 122,
+   "tokens": 79
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 34,
+   "chars": 185,
+   "tokens": 108
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 35,
+   "chars": 137,
+   "tokens": 81
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 36,
+   "chars": 145,
+   "tokens": 84
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 37,
+   "chars": 191,
+   "tokens": 111
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 38,
+   "chars": 129,
+   "tokens": 75
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 39,
+   "chars": 142,
+   "tokens": 81
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 40,
+   "chars": 86,
+   "tokens": 43
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 41,
+   "chars": 85,
+   "tokens": 52
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 42,
+   "chars": 111,
+   "tokens": 66
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 43,
+   "chars": 125,
+   "tokens": 72
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 44,
+   "chars": 124,
+   "tokens": 77
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 45,
+   "chars": 175,
+   "tokens": 100
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 46,
+   "chars": 110,
+   "tokens": 56
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 47,
+   "chars": 130,
+   "tokens": 71
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 48,
+   "chars": 174,
+   "tokens": 102
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Telugu",
+   "idx": 49,
+   "chars": 82,
+   "tokens": 50
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 0,
+   "chars": 83,
+   "tokens": 71
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 1,
+   "chars": 113,
+   "tokens": 85
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 2,
+   "chars": 176,
+   "tokens": 127
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 3,
+   "chars": 61,
+   "tokens": 48
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 4,
+   "chars": 55,
+   "tokens": 47
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 5,
+   "chars": 127,
+   "tokens": 100
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 6,
+   "chars": 162,
+   "tokens": 118
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 7,
+   "chars": 233,
+   "tokens": 178
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 8,
+   "chars": 180,
+   "tokens": 131
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 9,
+   "chars": 149,
+   "tokens": 111
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 10,
+   "chars": 147,
+   "tokens": 120
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 11,
+   "chars": 106,
+   "tokens": 88
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 12,
+   "chars": 172,
+   "tokens": 142
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 13,
+   "chars": 67,
+   "tokens": 57
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 14,
+   "chars": 66,
+   "tokens": 55
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 15,
+   "chars": 153,
+   "tokens": 115
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 16,
+   "chars": 155,
+   "tokens": 113
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 17,
+   "chars": 146,
+   "tokens": 120
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 18,
+   "chars": 117,
+   "tokens": 84
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 19,
+   "chars": 124,
+   "tokens": 97
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 20,
+   "chars": 105,
+   "tokens": 81
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 21,
+   "chars": 191,
+   "tokens": 151
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 22,
+   "chars": 110,
+   "tokens": 89
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 23,
+   "chars": 150,
+   "tokens": 120
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 24,
+   "chars": 74,
+   "tokens": 61
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 25,
+   "chars": 184,
+   "tokens": 153
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 26,
+   "chars": 114,
+   "tokens": 94
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 27,
+   "chars": 137,
+   "tokens": 111
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 28,
+   "chars": 98,
+   "tokens": 80
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 30,
+   "chars": 156,
+   "tokens": 117
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 31,
+   "chars": 138,
+   "tokens": 122
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 32,
+   "chars": 328,
+   "tokens": 271
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 33,
+   "chars": 137,
+   "tokens": 101
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 34,
+   "chars": 163,
+   "tokens": 137
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 35,
+   "chars": 114,
+   "tokens": 87
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 36,
+   "chars": 149,
+   "tokens": 122
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 37,
+   "chars": 111,
+   "tokens": 94
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 38,
+   "chars": 155,
+   "tokens": 108
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 39,
+   "chars": 168,
+   "tokens": 142
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 40,
+   "chars": 72,
+   "tokens": 60
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 41,
+   "chars": 88,
+   "tokens": 75
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 42,
+   "chars": 89,
+   "tokens": 72
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 43,
+   "chars": 115,
+   "tokens": 99
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 44,
+   "chars": 112,
+   "tokens": 92
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 45,
+   "chars": 157,
+   "tokens": 138
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 46,
+   "chars": 91,
+   "tokens": 71
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 47,
+   "chars": 124,
+   "tokens": 100
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 48,
+   "chars": 164,
+   "tokens": 143
+  },
+  {
+   "model": "qwen38-27b",
+   "language": "Odia",
+   "idx": 49,
+   "chars": 68,
+   "tokens": 51
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 0,
+   "chars": 91,
+   "tokens": 19
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 1,
+   "chars": 96,
+   "tokens": 22
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 2,
+   "chars": 146,
+   "tokens": 27
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 3,
+   "chars": 61,
+   "tokens": 15
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 4,
+   "chars": 60,
+   "tokens": 12
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 5,
+   "chars": 133,
+   "tokens": 28
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 6,
+   "chars": 185,
+   "tokens": 34
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 7,
+   "chars": 220,
+   "tokens": 48
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 8,
+   "chars": 186,
+   "tokens": 38
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 9,
+   "chars": 122,
+   "tokens": 23
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 10,
+   "chars": 140,
+   "tokens": 30
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 11,
+   "chars": 125,
+   "tokens": 22
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 12,
+   "chars": 161,
+   "tokens": 43
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 13,
+   "chars": 55,
+   "tokens": 11
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 14,
+   "chars": 57,
+   "tokens": 15
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 15,
+   "chars": 121,
+   "tokens": 24
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 16,
+   "chars": 136,
+   "tokens": 21
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 17,
+   "chars": 124,
+   "tokens": 23
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 18,
+   "chars": 125,
+   "tokens": 24
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 19,
+   "chars": 106,
+   "tokens": 26
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 20,
+   "chars": 112,
+   "tokens": 25
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 21,
+   "chars": 208,
+   "tokens": 37
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 22,
+   "chars": 100,
+   "tokens": 23
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 23,
+   "chars": 127,
+   "tokens": 25
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 24,
+   "chars": 94,
+   "tokens": 18
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 25,
+   "chars": 175,
+   "tokens": 42
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 26,
+   "chars": 108,
+   "tokens": 24
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 27,
+   "chars": 140,
+   "tokens": 27
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 28,
+   "chars": 95,
+   "tokens": 21
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 29,
+   "chars": 111,
+   "tokens": 22
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 30,
+   "chars": 133,
+   "tokens": 22
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 31,
+   "chars": 121,
+   "tokens": 28
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 32,
+   "chars": 368,
+   "tokens": 71
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 33,
+   "chars": 109,
+   "tokens": 22
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 34,
+   "chars": 182,
+   "tokens": 46
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 35,
+   "chars": 102,
+   "tokens": 22
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 36,
+   "chars": 147,
+   "tokens": 24
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 37,
+   "chars": 99,
+   "tokens": 26
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 38,
+   "chars": 110,
+   "tokens": 20
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 39,
+   "chars": 156,
+   "tokens": 24
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 40,
+   "chars": 100,
+   "tokens": 19
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 41,
+   "chars": 106,
+   "tokens": 24
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 42,
+   "chars": 89,
+   "tokens": 18
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 43,
+   "chars": 118,
+   "tokens": 35
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 44,
+   "chars": 143,
+   "tokens": 29
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 45,
+   "chars": 158,
+   "tokens": 33
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 46,
+   "chars": 111,
+   "tokens": 22
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 47,
+   "chars": 111,
+   "tokens": 23
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 48,
+   "chars": 154,
+   "tokens": 32
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "English",
+   "idx": 49,
+   "chars": 92,
+   "tokens": 19
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 0,
+   "chars": 89,
+   "tokens": 54
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 1,
+   "chars": 117,
+   "tokens": 71
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 2,
+   "chars": 138,
+   "tokens": 80
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 3,
+   "chars": 61,
+   "tokens": 33
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 4,
+   "chars": 70,
+   "tokens": 37
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 5,
+   "chars": 125,
+   "tokens": 71
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 6,
+   "chars": 196,
+   "tokens": 110
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 7,
+   "chars": 246,
+   "tokens": 143
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 8,
+   "chars": 172,
+   "tokens": 98
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 9,
+   "chars": 131,
+   "tokens": 77
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 10,
+   "chars": 141,
+   "tokens": 81
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 11,
+   "chars": 103,
+   "tokens": 62
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 12,
+   "chars": 162,
+   "tokens": 97
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 13,
+   "chars": 43,
+   "tokens": 28
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 14,
+   "chars": 47,
+   "tokens": 31
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 15,
+   "chars": 135,
+   "tokens": 71
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 16,
+   "chars": 149,
+   "tokens": 89
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 17,
+   "chars": 147,
+   "tokens": 83
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 18,
+   "chars": 121,
+   "tokens": 64
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 19,
+   "chars": 117,
+   "tokens": 71
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 20,
+   "chars": 115,
+   "tokens": 67
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 21,
+   "chars": 183,
+   "tokens": 100
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 22,
+   "chars": 136,
+   "tokens": 68
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 23,
+   "chars": 130,
+   "tokens": 84
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 24,
+   "chars": 89,
+   "tokens": 52
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 25,
+   "chars": 143,
+   "tokens": 82
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 26,
+   "chars": 120,
+   "tokens": 71
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 27,
+   "chars": 131,
+   "tokens": 75
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 28,
+   "chars": 111,
+   "tokens": 61
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 29,
+   "chars": 110,
+   "tokens": 59
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 30,
+   "chars": 162,
+   "tokens": 88
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 31,
+   "chars": 121,
+   "tokens": 74
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 32,
+   "chars": 381,
+   "tokens": 229
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 33,
+   "chars": 103,
+   "tokens": 57
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 34,
+   "chars": 169,
+   "tokens": 102
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 35,
+   "chars": 100,
+   "tokens": 60
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 36,
+   "chars": 136,
+   "tokens": 72
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 37,
+   "chars": 108,
+   "tokens": 63
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 38,
+   "chars": 137,
+   "tokens": 79
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 39,
+   "chars": 154,
+   "tokens": 82
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 40,
+   "chars": 75,
+   "tokens": 43
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 41,
+   "chars": 118,
+   "tokens": 61
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 42,
+   "chars": 88,
+   "tokens": 52
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 43,
+   "chars": 102,
+   "tokens": 69
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 44,
+   "chars": 160,
+   "tokens": 89
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 45,
+   "chars": 161,
+   "tokens": 95
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 46,
+   "chars": 107,
+   "tokens": 62
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 47,
+   "chars": 114,
+   "tokens": 66
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 48,
+   "chars": 151,
+   "tokens": 84
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Hindi",
+   "idx": 49,
+   "chars": 73,
+   "tokens": 44
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Marathi",
+   "idx": 0,
+   "chars": 90,
+   "tokens": 55
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Marathi",
+   "idx": 1,
+   "chars": 97,
+   "tokens": 60
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Marathi",
+   "idx": 3,
+   "chars": 63,
+   "tokens": 37
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Marathi",
+   "idx": 4,
+   "chars": 70,
+   "tokens": 43
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Marathi",
+   "idx": 5,
+   "chars": 100,
+   "tokens": 62
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Marathi",
+   "idx": 6,
+   "chars": 202,
+   "tokens": 114
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Marathi",
+   "idx": 7,
+   "chars": 204,
+   "tokens": 129
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Marathi",
+   "idx": 8,
+   "chars": 189,
+   "tokens": 110
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Marathi",
+   "idx": 9,
+   "chars": 153,
+   "tokens": 95
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Marathi",
+   "idx": 10,
+   "chars": 174,
+   "tokens": 105
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Marathi",
+   "idx": 11,
+   "chars": 129,
+   "tokens": 76
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Marathi",
+   "idx": 12,
+   "chars": 187,
+   "tokens": 107
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Marathi",
+   "idx": 13,
+   "chars": 34,
+   "tokens": 23
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Marathi",
+   "idx": 15,
+   "chars": 135,
+   "tokens": 80
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Marathi",
+   "idx": 16,
+   "chars": 148,
+   "tokens": 92
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Marathi",
+   "idx": 17,
+   "chars": 134,
+   "tokens": 80
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Marathi",
+   "idx": 18,
+   "chars": 111,
+   "tokens": 71
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Marathi",
+   "idx": 19,
+   "chars": 105,
+   "tokens": 69
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Marathi",
+   "idx": 20,
+   "chars": 124,
+   "tokens": 74
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Marathi",
+   "idx": 21,
+   "chars": 195,
+   "tokens": 126
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Marathi",
+   "idx": 22,
+   "chars": 136,
+   "tokens": 79
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Marathi",
+   "idx": 23,
+   "chars": 132,
+   "tokens": 83
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Marathi",
+   "idx": 24,
+   "chars": 92,
+   "tokens": 58
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Marathi",
+   "idx": 25,
+   "chars": 174,
+   "tokens": 107
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Marathi",
+   "idx": 26,
+   "chars": 123,
+   "tokens": 72
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Marathi",
+   "idx": 27,
+   "chars": 144,
+   "tokens": 84
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Marathi",
+   "idx": 28,
+   "chars": 95,
+   "tokens": 57
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Marathi",
+   "idx": 29,
+   "chars": 107,
+   "tokens": 67
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Marathi",
+   "idx": 30,
+   "chars": 169,
+   "tokens": 93
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Marathi",
+   "idx": 32,
+   "chars": 355,
+   "tokens": 218
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Marathi",
+   "idx": 33,
+   "chars": 96,
+   "tokens": 56
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Marathi",
+   "idx": 34,
+   "chars": 159,
+   "tokens": 105
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Marathi",
+   "idx": 35,
+   "chars": 96,
+   "tokens": 58
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Marathi",
+   "idx": 36,
+   "chars": 117,
+   "tokens": 71
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Marathi",
+   "idx": 37,
+   "chars": 106,
+   "tokens": 65
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Marathi",
+   "idx": 38,
+   "chars": 132,
+   "tokens": 80
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Marathi",
+   "idx": 39,
+   "chars": 149,
+   "tokens": 90
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Marathi",
+   "idx": 40,
+   "chars": 79,
+   "tokens": 51
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Marathi",
+   "idx": 41,
+   "chars": 83,
+   "tokens": 48
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Marathi",
+   "idx": 42,
+   "chars": 96,
+   "tokens": 61
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Marathi",
+   "idx": 43,
+   "chars": 109,
+   "tokens": 73
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Marathi",
+   "idx": 44,
+   "chars": 134,
+   "tokens": 78
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Marathi",
+   "idx": 48,
+   "chars": 144,
+   "tokens": 88
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Marathi",
+   "idx": 49,
+   "chars": 91,
+   "tokens": 54
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 0,
+   "chars": 115,
+   "tokens": 62
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 1,
+   "chars": 136,
+   "tokens": 66
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 2,
+   "chars": 140,
+   "tokens": 78
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 3,
+   "chars": 66,
+   "tokens": 40
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 4,
+   "chars": 85,
+   "tokens": 45
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 5,
+   "chars": 152,
+   "tokens": 80
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 6,
+   "chars": 225,
+   "tokens": 116
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 7,
+   "chars": 305,
+   "tokens": 176
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 8,
+   "chars": 193,
+   "tokens": 103
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 9,
+   "chars": 149,
+   "tokens": 73
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 10,
+   "chars": 163,
+   "tokens": 87
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 11,
+   "chars": 153,
+   "tokens": 77
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 12,
+   "chars": 194,
+   "tokens": 119
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 13,
+   "chars": 50,
+   "tokens": 27
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 14,
+   "chars": 70,
+   "tokens": 41
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 15,
+   "chars": 148,
+   "tokens": 78
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 16,
+   "chars": 173,
+   "tokens": 96
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 17,
+   "chars": 143,
+   "tokens": 73
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 18,
+   "chars": 156,
+   "tokens": 92
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 19,
+   "chars": 119,
+   "tokens": 67
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 20,
+   "chars": 146,
+   "tokens": 78
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 21,
+   "chars": 235,
+   "tokens": 135
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 22,
+   "chars": 117,
+   "tokens": 67
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 23,
+   "chars": 190,
+   "tokens": 105
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 24,
+   "chars": 114,
+   "tokens": 61
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 25,
+   "chars": 217,
+   "tokens": 119
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 26,
+   "chars": 135,
+   "tokens": 73
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 28,
+   "chars": 114,
+   "tokens": 59
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 29,
+   "chars": 120,
+   "tokens": 70
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 30,
+   "chars": 167,
+   "tokens": 92
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 31,
+   "chars": 116,
+   "tokens": 67
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 32,
+   "chars": 385,
+   "tokens": 206
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 33,
+   "chars": 136,
+   "tokens": 73
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 34,
+   "chars": 211,
+   "tokens": 126
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 35,
+   "chars": 103,
+   "tokens": 53
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 36,
+   "chars": 139,
+   "tokens": 80
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 37,
+   "chars": 151,
+   "tokens": 72
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 38,
+   "chars": 148,
+   "tokens": 74
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 39,
+   "chars": 177,
+   "tokens": 95
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 40,
+   "chars": 94,
+   "tokens": 54
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 41,
+   "chars": 143,
+   "tokens": 76
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 42,
+   "chars": 119,
+   "tokens": 62
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 43,
+   "chars": 119,
+   "tokens": 67
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 44,
+   "chars": 151,
+   "tokens": 80
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 45,
+   "chars": 201,
+   "tokens": 106
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 46,
+   "chars": 111,
+   "tokens": 62
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 47,
+   "chars": 154,
+   "tokens": 85
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 48,
+   "chars": 193,
+   "tokens": 107
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Tamil",
+   "idx": 49,
+   "chars": 90,
+   "tokens": 49
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 0,
+   "chars": 106,
+   "tokens": 86
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 1,
+   "chars": 85,
+   "tokens": 68
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 2,
+   "chars": 122,
+   "tokens": 92
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 4,
+   "chars": 83,
+   "tokens": 64
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 5,
+   "chars": 108,
+   "tokens": 77
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 6,
+   "chars": 194,
+   "tokens": 134
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 7,
+   "chars": 234,
+   "tokens": 179
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 8,
+   "chars": 163,
+   "tokens": 104
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 9,
+   "chars": 125,
+   "tokens": 97
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 10,
+   "chars": 145,
+   "tokens": 119
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 11,
+   "chars": 111,
+   "tokens": 91
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 12,
+   "chars": 169,
+   "tokens": 105
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 13,
+   "chars": 56,
+   "tokens": 40
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 14,
+   "chars": 72,
+   "tokens": 57
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 15,
+   "chars": 134,
+   "tokens": 103
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 16,
+   "chars": 132,
+   "tokens": 93
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 17,
+   "chars": 126,
+   "tokens": 98
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 18,
+   "chars": 129,
+   "tokens": 88
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 19,
+   "chars": 116,
+   "tokens": 89
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 20,
+   "chars": 112,
+   "tokens": 89
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 21,
+   "chars": 181,
+   "tokens": 145
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 22,
+   "chars": 105,
+   "tokens": 85
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 23,
+   "chars": 150,
+   "tokens": 114
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 24,
+   "chars": 77,
+   "tokens": 62
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 25,
+   "chars": 184,
+   "tokens": 136
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 26,
+   "chars": 119,
+   "tokens": 91
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 27,
+   "chars": 112,
+   "tokens": 88
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 28,
+   "chars": 91,
+   "tokens": 69
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 29,
+   "chars": 113,
+   "tokens": 92
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 30,
+   "chars": 144,
+   "tokens": 117
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 31,
+   "chars": 124,
+   "tokens": 96
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 32,
+   "chars": 351,
+   "tokens": 269
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 33,
+   "chars": 122,
+   "tokens": 97
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 34,
+   "chars": 185,
+   "tokens": 128
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 35,
+   "chars": 137,
+   "tokens": 112
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 36,
+   "chars": 145,
+   "tokens": 110
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 37,
+   "chars": 191,
+   "tokens": 147
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 38,
+   "chars": 129,
+   "tokens": 92
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 39,
+   "chars": 142,
+   "tokens": 108
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 40,
+   "chars": 86,
+   "tokens": 56
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 41,
+   "chars": 85,
+   "tokens": 66
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 42,
+   "chars": 111,
+   "tokens": 92
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 43,
+   "chars": 125,
+   "tokens": 88
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 44,
+   "chars": 124,
+   "tokens": 94
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 45,
+   "chars": 175,
+   "tokens": 130
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 46,
+   "chars": 110,
+   "tokens": 69
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 47,
+   "chars": 130,
+   "tokens": 90
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 48,
+   "chars": 174,
+   "tokens": 136
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Telugu",
+   "idx": 49,
+   "chars": 82,
+   "tokens": 66
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 0,
+   "chars": 83,
+   "tokens": 92
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 1,
+   "chars": 113,
+   "tokens": 127
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 2,
+   "chars": 176,
+   "tokens": 191
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 3,
+   "chars": 61,
+   "tokens": 65
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 4,
+   "chars": 55,
+   "tokens": 67
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 5,
+   "chars": 127,
+   "tokens": 136
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 6,
+   "chars": 162,
+   "tokens": 182
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 7,
+   "chars": 233,
+   "tokens": 252
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 8,
+   "chars": 180,
+   "tokens": 189
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 9,
+   "chars": 149,
+   "tokens": 159
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 10,
+   "chars": 147,
+   "tokens": 164
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 11,
+   "chars": 106,
+   "tokens": 115
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 12,
+   "chars": 172,
+   "tokens": 179
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 13,
+   "chars": 67,
+   "tokens": 74
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 14,
+   "chars": 66,
+   "tokens": 71
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 15,
+   "chars": 153,
+   "tokens": 166
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 16,
+   "chars": 155,
+   "tokens": 169
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 17,
+   "chars": 146,
+   "tokens": 164
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 18,
+   "chars": 117,
+   "tokens": 125
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 19,
+   "chars": 124,
+   "tokens": 133
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 20,
+   "chars": 105,
+   "tokens": 113
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 21,
+   "chars": 191,
+   "tokens": 201
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 22,
+   "chars": 110,
+   "tokens": 117
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 23,
+   "chars": 150,
+   "tokens": 173
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 24,
+   "chars": 74,
+   "tokens": 92
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 25,
+   "chars": 184,
+   "tokens": 197
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 27,
+   "chars": 137,
+   "tokens": 147
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 28,
+   "chars": 98,
+   "tokens": 107
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 29,
+   "chars": 104,
+   "tokens": 117
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 30,
+   "chars": 156,
+   "tokens": 171
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 31,
+   "chars": 138,
+   "tokens": 151
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 32,
+   "chars": 328,
+   "tokens": 363
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 33,
+   "chars": 137,
+   "tokens": 154
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 34,
+   "chars": 163,
+   "tokens": 181
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 35,
+   "chars": 114,
+   "tokens": 128
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 36,
+   "chars": 149,
+   "tokens": 163
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 37,
+   "chars": 111,
+   "tokens": 131
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 38,
+   "chars": 155,
+   "tokens": 162
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 39,
+   "chars": 168,
+   "tokens": 190
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 40,
+   "chars": 72,
+   "tokens": 80
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 41,
+   "chars": 88,
+   "tokens": 95
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 42,
+   "chars": 89,
+   "tokens": 100
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 43,
+   "chars": 115,
+   "tokens": 129
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 44,
+   "chars": 112,
+   "tokens": 133
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 45,
+   "chars": 157,
+   "tokens": 177
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 46,
+   "chars": 91,
+   "tokens": 98
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 47,
+   "chars": 124,
+   "tokens": 136
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 48,
+   "chars": 164,
+   "tokens": 191
+  },
+  {
+   "model": "deepseekv4.1-flash-1017",
+   "language": "Odia",
+   "idx": 49,
+   "chars": 68,
+   "tokens": 73
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 0,
+   "chars": 91,
+   "tokens": 19
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 1,
+   "chars": 96,
+   "tokens": 22
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 2,
+   "chars": 146,
+   "tokens": 27
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 3,
+   "chars": 61,
+   "tokens": 15
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 4,
+   "chars": 60,
+   "tokens": 12
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 5,
+   "chars": 133,
+   "tokens": 28
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 6,
+   "chars": 185,
+   "tokens": 34
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 7,
+   "chars": 220,
+   "tokens": 47
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 8,
+   "chars": 186,
+   "tokens": 38
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 9,
+   "chars": 122,
+   "tokens": 23
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 10,
+   "chars": 140,
+   "tokens": 30
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 11,
+   "chars": 125,
+   "tokens": 21
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 12,
+   "chars": 161,
+   "tokens": 43
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 13,
+   "chars": 55,
+   "tokens": 11
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 14,
+   "chars": 57,
+   "tokens": 15
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 15,
+   "chars": 121,
+   "tokens": 23
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 16,
+   "chars": 136,
+   "tokens": 21
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 17,
+   "chars": 124,
+   "tokens": 23
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 18,
+   "chars": 125,
+   "tokens": 24
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 19,
+   "chars": 106,
+   "tokens": 26
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 20,
+   "chars": 112,
+   "tokens": 25
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 21,
+   "chars": 208,
+   "tokens": 36
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 22,
+   "chars": 100,
+   "tokens": 24
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 23,
+   "chars": 127,
+   "tokens": 24
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 24,
+   "chars": 94,
+   "tokens": 18
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 25,
+   "chars": 175,
+   "tokens": 42
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 26,
+   "chars": 108,
+   "tokens": 24
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 27,
+   "chars": 140,
+   "tokens": 27
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 28,
+   "chars": 95,
+   "tokens": 22
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 29,
+   "chars": 111,
+   "tokens": 22
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 30,
+   "chars": 133,
+   "tokens": 22
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 31,
+   "chars": 121,
+   "tokens": 28
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 32,
+   "chars": 368,
+   "tokens": 72
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 33,
+   "chars": 109,
+   "tokens": 22
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 34,
+   "chars": 182,
+   "tokens": 47
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 35,
+   "chars": 102,
+   "tokens": 22
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 36,
+   "chars": 147,
+   "tokens": 24
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 37,
+   "chars": 99,
+   "tokens": 24
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 38,
+   "chars": 110,
+   "tokens": 20
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 39,
+   "chars": 156,
+   "tokens": 25
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 40,
+   "chars": 100,
+   "tokens": 19
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 41,
+   "chars": 106,
+   "tokens": 22
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 42,
+   "chars": 89,
+   "tokens": 18
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 43,
+   "chars": 118,
+   "tokens": 35
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 44,
+   "chars": 143,
+   "tokens": 28
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 45,
+   "chars": 158,
+   "tokens": 33
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 46,
+   "chars": 111,
+   "tokens": 22
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 47,
+   "chars": 111,
+   "tokens": 24
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 48,
+   "chars": 154,
+   "tokens": 32
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "English",
+   "idx": 49,
+   "chars": 92,
+   "tokens": 19
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 0,
+   "chars": 89,
+   "tokens": 78
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 1,
+   "chars": 117,
+   "tokens": 107
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 2,
+   "chars": 138,
+   "tokens": 127
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 3,
+   "chars": 61,
+   "tokens": 50
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 4,
+   "chars": 70,
+   "tokens": 64
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 5,
+   "chars": 125,
+   "tokens": 110
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 6,
+   "chars": 196,
+   "tokens": 170
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 7,
+   "chars": 246,
+   "tokens": 215
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 8,
+   "chars": 172,
+   "tokens": 151
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 9,
+   "chars": 131,
+   "tokens": 119
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 10,
+   "chars": 141,
+   "tokens": 121
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 11,
+   "chars": 103,
+   "tokens": 95
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 12,
+   "chars": 162,
+   "tokens": 147
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 13,
+   "chars": 43,
+   "tokens": 40
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 14,
+   "chars": 47,
+   "tokens": 45
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 15,
+   "chars": 135,
+   "tokens": 121
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 16,
+   "chars": 149,
+   "tokens": 138
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 17,
+   "chars": 147,
+   "tokens": 131
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 18,
+   "chars": 121,
+   "tokens": 105
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 19,
+   "chars": 117,
+   "tokens": 105
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 20,
+   "chars": 115,
+   "tokens": 100
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 21,
+   "chars": 183,
+   "tokens": 166
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 22,
+   "chars": 136,
+   "tokens": 119
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 23,
+   "chars": 130,
+   "tokens": 117
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 24,
+   "chars": 89,
+   "tokens": 80
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 25,
+   "chars": 143,
+   "tokens": 123
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 26,
+   "chars": 120,
+   "tokens": 112
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 27,
+   "chars": 131,
+   "tokens": 118
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 28,
+   "chars": 111,
+   "tokens": 99
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 29,
+   "chars": 110,
+   "tokens": 96
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 30,
+   "chars": 162,
+   "tokens": 141
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 31,
+   "chars": 121,
+   "tokens": 107
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 32,
+   "chars": 381,
+   "tokens": 344
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 33,
+   "chars": 103,
+   "tokens": 93
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 34,
+   "chars": 169,
+   "tokens": 148
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 35,
+   "chars": 100,
+   "tokens": 92
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 36,
+   "chars": 136,
+   "tokens": 126
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 37,
+   "chars": 108,
+   "tokens": 97
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 38,
+   "chars": 137,
+   "tokens": 126
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 39,
+   "chars": 154,
+   "tokens": 144
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 40,
+   "chars": 75,
+   "tokens": 64
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 41,
+   "chars": 118,
+   "tokens": 106
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 42,
+   "chars": 88,
+   "tokens": 78
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 43,
+   "chars": 102,
+   "tokens": 90
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 44,
+   "chars": 160,
+   "tokens": 144
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 45,
+   "chars": 161,
+   "tokens": 143
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 46,
+   "chars": 107,
+   "tokens": 93
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 47,
+   "chars": 114,
+   "tokens": 103
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 48,
+   "chars": 151,
+   "tokens": 132
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Hindi",
+   "idx": 49,
+   "chars": 73,
+   "tokens": 64
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Marathi",
+   "idx": 0,
+   "chars": 90,
+   "tokens": 85
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Marathi",
+   "idx": 1,
+   "chars": 97,
+   "tokens": 93
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Marathi",
+   "idx": 2,
+   "chars": 130,
+   "tokens": 119
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Marathi",
+   "idx": 3,
+   "chars": 63,
+   "tokens": 56
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Marathi",
+   "idx": 5,
+   "chars": 100,
+   "tokens": 93
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Marathi",
+   "idx": 6,
+   "chars": 202,
+   "tokens": 187
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Marathi",
+   "idx": 7,
+   "chars": 204,
+   "tokens": 185
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Marathi",
+   "idx": 10,
+   "chars": 174,
+   "tokens": 162
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Marathi",
+   "idx": 11,
+   "chars": 129,
+   "tokens": 121
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Marathi",
+   "idx": 12,
+   "chars": 187,
+   "tokens": 170
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Marathi",
+   "idx": 13,
+   "chars": 34,
+   "tokens": 32
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Marathi",
+   "idx": 14,
+   "chars": 56,
+   "tokens": 50
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Marathi",
+   "idx": 19,
+   "chars": 105,
+   "tokens": 96
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Marathi",
+   "idx": 20,
+   "chars": 124,
+   "tokens": 110
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Marathi",
+   "idx": 21,
+   "chars": 195,
+   "tokens": 181
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Marathi",
+   "idx": 22,
+   "chars": 136,
+   "tokens": 119
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Marathi",
+   "idx": 23,
+   "chars": 132,
+   "tokens": 121
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Marathi",
+   "idx": 24,
+   "chars": 92,
+   "tokens": 91
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Marathi",
+   "idx": 27,
+   "chars": 144,
+   "tokens": 137
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Marathi",
+   "idx": 29,
+   "chars": 107,
+   "tokens": 98
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Marathi",
+   "idx": 31,
+   "chars": 130,
+   "tokens": 118
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Marathi",
+   "idx": 32,
+   "chars": 355,
+   "tokens": 327
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Marathi",
+   "idx": 33,
+   "chars": 96,
+   "tokens": 91
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Marathi",
+   "idx": 34,
+   "chars": 159,
+   "tokens": 153
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Marathi",
+   "idx": 35,
+   "chars": 96,
+   "tokens": 90
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Marathi",
+   "idx": 37,
+   "chars": 106,
+   "tokens": 103
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Marathi",
+   "idx": 39,
+   "chars": 149,
+   "tokens": 145
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Marathi",
+   "idx": 40,
+   "chars": 79,
+   "tokens": 71
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Marathi",
+   "idx": 41,
+   "chars": 83,
+   "tokens": 80
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Marathi",
+   "idx": 43,
+   "chars": 109,
+   "tokens": 100
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Marathi",
+   "idx": 44,
+   "chars": 134,
+   "tokens": 124
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Marathi",
+   "idx": 45,
+   "chars": 156,
+   "tokens": 148
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Marathi",
+   "idx": 46,
+   "chars": 112,
+   "tokens": 103
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Marathi",
+   "idx": 47,
+   "chars": 115,
+   "tokens": 106
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Marathi",
+   "idx": 48,
+   "chars": 144,
+   "tokens": 135
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Marathi",
+   "idx": 49,
+   "chars": 91,
+   "tokens": 87
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 0,
+   "chars": 115,
+   "tokens": 161
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 1,
+   "chars": 136,
+   "tokens": 186
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 2,
+   "chars": 140,
+   "tokens": 194
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 3,
+   "chars": 66,
+   "tokens": 79
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 4,
+   "chars": 85,
+   "tokens": 114
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 5,
+   "chars": 152,
+   "tokens": 204
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 6,
+   "chars": 225,
+   "tokens": 301
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 7,
+   "chars": 305,
+   "tokens": 407
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 8,
+   "chars": 193,
+   "tokens": 265
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 9,
+   "chars": 149,
+   "tokens": 206
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 10,
+   "chars": 163,
+   "tokens": 217
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 11,
+   "chars": 153,
+   "tokens": 207
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 12,
+   "chars": 194,
+   "tokens": 241
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 14,
+   "chars": 70,
+   "tokens": 92
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 15,
+   "chars": 148,
+   "tokens": 202
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 16,
+   "chars": 173,
+   "tokens": 241
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 17,
+   "chars": 143,
+   "tokens": 203
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 18,
+   "chars": 156,
+   "tokens": 210
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 19,
+   "chars": 119,
+   "tokens": 164
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 20,
+   "chars": 146,
+   "tokens": 186
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 21,
+   "chars": 235,
+   "tokens": 311
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 22,
+   "chars": 117,
+   "tokens": 153
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 23,
+   "chars": 190,
+   "tokens": 258
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 24,
+   "chars": 114,
+   "tokens": 162
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 25,
+   "chars": 217,
+   "tokens": 285
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 26,
+   "chars": 135,
+   "tokens": 174
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 27,
+   "chars": 158,
+   "tokens": 216
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 28,
+   "chars": 114,
+   "tokens": 151
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 29,
+   "chars": 120,
+   "tokens": 162
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 30,
+   "chars": 167,
+   "tokens": 226
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 31,
+   "chars": 116,
+   "tokens": 159
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 32,
+   "chars": 385,
+   "tokens": 505
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 33,
+   "chars": 136,
+   "tokens": 184
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 34,
+   "chars": 211,
+   "tokens": 282
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 35,
+   "chars": 103,
+   "tokens": 131
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 36,
+   "chars": 139,
+   "tokens": 203
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 37,
+   "chars": 151,
+   "tokens": 200
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 38,
+   "chars": 148,
+   "tokens": 201
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 39,
+   "chars": 177,
+   "tokens": 240
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 40,
+   "chars": 94,
+   "tokens": 124
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 41,
+   "chars": 143,
+   "tokens": 181
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 42,
+   "chars": 119,
+   "tokens": 159
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 43,
+   "chars": 119,
+   "tokens": 149
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 44,
+   "chars": 151,
+   "tokens": 201
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 45,
+   "chars": 201,
+   "tokens": 270
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 46,
+   "chars": 111,
+   "tokens": 152
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 47,
+   "chars": 154,
+   "tokens": 207
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Tamil",
+   "idx": 48,
+   "chars": 193,
+   "tokens": 269
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 0,
+   "chars": 106,
+   "tokens": 185
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 1,
+   "chars": 85,
+   "tokens": 144
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 2,
+   "chars": 122,
+   "tokens": 197
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 3,
+   "chars": 72,
+   "tokens": 115
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 4,
+   "chars": 83,
+   "tokens": 145
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 5,
+   "chars": 108,
+   "tokens": 173
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 6,
+   "chars": 194,
+   "tokens": 334
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 7,
+   "chars": 234,
+   "tokens": 394
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 8,
+   "chars": 163,
+   "tokens": 245
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 9,
+   "chars": 125,
+   "tokens": 220
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 10,
+   "chars": 145,
+   "tokens": 244
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 11,
+   "chars": 111,
+   "tokens": 195
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 12,
+   "chars": 169,
+   "tokens": 192
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 13,
+   "chars": 56,
+   "tokens": 97
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 14,
+   "chars": 72,
+   "tokens": 119
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 15,
+   "chars": 134,
+   "tokens": 232
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 16,
+   "chars": 132,
+   "tokens": 208
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 17,
+   "chars": 126,
+   "tokens": 218
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 18,
+   "chars": 129,
+   "tokens": 205
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 19,
+   "chars": 116,
+   "tokens": 181
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 20,
+   "chars": 112,
+   "tokens": 179
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 21,
+   "chars": 181,
+   "tokens": 304
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 22,
+   "chars": 105,
+   "tokens": 180
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 23,
+   "chars": 150,
+   "tokens": 266
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 24,
+   "chars": 77,
+   "tokens": 130
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 25,
+   "chars": 184,
+   "tokens": 283
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 26,
+   "chars": 119,
+   "tokens": 206
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 27,
+   "chars": 112,
+   "tokens": 199
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 28,
+   "chars": 91,
+   "tokens": 156
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 29,
+   "chars": 113,
+   "tokens": 187
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 30,
+   "chars": 144,
+   "tokens": 255
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 31,
+   "chars": 124,
+   "tokens": 198
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 33,
+   "chars": 122,
+   "tokens": 211
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 34,
+   "chars": 185,
+   "tokens": 273
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 35,
+   "chars": 137,
+   "tokens": 241
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 36,
+   "chars": 145,
+   "tokens": 253
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 38,
+   "chars": 129,
+   "tokens": 229
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 39,
+   "chars": 142,
+   "tokens": 249
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 40,
+   "chars": 86,
+   "tokens": 122
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 41,
+   "chars": 85,
+   "tokens": 147
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 42,
+   "chars": 111,
+   "tokens": 196
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 43,
+   "chars": 125,
+   "tokens": 166
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 44,
+   "chars": 124,
+   "tokens": 209
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 45,
+   "chars": 175,
+   "tokens": 299
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 46,
+   "chars": 110,
+   "tokens": 147
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 47,
+   "chars": 130,
+   "tokens": 226
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 48,
+   "chars": 174,
+   "tokens": 301
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Telugu",
+   "idx": 49,
+   "chars": 82,
+   "tokens": 141
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 2,
+   "chars": 176,
+   "tokens": 440
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 3,
+   "chars": 61,
+   "tokens": 134
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 4,
+   "chars": 55,
+   "tokens": 137
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 5,
+   "chars": 127,
+   "tokens": 317
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 6,
+   "chars": 162,
+   "tokens": 401
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 7,
+   "chars": 233,
+   "tokens": 561
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 8,
+   "chars": 180,
+   "tokens": 454
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 9,
+   "chars": 149,
+   "tokens": 390
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 10,
+   "chars": 147,
+   "tokens": 367
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 11,
+   "chars": 106,
+   "tokens": 272
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 12,
+   "chars": 172,
+   "tokens": 424
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 13,
+   "chars": 67,
+   "tokens": 168
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 14,
+   "chars": 66,
+   "tokens": 159
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 15,
+   "chars": 153,
+   "tokens": 382
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 16,
+   "chars": 155,
+   "tokens": 399
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 17,
+   "chars": 146,
+   "tokens": 366
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 18,
+   "chars": 117,
+   "tokens": 289
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 19,
+   "chars": 124,
+   "tokens": 299
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 20,
+   "chars": 105,
+   "tokens": 251
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 21,
+   "chars": 191,
+   "tokens": 477
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 22,
+   "chars": 110,
+   "tokens": 267
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 23,
+   "chars": 150,
+   "tokens": 374
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 24,
+   "chars": 74,
+   "tokens": 184
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 25,
+   "chars": 184,
+   "tokens": 435
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 26,
+   "chars": 114,
+   "tokens": 288
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 27,
+   "chars": 137,
+   "tokens": 352
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 28,
+   "chars": 98,
+   "tokens": 251
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 29,
+   "chars": 104,
+   "tokens": 257
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 30,
+   "chars": 156,
+   "tokens": 390
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 31,
+   "chars": 138,
+   "tokens": 324
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 32,
+   "chars": 328,
+   "tokens": 823
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 33,
+   "chars": 137,
+   "tokens": 344
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 34,
+   "chars": 163,
+   "tokens": 405
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 35,
+   "chars": 114,
+   "tokens": 280
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 36,
+   "chars": 149,
+   "tokens": 378
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 37,
+   "chars": 111,
+   "tokens": 265
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 38,
+   "chars": 155,
+   "tokens": 397
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 39,
+   "chars": 168,
+   "tokens": 432
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 40,
+   "chars": 72,
+   "tokens": 168
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 41,
+   "chars": 88,
+   "tokens": 217
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 42,
+   "chars": 89,
+   "tokens": 229
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 43,
+   "chars": 115,
+   "tokens": 244
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 44,
+   "chars": 112,
+   "tokens": 276
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 45,
+   "chars": 157,
+   "tokens": 384
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 46,
+   "chars": 91,
+   "tokens": 232
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 47,
+   "chars": 124,
+   "tokens": 309
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 48,
+   "chars": 164,
+   "tokens": 400
+  },
+  {
+   "model": "glm5.3-flash",
+   "language": "Odia",
+   "idx": 49,
+   "chars": 68,
+   "tokens": 173
+  }
+ ]
+}

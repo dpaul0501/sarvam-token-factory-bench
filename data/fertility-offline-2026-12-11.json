@@ -1,0 +1,457 @@
+{
+ "English": {
+  "n_sentences": 1012,
+  "chars": 131966,
+  "words": 21901,
+  "sarvam-105b": {
+   "tokens": 27122,
+   "tok_per_char": 0.20552263461800768,
+   "tok_per_word": 1.23839094105292,
+   "median_tok_per_sentence": 26.0
+  },
+  "gemma-3-27b": {
+   "tokens": 27114,
+   "tok_per_char": 0.20546201294272767,
+   "tok_per_word": 1.2380256609287248,
+   "median_tok_per_sentence": 26.0
+  },
+  "qwen3-32b": {
+   "tokens": 27621,
+   "tok_per_char": 0.20930391161359743,
+   "tok_per_word": 1.2611752887995982,
+   "median_tok_per_sentence": 26.0
+  },
+  "deepseek-v3.1": {
+   "tokens": 27041,
+   "tok_per_char": 0.20490884015579772,
+   "tok_per_word": 1.234692479795443,
+   "median_tok_per_sentence": 26.0
+  },
+  "glm-4.5-air": {
+   "tokens": 27185,
+   "tok_per_char": 0.20600003031083763,
+   "tok_per_word": 1.2412675220309575,
+   "median_tok_per_sentence": 26.0
+  }
+ },
+ "Hindi": {
+  "n_sentences": 1012,
+  "chars": 131058,
+  "words": 25643,
+  "sarvam-105b": {
+   "tokens": 35521,
+   "tok_per_char": 0.27103267255718844,
+   "tok_per_word": 1.385212338649924,
+   "median_tok_per_sentence": 34.0
+  },
+  "gemma-3-27b": {
+   "tokens": 35521,
+   "tok_per_char": 0.27103267255718844,
+   "tok_per_word": 1.385212338649924,
+   "median_tok_per_sentence": 34.0
+  },
+  "qwen3-32b": {
+   "tokens": 121957,
+   "tok_per_char": 0.930557463107937,
+   "tok_per_word": 4.755956791327068,
+   "median_tok_per_sentence": 116.0
+  },
+  "deepseek-v3.1": {
+   "tokens": 75573,
+   "tok_per_char": 0.57663782447466,
+   "tok_per_word": 2.9471200717544748,
+   "median_tok_per_sentence": 72.0
+  },
+  "glm-4.5-air": {
+   "tokens": 129371,
+   "tok_per_char": 0.9871278365303912,
+   "tok_per_word": 5.045080528799282,
+   "median_tok_per_sentence": 123.0
+  }
+ },
+ "Marathi": {
+  "n_sentences": 1012,
+  "chars": 133051,
+  "words": 19046,
+  "sarvam-105b": {
+   "tokens": 37835,
+   "tok_per_char": 0.28436464212970963,
+   "tok_per_word": 1.9865063530400084,
+   "median_tok_per_sentence": 36.0
+  },
+  "gemma-3-27b": {
+   "tokens": 37835,
+   "tok_per_char": 0.28436464212970963,
+   "tok_per_word": 1.9865063530400084,
+   "median_tok_per_sentence": 36.0
+  },
+  "qwen3-32b": {
+   "tokens": 127476,
+   "tok_per_char": 0.9580987741542717,
+   "tok_per_word": 6.693058910007351,
+   "median_tok_per_sentence": 122.0
+  },
+  "deepseek-v3.1": {
+   "tokens": 80999,
+   "tok_per_char": 0.6087815950274706,
+   "tok_per_word": 4.252808988764045,
+   "median_tok_per_sentence": 76.0
+  },
+  "glm-4.5-air": {
+   "tokens": 137213,
+   "tok_per_char": 1.0312812380215106,
+   "tok_per_word": 7.20429486506353,
+   "median_tok_per_sentence": 130.0
+  }
+ },
+ "Bengali": {
+  "n_sentences": 1012,
+  "chars": 129042,
+  "words": 19506,
+  "sarvam-105b": {
+   "tokens": 32840,
+   "tok_per_char": 0.2544907859456611,
+   "tok_per_word": 1.6835845380908439,
+   "median_tok_per_sentence": 31.0
+  },
+  "gemma-3-27b": {
+   "tokens": 32836,
+   "tok_per_char": 0.2544597882859844,
+   "tok_per_word": 1.683379472982672,
+   "median_tok_per_sentence": 31.0
+  },
+  "qwen3-32b": {
+   "tokens": 138814,
+   "tok_per_char": 1.0757272825901645,
+   "tok_per_word": 7.116476981441608,
+   "median_tok_per_sentence": 131.0
+  },
+  "deepseek-v3.1": {
+   "tokens": 54532,
+   "tok_per_char": 0.4225910943723749,
+   "tok_per_word": 2.795652619706757,
+   "median_tok_per_sentence": 51.0
+  },
+  "glm-4.5-air": {
+   "tokens": 157638,
+   "tok_per_char": 1.2216022690286883,
+   "tok_per_word": 8.081513380498308,
+   "median_tok_per_sentence": 149.0
+  }
+ },
+ "Tamil": {
+  "n_sentences": 1012,
+  "chars": 154133,
+  "words": 16775,
+  "sarvam-105b": {
+   "tokens": 39830,
+   "tok_per_char": 0.258413188609837,
+   "tok_per_word": 2.3743666169895676,
+   "median_tok_per_sentence": 37.5
+  },
+  "gemma-3-27b": {
+   "tokens": 39830,
+   "tok_per_char": 0.258413188609837,
+   "tok_per_word": 2.3743666169895676,
+   "median_tok_per_sentence": 37.5
+  },
+  "qwen3-32b": {
+   "tokens": 168828,
+   "tok_per_char": 1.0953397390565291,
+   "tok_per_word": 10.064262295081967,
+   "median_tok_per_sentence": 160.0
+  },
+  "deepseek-v3.1": {
+   "tokens": 83021,
+   "tok_per_char": 0.5386322202253898,
+   "tok_per_word": 4.949090909090909,
+   "median_tok_per_sentence": 78.0
+  },
+  "glm-4.5-air": {
+   "tokens": 207796,
+   "tok_per_char": 1.3481603550180687,
+   "tok_per_word": 12.387242921013414,
+   "median_tok_per_sentence": 198.0
+  }
+ },
+ "Telugu": {
+  "n_sentences": 1012,
+  "chars": 132470,
+  "words": 16938,
+  "sarvam-105b": {
+   "tokens": 39385,
+   "tok_per_char": 0.2973125990790368,
+   "tok_per_word": 2.325245011217381,
+   "median_tok_per_sentence": 37.0
+  },
+  "gemma-3-27b": {
+   "tokens": 48148,
+   "tok_per_char": 0.3634634256812863,
+   "tok_per_word": 2.8426024324005197,
+   "median_tok_per_sentence": 46.0
+  },
+  "qwen3-32b": {
+   "tokens": 193169,
+   "tok_per_char": 1.4582094059032233,
+   "tok_per_word": 11.404475144645177,
+   "median_tok_per_sentence": 183.0
+  },
+  "deepseek-v3.1": {
+   "tokens": 101180,
+   "tok_per_char": 0.763795576356911,
+   "tok_per_word": 5.973550596292361,
+   "median_tok_per_sentence": 96.0
+  },
+  "glm-4.5-air": {
+   "tokens": 225285,
+   "tok_per_char": 1.7006492035932663,
+   "tok_per_word": 13.300566772936593,
+   "median_tok_per_sentence": 213.0
+  }
+ },
+ "Kannada": {
+  "n_sentences": 1012,
+  "chars": 138040,
+  "words": 16100,
+  "sarvam-105b": {
+   "tokens": 40850,
+   "tok_per_char": 0.29592871631411183,
+   "tok_per_word": 2.5372670807453415,
+   "median_tok_per_sentence": 38.0
+  },
+  "gemma-3-27b": {
+   "tokens": 52180,
+   "tok_per_char": 0.3780063749637786,
+   "tok_per_word": 3.2409937888198757,
+   "median_tok_per_sentence": 49.0
+  },
+  "qwen3-32b": {
+   "tokens": 191127,
+   "tok_per_char": 1.3845769342219647,
+   "tok_per_word": 11.871242236024845,
+   "median_tok_per_sentence": 177.0
+  },
+  "deepseek-v3.1": {
+   "tokens": 99649,
+   "tok_per_char": 0.721884960880904,
+   "tok_per_word": 6.189378881987578,
+   "median_tok_per_sentence": 93.0
+  },
+  "glm-4.5-air": {
+   "tokens": 240698,
+   "tok_per_char": 1.7436829904375544,
+   "tok_per_word": 14.950186335403727,
+   "median_tok_per_sentence": 226.0
+  }
+ },
+ "Malayalam": {
+  "n_sentences": 1012,
+  "chars": 149336,
+  "words": 14930,
+  "sarvam-105b": {
+   "tokens": 44237,
+   "tok_per_char": 0.2962246209889109,
+   "tok_per_word": 2.9629604822505025,
+   "median_tok_per_sentence": 41.0
+  },
+  "gemma-3-27b": {
+   "tokens": 50113,
+   "tok_per_char": 0.3355721326404886,
+   "tok_per_word": 3.356530475552579,
+   "median_tok_per_sentence": 47.0
+  },
+  "qwen3-32b": {
+   "tokens": 199583,
+   "tok_per_char": 1.3364694380457491,
+   "tok_per_word": 13.367916945746819,
+   "median_tok_per_sentence": 188.0
+  },
+  "deepseek-v3.1": {
+   "tokens": 119408,
+   "tok_per_char": 0.7995928644131355,
+   "tok_per_word": 7.997856664434026,
+   "median_tok_per_sentence": 111.0
+  },
+  "glm-4.5-air": {
+   "tokens": 242811,
+   "tok_per_char": 1.6259374832592275,
+   "tok_per_word": 16.263295378432687,
+   "median_tok_per_sentence": 229.0
+  }
+ },
+ "Gujarati": {
+  "n_sentences": 1012,
+  "chars": 126428,
+  "words": 20886,
+  "sarvam-105b": {
+   "tokens": 40614,
+   "tok_per_char": 0.3212421299079318,
+   "tok_per_word": 1.9445561620224074,
+   "median_tok_per_sentence": 38.0
+  },
+  "gemma-3-27b": {
+   "tokens": 50443,
+   "tok_per_char": 0.39898598411744235,
+   "tok_per_word": 2.4151584793641674,
+   "median_tok_per_sentence": 47.0
+  },
+  "qwen3-32b": {
+   "tokens": 186119,
+   "tok_per_char": 1.4721343373303382,
+   "tok_per_word": 8.911184525519486,
+   "median_tok_per_sentence": 175.0
+  },
+  "deepseek-v3.1": {
+   "tokens": 104419,
+   "tok_per_char": 0.8259167273072421,
+   "tok_per_word": 4.999473331418175,
+   "median_tok_per_sentence": 99.0
+  },
+  "glm-4.5-air": {
+   "tokens": 208302,
+   "tok_per_char": 1.6475938874299998,
+   "tok_per_word": 9.97328353921287,
+   "median_tok_per_sentence": 196.0
+  }
+ },
+ "Punjabi": {
+  "n_sentences": 1012,
+  "chars": 133425,
+  "words": 25906,
+  "sarvam-105b": {
+   "tokens": 42253,
+   "tok_per_char": 0.31667978264942853,
+   "tok_per_word": 1.6310121207442292,
+   "median_tok_per_sentence": 40.0
+  },
+  "gemma-3-27b": {
+   "tokens": 73045,
+   "tok_per_char": 0.5474611204796702,
+   "tok_per_word": 2.8196170771249904,
+   "median_tok_per_sentence": 69.0
+  },
+  "qwen3-32b": {
+   "tokens": 200987,
+   "tok_per_char": 1.5063668727749673,
+   "tok_per_word": 7.7583185362464295,
+   "median_tok_per_sentence": 189.0
+  },
+  "deepseek-v3.1": {
+   "tokens": 121018,
+   "tok_per_char": 0.907011429642121,
+   "tok_per_word": 4.671427468540107,
+   "median_tok_per_sentence": 113.0
+  },
+  "glm-4.5-air": {
+   "tokens": 213427,
+   "tok_per_char": 1.5996027730934983,
+   "tok_per_word": 8.238516173859338,
+   "median_tok_per_sentence": 200.0
+  }
+ },
+ "Odia": {
+  "n_sentences": 1012,
+  "chars": 134839,
+  "words": 19620,
+  "sarvam-105b": {
+   "tokens": 38802,
+   "tok_per_char": 0.28776540911754017,
+   "tok_per_word": 1.9776758409785933,
+   "median_tok_per_sentence": 36.0
+  },
+  "gemma-3-27b": {
+   "tokens": 95199,
+   "tok_per_char": 0.7060197717277642,
+   "tok_per_word": 4.852140672782874,
+   "median_tok_per_sentence": 90.0
+  },
+  "qwen3-32b": {
+   "tokens": 267893,
+   "tok_per_char": 1.98676199022538,
+   "tok_per_word": 13.65407747196738,
+   "median_tok_per_sentence": 252.0
+  },
+  "deepseek-v3.1": {
+   "tokens": 149957,
+   "tok_per_char": 1.1121188973516565,
+   "tok_per_word": 7.643068297655454,
+   "median_tok_per_sentence": 141.0
+  },
+  "glm-4.5-air": {
+   "tokens": 337022,
+   "tok_per_char": 2.4994400729759194,
+   "tok_per_word": 17.177471967380225,
+   "median_tok_per_sentence": 316.0
+  }
+ },
+ "Assamese": {
+  "n_sentences": 1012,
+  "chars": 125936,
+  "words": 19289,
+  "sarvam-105b": {
+   "tokens": 54372,
+   "tok_per_char": 0.4317431076102147,
+   "tok_per_word": 2.8188086474156253,
+   "median_tok_per_sentence": 52.0
+  },
+  "gemma-3-27b": {
+   "tokens": 54371,
+   "tok_per_char": 0.4317351670689874,
+   "tok_per_word": 2.818756804396288,
+   "median_tok_per_sentence": 52.0
+  },
+  "qwen3-32b": {
+   "tokens": 148763,
+   "tok_per_char": 1.18125873459535,
+   "tok_per_word": 7.712323085696511,
+   "median_tok_per_sentence": 141.0
+  },
+  "deepseek-v3.1": {
+   "tokens": 72837,
+   "tok_per_char": 0.5783652013721255,
+   "tok_per_word": 3.7760899994815698,
+   "median_tok_per_sentence": 69.0
+  },
+  "glm-4.5-air": {
+   "tokens": 167233,
+   "tok_per_char": 1.3279205310633972,
+   "tok_per_word": 8.669863652859142,
+   "median_tok_per_sentence": 160.0
+  }
+ },
+ "Urdu": {
+  "n_sentences": 1012,
+  "chars": 129919,
+  "words": 27653,
+  "sarvam-105b": {
+   "tokens": 41163,
+   "tok_per_char": 0.3168358746603653,
+   "tok_per_word": 1.4885545872057282,
+   "median_tok_per_sentence": 39.0
+  },
+  "gemma-3-27b": {
+   "tokens": 41163,
+   "tok_per_char": 0.3168358746603653,
+   "tok_per_word": 1.4885545872057282,
+   "median_tok_per_sentence": 39.0
+  },
+  "qwen3-32b": {
+   "tokens": 86961,
+   "tok_per_char": 0.6693478244136731,
+   "tok_per_word": 3.1447220916356273,
+   "median_tok_per_sentence": 82.0
+  },
+  "deepseek-v3.1": {
+   "tokens": 63945,
+   "tok_per_char": 0.4921912884181682,
+   "tok_per_word": 2.3124073337431743,
+   "median_tok_per_sentence": 61.0
+  },
+  "glm-4.5-air": {
+   "tokens": 89319,
+   "tok_per_char": 0.6874975946551313,
+   "tok_per_word": 3.229993129136079,
+   "median_tok_per_sentence": 85.0
+  }
+ }
+}
