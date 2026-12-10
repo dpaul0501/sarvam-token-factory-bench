@@ -18,3 +18,10 @@ dist/
 # local scratch
 *.log
 scratch/
+
+# large downloaded artefacts (fetched by the probes)
+corpus/
+tok/
+*.tokenizer.json
+*.parquet
+*.tar.gz
