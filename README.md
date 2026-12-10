@@ -8,6 +8,10 @@ same cache, the same control plane, the same endpoint. Only the model changes.
 Everything here is reproducible from one API key for well under a dollar. The
 runs that produced the published numbers cost **₹12.59 (US$0.14)**.
 
+> **📄 Read the write-up: [Sarvam Didn't Abandon the Foundation Model. It Went
+> After the Electricity.](docs/ARTICLE.md)** — the argument, the diagrams, and
+> the three numbers I had to retract.
+
 ## Why this comparison
 
 Cross-provider benchmarks confound model, hardware, kernels, routing and
