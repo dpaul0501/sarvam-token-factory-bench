@@ -1,6 +1,6 @@
-# The Cheapest Hindi in the World
+# Sarvam's Token Factory: Distraction or the Right Step?
 
-### India handed Sarvam 4,096 GPUs and a nation's expectations. Then Sarvam opened a shop selling Chinese models. I spent three weeks and ₹123 measuring whether that was a retreat or a strategy.
+### India handed Sarvam 4,096 GPUs and the expectations of 1.4 billion people. Then Sarvam opened a shop selling Chinese models. Three weeks, 4,600 requests and ₹123 later, here is what the platform actually measures like — and what it says about where the foundation model went.
 
 In 2024 the IndiaAI Mission had to answer a question no amount of money makes
 easy: who gets to build the country's own foundation model? Four companies were
@@ -575,8 +575,15 @@ process an Indian language and has not yet built the best thing to process it
 with. The first was the hard engineering. The second is the hard research, and
 it is still ahead of them.
 
-The cheapest Hindi in the world is being served from Mumbai. That is worth more
-than it sounds, and less than it needs to be.
+So, to the question in the title. A distraction would be a company spending a
+public subsidy on somebody else's roadmap. This is closer to the inverse: a
+company that solved the cost of Indian-language inference first, and then built a
+business capable of paying for the next attempt at the part it has not solved. On the evidence I can gather, Token Factory is the right step.
+
+It is also only a step, and the easier of the two. Serving teaches you kernels,
+caches and scheduling, and it will not teach you what breaks a run across a
+thousand GPUs. Sarvam has done that once. The 1.4 billion people this was
+undertaken for will judge it on the second time, not on the storefront.
 
 ---
 

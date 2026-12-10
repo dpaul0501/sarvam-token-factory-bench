@@ -2,8 +2,8 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Cheapest Hindi in the World</title>
-<meta name="description" content="Measuring whether Sarvam's Token Factory is a retreat from building India's foundation model, or the thing that pays for it.">
+<title>Sarvam&rsquo;s Token Factory: Distraction or the Right Step?</title>
+<meta name="description" content="An independent measurement of Sarvam's Token Factory: tokenizer fertility over 13,156 sentences, Global-MMLU accuracy, and cost per correct answer in Hindi and Telugu.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
@@ -146,8 +146,8 @@ svg{display:block;max-width:100%;height:auto}
 </head>
 <body>
 <main class="wrap">
-<h1>The Cheapest Hindi in the World</h1>
-<p class="deck">India handed Sarvam 4,096 GPUs and a nation's expectations. Then Sarvam opened a shop selling Chinese models. I spent three weeks and ₹123 measuring whether that was a retreat or a strategy.</p>
+<h1>Sarvam's Token Factory: Distraction or the Right Step?</h1>
+<p class="deck">India handed Sarvam 4,096 GPUs and the expectations of 1.4 billion people. Then Sarvam opened a shop selling Chinese models. Three weeks, 4,600 requests and ₹123 later, here is what the platform actually measures like — and what it says about where the foundation model went.</p>
 <p>In 2024 the IndiaAI Mission had to answer a question no amount of money makes easy: who gets to build the country's own foundation model? Four companies were chosen. Sarvam AI, a Bengaluru startup then barely a year old, received a ₹98.68 crore subsidy for 4,096 NVIDIA H100 GPUs, and with it something harder to account for — the expectation that a country of 1.4 billion people would eventually have a frontier model it could call its own, trained on its own languages, running on its own soil.</p>
 <p>In March 2026 Sarvam delivered on the literal part. <a href="https://www.sarvam.ai/blogs/sarvam-30b-105b" rel="noopener">Sarvam 105B</a> is a Mixture-of-Experts reasoning model trained from scratch on 12 trillion tokens, with the training "conducted entirely in India on compute provided under the IndiaAI mission," and the weights published for anyone to download. Whatever else is arguable, that is a foundation model, built here, given away.</p>
 <p>Then, on 16 November, Sarvam launched Token Factory — an inference platform serving models through a single OpenAI-compatible endpoint, all of them running on Indian GPUs. Of the eight models available at launch, six came from Chinese labs and exactly one was Sarvam's own.</p>
@@ -244,7 +244,8 @@ svg{display:block;max-width:100%;height:auto}
 <p>But I do not think that is the way to bet, and the reason is the Odia column.</p>
 <p>Nobody builds a tokenizer that is twice as efficient as Google's on Odia because it closes enterprise deals. There is no Odia market worth the engineering. You do it because you have decided that the 1.4 billion people whose languages are mostly absent from the internet's training data are the point rather than a marketing slogan — and then, having built the thing, you discover you need a business that can pay for the GPUs it runs on. Token Factory is that business. The Chinese models in the catalogue are not a confession. They are the rent.</p>
 <p>What the public bought, as far as I can measure it, is a company with a real structural advantage on Indian languages, a serving stack that beats imported models on its own hardware, a deliberate and well-funded price war aimed at owning Indic inference, and a model that is honest about its benchmark scores while not yet being the best model on its own shelf. That last clause is the whole problem in miniature. Sarvam has built the cheapest place in the world to process an Indian language and has not yet built the best thing to process it with. The first was the hard engineering. The second is the hard research, and it is still ahead of them.</p>
-<p>The cheapest Hindi in the world is being served from Mumbai. That is worth more than it sounds, and less than it needs to be.</p>
+<p>So, to the question in the title. A distraction would be a company spending a public subsidy on somebody else's roadmap. This is closer to the inverse: a company that solved the cost of Indian-language inference first, and then built a business capable of paying for the next attempt at the part it has not solved. On the evidence I can gather, Token Factory is the right step.</p>
+<p>It is also only a step, and the easier of the two. Serving teaches you kernels, caches and scheduling, and it will not teach you what breaks a run across a thousand GPUs. Sarvam has done that once. The 1.4 billion people this was undertaken for will judge it on the second time, not on the storefront.</p>
 <hr>
 <div class="method"><h2>How this was measured</h2>
 <p>Everything here is reproducible, and the code, the raw records and an audit of the harness's own defects are in the repository.</p>
