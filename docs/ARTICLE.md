@@ -10,11 +10,11 @@ account for — the expectation that a country of 1.4 billion people would
 eventually have a frontier model of its own, trained on its own languages and
 running on its own soil.
 
-In March 2026 Sarvam delivered the literal part. [Sarvam 105B](https://www.sarvam.ai/blogs/sarvam-30b-105b)
+Sarvam shipped it in March 2026. [Sarvam 105B](https://www.sarvam.ai/blogs/sarvam-30b-105b)
 is a Mixture-of-Experts reasoning model trained from scratch on 12 trillion
 tokens, with training "conducted entirely in India on compute provided under the
-IndiaAI mission," and the weights published for anyone to download. Whatever else
-is arguable, that is a foundation model, built in India, given away.
+IndiaAI mission," and the weights published for anyone to download. That is a
+foundation model, built in India, given away.
 
 Then, on 16 November, Sarvam launched Token Factory, an inference platform
 serving models through a single OpenAI-compatible endpoint, all of them on Indian
@@ -189,13 +189,13 @@ field where the market agrees on a price, the rates Sarvam's list implies fall i
 a band of 1.08 from end to end.
 
 A price list does not come out that way by costing out your own fleet. It comes
-out that way when you take a published reference price and convert it at a round
-₹90. The reference is almost certainly the model owner's own API rate, and
-Together, Fireworks and Novita are matching the same number to within 1%.
+out that way when you take a published price and convert it at a round ₹90.
+Together, Fireworks and Novita quote that same number to within 1%. Which of
+them set it, or whether the model's owner did, is not something these pages
+establish.
 
-This matters because of what it implies about the business. Sarvam has achieved
-cost parity on other people's models — precisely, to the cent, which is the
-condition a serious inference provider has to meet. What it cannot do is beat
+Sarvam has achieved cost parity on other people's models — precisely, to the
+cent, which is the condition a serious inference provider has to meet. What it cannot do is beat
 them. Nobody can, by pricing: the only quotes below the reference line are
 promotions and spare capacity. DeepInfra's GLM 5.3 carries a flagged 38%
 discount and its DeepSeek build 51%, both stated as promotional on the page.
@@ -350,14 +350,13 @@ frontier lab is a different question, and the answer is probably not yet.
 
 ## Finding three: the engineering and the pricing are deliberate
 
-The JarvisLabs challenge cannot be settled from here, and it is worth saying so
-plainly: their claim concerns speed and latency measured inside India, and
-absolute latencies measured from another continent are worth very little. But
-there is a more revealing measurement available than throughput, because it sits
-in the billing data where nobody looks: how well each model's cache works.
+The JarvisLabs challenge cannot be settled from here: their claim concerns speed
+and latency measured inside India, and absolute latencies measured from another
+continent are worth very little. But the billing data carries a measurement
+throughput does not, which is how well each model's cache works.
 
-Token Factory bills cached input at a steep discount, which means the usage
-numbers quietly report on the quality of the serving stack. The cache turns out
+Token Factory bills cached input at a steep discount, so the usage numbers
+report on the quality of the serving stack. The cache turns out
 to be strictly prefix-keyed. Put 128 random characters at the front of an
 otherwise identical prompt and the cached share collapses to zero on every model
 tested; put the same characters at the end and it stays at 0.97. Prefix matching
@@ -647,12 +646,11 @@ kernels, numerics, scheduling and failure handling to happen against real load,
 using somebody else's model as the crash-test dummy rather than the one your
 institutional credibility rests on.
 
-That the design anticipated this shows up in the shape of the model itself. 105
-billion is a peculiar number, and it stops being peculiar when you notice that at
-NVFP4 precision the weights come to roughly 53 GB against a B200's 180 GB of
-memory, which leaves comfortable room for the KV cache on a single accelerator.
-A model sized to fit one GPU is a model designed by people thinking about what it
-would cost to serve.
+The shape of the model fits that reading. 105 billion is a peculiar number, and
+it stops being peculiar at NVFP4 precision, where the weights come to roughly
+53 GB against a B200's 180 GB of memory — one accelerator, with comfortable room
+left for the KV cache. Sarvam has not said what set the size. The number lands
+where a serving constraint would put it.
 
 The strategy has a cautionary twin.
 
@@ -783,8 +781,8 @@ The Chinese models in the catalogue are not a confession. They are the rent.
 
 What the public bought, as far as I can measure it, is a company with a real
 structural advantage on Indian languages, a serving stack that beats imported
-models on its own hardware, a deliberate and well-funded price war aimed at
-owning Indic inference, and a model that is honest about its benchmark scores
+models on its own hardware, a sustained price cut on its own model that it chose
+not to extend to the imported ones, and a model honest about its benchmark scores
 while not yet being the best model on its own shelf. That last clause is the
 whole problem in miniature. Sarvam has built the most cost-effective
 Indian-language inference in the world and has not yet built the most capable
