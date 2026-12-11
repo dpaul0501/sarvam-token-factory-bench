@@ -34,36 +34,43 @@ recovered from the Internet Archive, an independent accuracy pass on translated
 MMLU, and every rented model's price checked against four foreign providers' own
 rate cards. Total spend, ₹123.
 
-Four findings, and they do not all favour the same conclusion.
+The experiment points to four findings. Each explains something about how the
+platform works, and each opens a question it cannot settle.
 
 **On models it did not train, Sarvam has matched the world's price exactly and
 cannot beat it.** Its rate for GLM-5.3 Flash is identical to Together's,
 Fireworks', Novita's and DeepInfra's; divide its rupee price by their dollar one
 and the implied exchange rate is 90.00 in all eight cells. That is a reference
-price being converted, not a cost being calculated. Reselling has no pricing
-power in it for anyone.
+price being converted, not a cost being calculated, which explains why the
+rented half of the catalogue earns no margin anyone can defend. So where is the
+margin?
 
 **The advantage that is Sarvam's own comes from its tokenizer, and it lives in
 the third tier of Indian languages, not the first.** A million characters of
 Hindi costs ₹2.65 on Sarvam's model against ₹12.07 on GLM-5.3 Flash on the same
-hardware, because the sentence becomes 3.4 times as many tokens. But on Hindi,
-Google's Gemma tokenizes as efficiently as Sarvam does, so that gap is a pricing
-decision. Only from Telugu downwards — Punjabi, Odia, and the languages below
-them — is the advantage built into the artefact.
+hardware, because the sentence becomes 3.4 times as many tokens. But Gemma
+tokenizes Hindi as efficiently as Sarvam does, so that particular gap is a
+pricing decision. Only from Telugu downwards — Punjabi, Odia, and the languages
+below them — is the advantage built into the artefact. That narrows the moat to
+languages no foreign lab has a reason to serve: is that market big enough to
+fund a frontier lab?
 
 **The serving engineering and the pricing are deliberate, not subsidised
 coasting.** On identical prompts Sarvam's own model reaches a 99.7% cache hit
-where an imported one reaches 83.3%, on the same machines. And between August and
+where an imported one reaches 83.3%, on the same machines. Between August and
 December Sarvam cut its own model's blended price by 65.8% while holding Gemma's
 and GLM's at 3.1% — on the same fleet, which makes it a decision rather than an
-efficiency gain.
+efficiency gain. The introductory rates expire at the end of 2026: does the
+decision outlast its own deadline?
 
 **The model itself is the weakest component on its own platform.** Sarvam's
 self-reported MMLU score replicates almost exactly under independent testing,
-which is more than its critics expect. But on identical questions it is the least
-accurate of the four production models Token Factory serves, and in its
+which is more than its critics expect. But on identical questions it is the
+least accurate of the four production models Token Factory serves, and in its
 reasoning-enabled configuration — the one its published scores come from — it is
-both less accurate and more expensive than models it resells.
+both less accurate and more expensive than models it resells. The engineering is
+ahead of the research: can the research close the gap before the licences
+underneath the catalogue tighten?
 
 ## What the argument is really about
 
