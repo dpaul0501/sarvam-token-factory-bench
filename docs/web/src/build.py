@@ -1,8 +1,6 @@
 import io, re, json, html, sys
 
 md = io.open("article.md", encoding="utf-8").read()
-css = io.open("base.css.html", encoding="utf-8").read()
-css = css.replace("<style>", "").replace("</style>", "")
 
 # ---------------------------------------------------------------- markdown
 def inline(t):
@@ -13,6 +11,10 @@ def inline(t):
     t = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
     t = re.sub(r"(?<!\*)\*([^*\n]+)\*(?!\*)", r"<em>\1</em>", t)
     t = t.replace("--", "&mdash;").replace("&mdash;&mdash;", "--")
+    # html.escape above turned authored entities into literal text; restore them
+    for e in ("mdash", "ndash", "rsquo", "lsquo", "ldquo", "rdquo", "hellip",
+              "nbsp", "times", "middot", "rarr", "#8377"):
+        t = t.replace("&amp;" + e + ";", "&" + e + ";")
     return t
 
 def table(block):
