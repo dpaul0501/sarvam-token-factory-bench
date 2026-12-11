@@ -26,3 +26,6 @@ tok/
 *.parquet
 *.tar.gz
 fert_paired.json
+docs/web/src/figs.json
+docs/web/src/article.md
+docs/web/src/body.html
