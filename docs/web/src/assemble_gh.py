@@ -6,6 +6,8 @@ REPO = "https://github.com/dpaul0501/sarvam-token-factory-bench"
 BLOB = REPO + "/blob/main/"
 
 body = io.open("body.html", encoding="utf-8").read()
+_words = len(re.sub(r"<[^>]+>", " ", body).split())
+MINS = max(1, round(_words / 240))
 css  = io.open("substack.css.html", encoding="utf-8").read() \
          .replace("<style>", "").replace("</style>", "")
 F    = json.load(io.open("figs.json", encoding="utf-8"))
@@ -30,7 +32,6 @@ SRC = {
     "F1": ("probes/fertility_offline.py", "the offline tokenizer probe"),
     "F6": ("benchmarks/cross_provider.py", "the cross-provider price analysis"),
     "F3": ("benchmarks/pareto.py", "the frontier computation"),
-    "F5": ("docs/RESULTS-2026-12-11.md", "the full result tables"),
 }
 def wire(key):
     path, what = SRC[key]
@@ -44,11 +45,6 @@ t_xp = next(t for t in tables if "Together" in t and "DeepInfra" in t)
 body = body.replace(t_xp, t_xp + "\n" + wire("F6"), 1)
 t_cpc = next(t for t in tables if "per correct answer" in t)
 body = body.replace(t_cpc, t_cpc + "\n" + wire("F3"), 1)
-
-anchor = "<h2>So which parts of the wheel are turning</h2>"
-assert body.count(anchor) == 1, "flywheel heading not found"
-intro_end = body.find("</p>", body.find(anchor)) + 4
-body = body[:intro_end] + "\n" + wire("F5") + body[intro_end:]
 
 # ---- reproduce panel, before the method section ----
 ROWS = [
@@ -109,7 +105,7 @@ page = f"""<!DOCTYPE html>
   <p class="deck">{deck}</p>
   <div class="byline">
     <div class="avatar">DP</div>
-    <div class="bywho"><b>dpaul0501</b><span>11 December 2026 &middot; 24 min read</span></div>
+    <div class="bywho"><b>dpaul0501</b><span>11 December 2026 &middot; {MINS} min read</span></div>
   </div>
   <div class="actionrow">
     <a class="act" href="{REPO}">Read the code</a>
