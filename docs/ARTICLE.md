@@ -2,18 +2,18 @@
 
 ### Sarvam was given 4,096 GPUs to build India's sovereign foundation model. In November it became an inference provider, mostly for models it did not train. Can it win that business? Inference is a commodity with published prices, so the question has an answer: five providers' rate cards, 4,600 requests through Token Factory, 13,156 sentences of tokenizer analysis and an independent accuracy pass.
 
-Inference is a commodity. The same open-weight models run on a dozen platforms,
-the prices are published, and a buyer can move between them in an afternoon. In
-November, Sarvam AI entered that business — the Bengaluru company the IndiaAI
+The same open-weight models run on a dozen platforms at published prices, and a
+buyer can move between them in an afternoon. In November, Sarvam AI entered that
+business — the Bengaluru company the IndiaAI
 Mission chose in 2024 to build India's sovereign foundation model, with a ₹98.68
 crore subsidy for 4,096 NVIDIA H100 GPUs and the expectation of a frontier model
 trained on India's languages and running on Indian soil.
 
-Most of the argument since has been about sovereignty. Six of the eight models
+Most of the argument since has been about sovereignty: six of the eight models
 on Token Factory at launch came from Chinese labs, and a publicly funded
 national champion reselling DeepSeek is an easy thing to object to. That
-argument cannot be settled from outside. The commercial one can, because every
-number it turns on is published: can Sarvam win in commodity inference, and if
+argument cannot be settled from outside; the commercial one can, because every
+number it turns on is published. Can Sarvam win in commodity inference, and if
 so, where?
 
 The experiment points to four findings. Each explains something about how the
@@ -60,8 +60,8 @@ million input tokens and ₹45 per million output; divide by the dollar prices
 every other provider quotes and the implied exchange rate is 90.00 in all eight
 cells. Against Fireworks and Novita on the larger GLM 5.3 it is 90.0 and 88.6,
 and against the DeepSeek build 83.3 and 87.5 — slightly under, a real if modest
-discount. A price list does not come out that way by costing a fleet. It comes
-out that way when a published price is converted at a round ₹90.
+discount. Sarvam did not cost out a fleet to arrive at those numbers; it converted a
+published price at a round ₹90.
 
 So Sarvam has achieved cost parity on other people's models, to the cent, which
 is the condition a serious inference provider has to meet. Beating them is not
@@ -139,15 +139,14 @@ Billed through the live API, the same shape appears in rupees.
 Prices are a decision, reversible next quarter by anyone with a balance sheet.
 Fertility is baked into a trained artefact, and a competitor who halves its rate
 still needs 3.4 times as many tokens to carry a Hindi sentence and 8.4 times to
-carry Odia. The two methods agree closely, which is what makes them
-trustworthy: the tokenizer files put Sarvam ahead of Gemma by 1.22x on Telugu
-and 2.45x on Odia, and the metered API says 1.24x and 2.38x.
+carry Odia. The two methods agree: the tokenizer files put Sarvam ahead of Gemma by 1.22x
+on Telugu and 2.45x on Odia, and the metered API says 1.24x and 2.38x.
 
 Sarvam does not, however, have India's best Indic tokenizer —
 [AIM Research's Indic Token Tax benchmark](https://analyticsindiamag.com/ai-news/aim-research-publishes-indic-token-tax-benchmark)
 puts Sarvam at 1.39 times its English rate against BharatGen's Param-1 at 1.18
 and Chariot's Indic Shift at 1.17. It has the best one available to rent, which
-is a narrower claim and the one that pays. And Hindi is not defensible ground:
+is the claim that pays. And Hindi is not defensible ground:
 Gemma ties there, every frontier lab trains on it, and two models Sarvam resells
 answer Hindi questions more accurately than Sarvam's own. The languages where
 Sarvam is alone are the ones no foreign lab has a reason to serve — Telugu,
@@ -203,7 +202,7 @@ tokenizer shows up.
 In Hindi and Telugu the cheapest cell is Sarvam's, by a factor of 3.3 against
 GLM and 18 against DeepSeek, and the mechanism is visible in the input counts: a
 Telugu question costs Sarvam 172 input tokens and costs GLM 688. The most
-expensive row is also Sarvam's. With reasoning on it emits 1,983 output tokens
+expensive row is also Sarvam's: with reasoning on it emits 1,983 output tokens
 to answer a four-way multiple-choice question in Hindi, against 77 with
 reasoning off and 104 for GLM, with nine replies hitting a 6,000-token ceiling
 before finishing — eleven points of accuracy for seventeen times the cost.
@@ -223,9 +222,9 @@ enterprises are now buying.
 
 So the honest sentence for a buyer is that the most accurate Indian-language
 answer is DeepSeek's, which Sarvam will sell at a margin, and the cheapest
-correct Indian-language answer is Sarvam's with reasoning off. There is a real
-business in the second half of that sentence. It is not the business of owning
-the frontier.
+correct Indian-language answer is Sarvam's with reasoning off. The second half
+of that sentence is a real business. It is not the business of
+owning the frontier.
 
 ## Where the margin actually is
 
@@ -234,9 +233,10 @@ reseller's margin is whatever it can shave off its own cost of goods, and the
 sovereignty objection lands. Two lines on Sarvam's price list have no reference
 price to match, and neither is in the argument.
 
-Voice is not sold by the token. Speech to text is ₹0.49 a minute, Bulbul V4
-Flash text to speech ₹2.00 per thousand characters, and Voice Agents ₹3.50 a
-minute end to end with the models included, so there is no token charge at all.
+Voice is sold by the minute and the character rather than the token: speech to
+text at ₹0.49 a minute, Bulbul V4 Flash text to speech at ₹2.00 per thousand
+characters, and Voice Agents at ₹3.50 a minute end to end with the models
+included, so there is no token charge at all.
 A customer buying by the minute never sees a token price and has nothing to
 comparison-shop, which removes the discipline that makes the first finding true;
 the tokenizer advantage stops being a discount passed to the customer and
@@ -252,30 +252,29 @@ The second line is jurisdiction, which is narrower than "sovereignty" implies.
 The intuitive moat — Indian companies will pay to keep their data safe — does
 not survive the comparators' own pages: Fireworks advertises zero data retention
 by default, DeepInfra tags its model pages zero-retention, and Together offers it
-as a setting. Privacy is available from American providers. What they cannot
-offer is inference on Indian soil under Indian law, auditable against DPDP and
+as a setting. What American providers cannot offer is inference on Indian soil
+under Indian law, auditable against DPDP and
 the localisation rules already binding banks and insurers, which is a
 procurement requirement rather than a preference, and the one thing no amount of
-discounting from Oregon can match. Which makes one absence conspicuous:
-Fireworks and DeepInfra state their data posture on the same page as their
-prices, and Sarvam's price list says nothing about retention, residency or
-audit.
+discounting from Oregon can match. Fireworks and DeepInfra state their data
+posture on the same page as their prices. Sarvam's price list says nothing about
+retention, residency or audit.
 
 ## Why serve other people's models at all
 
-A power station with one customer is a bad business. Training runs are bursty —
-months of preparation, weeks of saturation, then silence while the researchers
-argue about what went wrong — and in the silence the meter still runs. Serving
-four models Sarvam did not train amortises the fleet against paid, continuous
-demand, generates Indian-language production traffic that exists in no scraped
-corpus, and forces the unglamorous work of kernels, scheduling and failure
-handling to happen against real load using somebody else's model as the
-crash-test dummy. The shape of the model fits that reading: 105 billion is a
+Training runs are bursty — months of preparation, weeks of saturation, then
+silence while the researchers argue about what went wrong — and in the silence
+the meter still runs, which makes a 4,096-GPU fleet with one customer a bad
+business. Serving four models Sarvam did not train spreads the fleet's cost
+across paid, continuous demand, generates Indian-language production traffic
+that exists in no scraped corpus, and forces the unglamorous work of kernels,
+scheduling and failure handling to happen under real load, using somebody
+else's model as the crash-test dummy. The shape of the model fits that reading: 105 billion is a
 peculiar number until you notice that at NVFP4 the weights come to roughly 53 GB
 against a B200's 180 GB, leaving room for the KV cache on one accelerator.
 
-Two measurements say this is a strategy rather than drift. On identical prompts
-Sarvam's own model reaches a 99.7% cache hit where an imported one reaches
+On identical prompts Sarvam's own model reaches a 99.7% cache hit where an
+imported one reaches
 83.3%, on the same hardware — the stack is measurably better at running Sarvam's
 weights than imported ones, which is what you expect when the people who wrote
 the kernels also trained the model. And between August and December, recovered
@@ -329,18 +328,19 @@ serving business:
   Face downloads in its first two days and BharatGen's Param-1 drew twelve on
   AIKosh. A model nobody runs feeds nothing back.
 
-Two clocks run against all of this. The first is licensing: GLM-5.3 left MIT in
-August 2026 for terms requiring security review of large serving
+Two clocks run against all of this: the licences are tightening — GLM-5.3 left
+MIT in August 2026 for terms requiring security review of large serving
 operators, and Kimi K3 now requires negotiation above $20M of revenue in any
-twelve months. The second is economics. Open weights reached roughly 78% of
-tokens on OpenRouter by late November 2026 but about a quarter of spend, and in
-enterprise 19% of tokens against 4% of spend, down from 6%. A volume business
+twelve months — and the economics are thinning: open weights reached roughly 78%
+of tokens on OpenRouter by late November 2026 but about a quarter of spend, and
+in enterprise 19% of tokens against 4% of spend, down from 6%. A volume business
 with a shrinking revenue share, resting on licences its suppliers are revising,
 can fund a model lab for several years without becoming one.
 
 The pricing advantage has a dated test attached: the introductory rates on
 `sarvam-105b` expire at the end of 2026. If Indic pricing drifts back toward the
-Gemma line through 2027, the low rates were customer acquisition rather than a structural advantage
+Gemma line through 2027, the low rates were customer acquisition rather than a
+structural advantage
 passed on, and the cached input rate of ₹0.25 is the one to watch.
 
 But I do not think that is the way to bet, and the reason is the Odia column.
