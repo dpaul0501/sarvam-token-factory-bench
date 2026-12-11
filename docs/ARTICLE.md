@@ -21,13 +21,10 @@ serving models through a single OpenAI-compatible endpoint, all of them on India
 GPUs. Of the eight models available at launch, six came from Chinese labs and one
 was Sarvam's own.
 
-The reaction was immediate, and the objection is not a frivolous one. A company
-funded to build India's model had become a distributor for everybody else's.
-[Analytics India Magazine](https://analyticsindiamag.com/ai-features/sarvams-token-factory-sparks-indias-sovereign-ai-debate-again)
-reported three days later that Token Factory had restarted India's sovereign AI
-debate, and the question underneath it was a legitimate one: if a publicly
-subsidised national champion ends up reselling DeepSeek, what did the public
-money buy?
+A company funded to build India's model had become a distributor for everybody
+else's. [Analytics India Magazine](https://analyticsindiamag.com/ai-features/sarvams-token-factory-sparks-indias-sovereign-ai-debate-again) reported three days later that Token Factory had restarted India's sovereign AI
+debate. If a publicly subsidised national champion ends up reselling DeepSeek,
+what did the public money buy?
 
 Rather than weigh the arguments, I measured the platform — 4,600 requests through
 Token Factory's billing path, the published tokenizer files of five model families
@@ -67,20 +64,13 @@ accurate of the four production models Token Factory serves, and in its
 reasoning-enabled configuration — the one its published scores come from — it is
 both less accurate and more expensive than models it resells.
 
-Those four findings point at a conclusion neither side of the public argument has
-been making, which is where this starts.
-
 ## What the argument is really about
 
 The public debate has settled into a question about loyalty: whether an
 Indian national champion should be distributing Chinese models. Both the
-criticism and the defence accept that framing, and it is the wrong one — not
-because the criticism is unserious, but because it measures the wrong thing.
+criticism and the defence accept that framing, and it measures the wrong thing.
 
-Here is the criticism at full strength, which is worth stating properly before
-disputing its frame.
-
-It is worth stating the criticism at full strength first, because the weak
+The criticism is worth stating at full strength first, because the weak
 version — that hosting Chinese models is unpatriotic — is easy to knock down and
 nobody serious is making it.
 
@@ -126,7 +116,7 @@ trusted body that independently verifies such claims.
 
 And the quality case has teeth beyond the institutional point.
 [Artificial Analysis](https://artificialanalysis.ai/models/sarvam-105b), which
-benchmarks models independently and sells nothing to anyone in this story, puts
+benchmarks models independently and sells nothing to anyone involved, puts
 Sarvam 105B at 18 on its Intelligence Index. GLM-4.5-Air, a comparable
 106-billion-parameter open-weight model, scores 23; gpt-oss-120B scores 33. That
 ranks Sarvam last in its own weight class rather than ahead of it, which is
@@ -171,13 +161,12 @@ Sarvam it is also a question about revenue, which makes a narrower one the
 important one. On a model that anyone can rent anywhere, can Sarvam sell it for
 less than Together, Fireworks, DeepInfra or Novita?
 
-No. And the reason is more useful than the answer: the price is not Sarvam's to
-set.
+No, because the price is not Sarvam's to set.
 
 Sarvam's LLM price list carries five models, four of which it did not train.
 Checking each against the providers' own pricing pages — the aggregator summaries
 that come up first disagree with the primary pages, sometimes by a factor of two —
-produces a table that is odd on first reading.
+produces this.
 
 | USD per 1M tokens, input / output | Sarvam | Together | Fireworks | Novita | DeepInfra |
 |---|---:|---:|---:|---:|---:|
@@ -215,8 +204,8 @@ documentation says that "under heavy load your requests can return 429s."
 Measured against those, Sarvam is dearer by a factor of 1.9 to 4.0 — not because
 it is inefficient, but because it is quoting list where they are quoting a sale.
 
-One caveat belongs here, and it cuts against the cleanliness of the table.
-Identical model names do not guarantee identical artefacts. DeepInfra serves its
+Identical model names do not guarantee identical artefacts, which cuts against
+how clean that table looks. DeepInfra serves its
 GLM 5.3 at four-bit precision and its DeepSeek at eight; Novita and Together
 state eight. Sarvam does not publish a precision for any model it serves. Two
 providers quoting the same name at different prices may simply be selling
@@ -243,10 +232,6 @@ tokenized — which is where the gap stops being a pricing decision and starts
 being a property of the artefact.
 
 ## Finding two: the advantage Sarvam owns is in the tokenizer
-
-Start with the part of the stack that almost nobody outside the field thinks
-about,
-because it turns out to carry most of the economics.
 
 A tokenizer is the lookup table that converts text into the integers a model
 actually reads. It is trained, like the model, and whatever it was trained on
@@ -326,8 +311,7 @@ English that is roughly what you pay — ₹2.78 against ₹2.07, and nobody wou
 a workload over it. On Hindi the same two models are ₹12.07 against ₹2.65. On
 Odia, ₹33.40 against ₹2.96.
 
-The reason this is interesting is that it is very hard to discount away. Prices
-are a decision, reversible next quarter by anyone with a balance sheet.
+This is very hard to discount away. Prices are a decision, reversible next quarter by anyone with a balance sheet.
 Fertility is a property baked into a trained artefact, and a competitor who
 halves its rate still needs 3.4 times as many tokens to carry a Hindi sentence
 and 8.4 times to carry Odia. For any Indian business whose customers actually
@@ -344,10 +328,10 @@ which is what makes it trustworthy: the tokenizer files say
 Sarvam leads Gemma by 1.22x on Telugu and 2.45x on Odia, and the live API, billed
 and metered, says 1.24x and 2.38x.
 
-Which points somewhere narrower than the phrase "Indian languages" suggests, and
-it is worth being blunt about it. Hindi is not defensible ground. Gemma
+Which points somewhere narrower than the phrase "Indian languages" suggests.
+Hindi is not defensible ground. Gemma
 tokenizes it as efficiently as Sarvam does, every frontier lab trains on it, and
-on the accuracy pass later in this piece two models Sarvam resells answer Hindi
+on the accuracy pass further down two models Sarvam resells answer Hindi
 questions more accurately than Sarvam's own. A moat requires that somebody else
 find the ground expensive to take, and Hindi is ground everyone has already taken.
 
@@ -464,7 +448,7 @@ re-scoring disagreed with the runner exactly once.
 | `sarvam-105b`, reasoning on | 88.6 | 83.3 | 83.3 |
 | `sarvam-105b`, reasoning off | 77.2 | 76.3 | 71.9 |
 
-Two things to take from that table, in order of how much they matter.
+Two things in that table matter, in this order.
 
 The first is good news for Sarvam, and it is the narrower of the two. Their
 reported MMLU score is 90.6. I measured 88.6 in English, with a 95% confidence
@@ -489,8 +473,8 @@ points in English and 11.4 in Telugu, both at an adjusted p of 0.012. If you are
 using this model and you have left reasoning off to save money, you are giving up
 real accuracy.
 
-Which brings us to what it costs to be right, because that is the number a buyer
-actually spends, and it is where the tokenizer finally shows up.
+What it costs to be right is the number a buyer actually spends, and it is where
+the tokenizer shows up.
 
 | ₹ per correct answer | English | Hindi | Telugu |
 |---|---:|---:|---:|
@@ -557,8 +541,7 @@ Flash text to speech is ₹2.00 per thousand characters. Voice Agents is ₹3.50
 minute, and the page is explicit that the rate is end to end with the models
 included, so there is no separate token charge at all.
 
-That last detail is the strategically interesting one, and it is easy to read
-past. A customer buying a voice agent by the minute never sees a token price,
+A customer buying a voice agent by the minute never sees a token price,
 cannot look up what the underlying model costs on Together, and has nothing to
 comparison-shop. The pricing unit itself removes the discipline that makes
 Finding one true. Meanwhile the tokenizer advantage does not disappear — it stops
@@ -671,8 +654,7 @@ memory, which leaves comfortable room for the KV cache on a single accelerator.
 A model sized to fit one GPU is a model designed by people thinking about what it
 would cost to serve.
 
-And the strategy has a cautionary twin, which is the most useful thing in this
-story for anyone deciding whether to believe it.
+The strategy has a cautionary twin.
 
 Ola's Krutrim ran this exact play and it did not work. It put DeepSeek R1 on its
 cloud on 31 January 2025 — eleven days after R1 appeared, four days before
