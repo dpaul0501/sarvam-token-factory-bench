@@ -2,29 +2,28 @@
 
 ### Sarvam was chosen under the IndiaAI Mission to build India's sovereign foundation model, and given 4,096 GPUs to do it. In November it opened an inference platform serving mostly models it did not train, and the sovereignty argument restarted. This is an independent measurement of that platform &mdash; 4,600 requests through Token Factory, 13,156 sentences of tokenizer analysis, a translated-MMLU accuracy pass, and every rented model's price checked against four foreign providers &mdash; and what the numbers say about the strategy behind it.
 
-In 2024 the IndiaAI Mission had to answer a question no amount of money makes
-easy: who should build the country's own foundation model? Four companies were
-selected. Sarvam AI, a Bengaluru startup then barely a year old, received a
-₹98.68 crore subsidy for 4,096 NVIDIA H100 GPUs, and with it something harder to
-account for — the expectation that a country of 1.4 billion people would
+On 16 November, Sarvam AI opened an inference platform called Token Factory. Of
+the eight models available on it at launch, six came from Chinese labs. One was
+Sarvam's own.
+
+Sarvam is the company the IndiaAI Mission chose, in 2024, to build India's
+sovereign foundation model — a Bengaluru startup then barely a year old, handed
+a ₹98.68 crore subsidy for 4,096 NVIDIA H100 GPUs and something harder to
+account for: the expectation that a country of 1.4 billion people would
 eventually have a frontier model of its own, trained on its own languages and
 running on its own soil.
 
-Sarvam shipped it in March 2026. [Sarvam 105B](https://www.sarvam.ai/blogs/sarvam-30b-105b)
+It delivered that in March 2026. [Sarvam 105B](https://www.sarvam.ai/blogs/sarvam-30b-105b)
 is a Mixture-of-Experts reasoning model trained from scratch on 12 trillion
 tokens, with training "conducted entirely in India on compute provided under the
 IndiaAI mission," and the weights published for anyone to download. That is a
 foundation model, built in India, given away.
 
-Then, on 16 November, Sarvam launched Token Factory, an inference platform
-serving models through a single OpenAI-compatible endpoint, all of them on Indian
-GPUs. Of the eight models available at launch, six came from Chinese labs and one
-was Sarvam's own.
-
-A company funded to build India's model had become a distributor for everybody
-else's. [Analytics India Magazine](https://analyticsindiamag.com/ai-features/sarvams-token-factory-sparks-indias-sovereign-ai-debate-again) reported three days later that Token Factory had restarted India's sovereign AI
-debate. If a publicly subsidised national champion ends up reselling DeepSeek,
-what did the public money buy?
+Eight months later the same company was distributing everybody else's.
+[Analytics India Magazine](https://analyticsindiamag.com/ai-features/sarvams-token-factory-sparks-indias-sovereign-ai-debate-again)
+reported three days after the launch that Token Factory had restarted India's
+sovereign AI debate. If a publicly subsidised national champion ends up reselling
+DeepSeek, what did the public money buy?
 
 Rather than weigh the arguments, this piece measures the platform — 4,600
 requests through Token Factory's billing path, the published tokenizer files of
@@ -37,40 +36,28 @@ rate cards. Total spend, ₹123.
 The experiment points to four findings. Each explains something about how the
 platform works, and each opens a question it cannot settle.
 
-**On models it did not train, Sarvam has matched the world's price exactly and
-cannot beat it.** Its rate for GLM-5.3 Flash is identical to Together's,
-Fireworks', Novita's and DeepInfra's; divide its rupee price by their dollar one
-and the implied exchange rate is 90.00 in all eight cells. That is a reference
-price being converted, not a cost being calculated, which explains why the
-rented half of the catalogue earns no margin anyone can defend. So where is the
-margin?
+- **On models it did not train, Sarvam matches the world's price exactly and
+  cannot beat it.** Divide its rupee rate for GLM-5.3 Flash by the dollar rate
+  Together, Fireworks, Novita and DeepInfra all quote, and the implied exchange
+  rate is 90.00 in eight cells out of eight. *So where is the margin?*
+- **The advantage Sarvam owns is in its tokenizer, and it sits in the third tier
+  of Indian languages, not the first.** Gemma tokenizes Hindi as efficiently as
+  Sarvam does; only from Telugu downwards is the gap built into the artefact
+  rather than into the price list. *Is that market big enough to fund a frontier
+  lab?*
+- **The serving engineering and the pricing are decisions, not subsidised
+  drift.** Between August and December Sarvam cut its own model's blended price
+  by 65.8% while holding the imported models at 3.1%, on the same fleet. *Does
+  the decision outlast its own deadline?*
+- **The model is the weakest component on its own platform.** Its self-reported
+  MMLU score replicates under independent testing, which is more than its critics
+  expect — but on identical questions it is the least accurate of the four
+  production models Token Factory serves. *Can the research close the gap before
+  the licences underneath the catalogue tighten?*
 
-**The advantage that is Sarvam's own comes from its tokenizer, and it lives in
-the third tier of Indian languages, not the first.** A million characters of
-Hindi costs ₹2.65 on Sarvam's model against ₹12.07 on GLM-5.3 Flash on the same
-hardware, because the sentence becomes 3.4 times as many tokens. But Gemma
-tokenizes Hindi as efficiently as Sarvam does, so that particular gap is a
-pricing decision. Only from Telugu downwards — Punjabi, Odia, and the languages
-below them — is the advantage built into the artefact. That narrows the moat to
-languages no foreign lab has a reason to serve: is that market big enough to
-fund a frontier lab?
-
-**The serving engineering and the pricing are deliberate, not subsidised
-coasting.** On identical prompts Sarvam's own model reaches a 99.7% cache hit
-where an imported one reaches 83.3%, on the same machines. Between August and
-December Sarvam cut its own model's blended price by 65.8% while holding Gemma's
-and GLM's at 3.1% — on the same fleet, which makes it a decision rather than an
-efficiency gain. The introductory rates expire at the end of 2026: does the
-decision outlast its own deadline?
-
-**The model itself is the weakest component on its own platform.** Sarvam's
-self-reported MMLU score replicates almost exactly under independent testing,
-which is more than its critics expect. But on identical questions it is the
-least accurate of the four production models Token Factory serves, and in its
-reasoning-enabled configuration — the one its published scores come from — it is
-both less accurate and more expensive than models it resells. The engineering is
-ahead of the research: can the research close the gap before the licences
-underneath the catalogue tighten?
+Taken together they describe a company that has solved the cheap part of the
+problem and not the expensive one. But that only matters if the public argument
+is asking the right question, and it is not.
 
 ## What the argument is really about
 
@@ -358,6 +345,9 @@ state helpline running in Odia is a small workload that Sarvam wins
 structurally. The second is the durable one. Whether it is big enough to fund a
 frontier lab is a different question, and the answer is probably not yet.
 
+That is the advantage. Whether Sarvam prices like a company that knows it has
+one is separable from whether it has it, and the pricing history settles it.
+
 ## Finding three: the engineering and the pricing are deliberate
 
 The JarvisLabs challenge cannot be settled from here: their claim concerns speed
@@ -434,6 +424,9 @@ caveat is equally simple: these are introductory rates that expire at the end of
 2026, so this is a customer-acquisition price and not yet a demonstrated cost
 floor.
 
+So the serving is engineered and the pricing is deliberate. Neither says
+anything about the model all of it exists to serve.
+
 ## Finding four: the model is the weakest part of the platform
 
 This is the question the whole argument turns on, and there is no obvious reason
@@ -459,23 +452,20 @@ re-scoring disagreed with the runner exactly once.
 
 Two things in that table matter, in this order.
 
-The first is good news for Sarvam, and it is the narrower of the two. Their
-reported MMLU score is 90.6. This run gives 88.6 in English, with a 95%
-confidence
-interval of 81.5 to 93.2 — so their published number sits comfortably inside what
-an outsider gets on a different protocol. On this benchmark, the self-reported
-figure replicates. That is not nothing, given that the loudest criticism of
-India's sovereign models is that nobody has checked their homework.
-
-The second is harder. Sarvam's model is the least accurate of the four
-production-grade arms, in all three languages, including the two Indian ones. It
-trails DeepSeek V4.1 Flash by 6.1 points in English, 5.3 in Hindi and 8.8 in
-Telugu — and Telugu is one of the two languages where Sarvam's tokenizer
-decisively beats everyone's. The efficiency does not come with accuracy attached.
-At this sample size almost none of those gaps survives correction for multiple
-comparisons; the Telugu gap against DeepSeek comes closest and still misses, at
-an adjusted p of 0.064. The data supports "Sarvam is not ahead on accuracy,"
-not "Sarvam is behind by precisely 5.3 points."
+- **The self-reported score holds up.** Sarvam reports 90.6 on MMLU. This run
+  gives 88.6 in English, with a 95% confidence interval of 81.5 to 93.2, so
+  their published number sits comfortably inside what an outsider gets on a
+  different protocol. That is not nothing, given that the loudest criticism of
+  India's sovereign models is that nobody has checked their homework.
+- **The model is still last.** Sarvam's model is the least accurate of the four
+  production-grade arms, in all three languages, including the two Indian ones.
+  It trails DeepSeek V4.1 Flash by 6.1 points in English, 5.3 in Hindi and 8.8
+  in Telugu — and Telugu is one of the two languages where its tokenizer
+  decisively beats everyone's. The efficiency does not come with accuracy
+  attached. At this sample size almost none of those gaps survives correction
+  for multiple comparisons; the Telugu gap against DeepSeek comes closest and
+  still misses, at an adjusted p of 0.064. The data supports "Sarvam is not
+  ahead on accuracy," not "Sarvam is behind by precisely 5.3 points."
 
 Only one comparison in the whole run is unambiguously significant, and it is
 about configuration rather than ranking. Turning reasoning on is worth 11.4
@@ -533,8 +523,11 @@ gladly sell you, at a margin. If you want the lowest cost per correct
 Indian-language answer, buy Sarvam, turn reasoning off, and accept between
 eleven and twenty points less accuracy for between a third and a twentieth of the
 cost. There is a real and defensible business in that second sentence. It is not
-yet the business of
-owning the frontier.
+yet the business of owning the frontier.
+
+Which raises the obvious objection. If the rented models carry no margin and the
+owned model is not the best thing on the shelf, what is left to sell? Two lines
+on the price list, neither of them in the argument.
 
 ## The two places Sarvam is not a price-taker
 
@@ -594,37 +587,41 @@ posture on the same page as their prices. Sarvam's price list says nothing about
 retention, residency or audit. Its separate policy pages go unchecked here, but
 on the page where it sells, its one defensible differentiator goes unmentioned.
 
+Voice and jurisdiction are where the margin is. Whether they compound into
+something more than a good services business is what the flywheel was supposed
+to settle.
+
 ## So which parts of the wheel are turning
 
 Set the five stages out in order and a convenient property emerges: four of them
 leave fingerprints an outsider can check from a laptop.
 
-**Paid, continuous, varied demand.** Turning. Fourteen models on the pricing page
-and external customers paying list rates, which is the stage Krutrim never
-reached and the reason it is the cautionary twin to this story rather than a
-parallel.
+- **Paid, continuous, varied demand.** Turning. A public price list and external
+  customers paying list rates for it, which is the stage Krutrim never
+  reached and the reason it is the cautionary twin to this story rather than a
+  parallel.
 
-**Revenue deployed deliberately rather than passively.** Turning, and the
-archived price pages prove it. A company drifting into reselling does not cut its
-own model's blended price by two-thirds while holding Gemma's and GLM's at three
-percent. That asymmetry is a strategy with a budget behind it.
+- **Revenue deployed deliberately rather than passively.** Turning, and the
+  archived price pages prove it. A company drifting into reselling does not cut its
+  own model's blended price by two-thirds while holding Gemma's and GLM's at three
+  percent. That asymmetry is a strategy with a budget behind it.
 
-**Serving engineering that compounds on your own model.** Turning. The cache
-result is the cleanest evidence in the project: 0.997 against 0.833 on the same
-hardware. The stack is measurably better at running Sarvam's weights than at
-running imported ones, which is what you would expect when the people who wrote
-the kernels also trained the model, and is not something a GPU subsidy buys.
+- **Serving engineering that compounds on your own model.** Turning. The cache
+  result is the cleanest evidence in the project: 0.997 against 0.833 on the same
+  hardware. The stack is measurably better at running Sarvam's weights than at
+  running imported ones, which is what you would expect when the people who wrote
+  the kernels also trained the model, and is not something a GPU subsidy buys.
 
-**Production traffic in Indian languages feeding the next training set.** Cannot
-be verified from outside. Every argument for this stage is an argument from
-plausibility: the traffic exists, Sarvam can see it, no open corpus contains it.
-Whether any of it reaches a training mixture is invisible to every outside
-observer, which makes it the stage where the public interest in disclosure is
-highest.
+- **Production traffic in Indian languages feeding the next training set.** Cannot
+  be verified from outside. Every argument for this stage is an argument from
+  plausibility: the traffic exists, Sarvam can see it, no open corpus contains it.
+  Whether any of it reaches a training mixture is invisible to every outside
+  observer, which makes it the stage where the public interest in disclosure is
+  highest.
 
-**A better model, which wins more traffic.** Not turning yet, and the accuracy table
-above is where that shows up. This is the stage the whole mechanism exists
-to reach.
+- **A better model, which wins more traffic.** Not turning yet, and the accuracy table
+  above is where that shows up. This is the stage the whole mechanism exists
+  to reach.
 
 So the honest scorecard is three stages demonstrably turning, one unverifiable
 from outside, and the one that matters most not yet. That is a considerably
@@ -648,7 +645,7 @@ to a ministry why the national GPUs are idle.
 Worse, and less obvious: a single workload teaches you a single workload. You
 cannot discover what your stack is bad at if only one thing ever runs on it.
 
-Selling eleven models you did not train solves three problems that cannot be
+Selling four models you did not train solves three problems that cannot be
 solved separately. It amortises the fleet against paid, continuous, varied demand
 instead of leaving it dark between runs. It generates Indian-language production
 traffic — the actual queries that actual Indian businesses send, which exists in
@@ -682,11 +679,15 @@ the model card conceded the size "left a lot to be desired." Headcount went from
 2025. Public reporting stops in July 2026, so that is where the record ends
 rather than at today.
 
-Three things separate Sarvam from that: a model of its own that is worth serving,
-external customers paying list prices, and a cost advantage in the smaller Indian
-languages that imported models have no incentive to copy. Krutrim had the
-strategy and none of the three.
-The strategy was never the hard part.
+Three things separate Sarvam from that:
+
+- a model of its own that is worth serving;
+- external customers paying list prices;
+- a cost advantage in the smaller Indian languages that imported models have no
+  incentive to copy.
+
+Krutrim had the strategy and none of the three. The strategy was never the hard
+part.
 
 ## What does not follow automatically
 
@@ -699,68 +700,67 @@ automatically.
 Six things still have to happen, and none of them is a consequence of the first
 three.
 
-**A second training run, on materially more compute.** This is the one that
-cannot be substituted. Inference and training share more than the critics allow —
-the same CUDA kernels, the same FP8 and NVFP4 numerics, the same fleet
-reliability, failure handling and scheduling discipline, plus hard-won knowledge
-of what real traffic looks like. All of that transfers. What does not transfer is
-the part that destroys large training runs. Serving a 105B model is bound by
-memory bandwidth and request scheduling and barely touches the interconnect
-between GPUs; a run across a thousand or more accelerators lives or dies on
-collective communication across exactly that fabric. A loss spike seventy percent
-through the schedule, a straggler node halving throughput, recovery from a
-checkpoint four hours stale — none of these occur during inference. Neither does
-designing a data mixture or building reinforcement-learning environments. Sarvam
-has done one twelve-trillion-token run. A year of uptime is not a rehearsal for
-the second.
+- **A second training run, on materially more compute.** This is the one that
+  cannot be substituted. Inference and training share more than the critics allow —
+  the same CUDA kernels, the same FP8 and NVFP4 numerics, the same fleet
+  reliability, failure handling and scheduling discipline, plus hard-won knowledge
+  of what real traffic looks like. All of that transfers. What does not transfer is
+  the part that destroys large training runs. Serving a 105B model is bound by
+  memory bandwidth and request scheduling and barely touches the interconnect
+  between GPUs; a run across a thousand or more accelerators lives or dies on
+  collective communication across exactly that fabric. A loss spike seventy percent
+  through the schedule, a straggler node halving throughput, recovery from a
+  checkpoint four hours stale — none of these occur during inference. Neither does
+  designing a data mixture or building reinforcement-learning environments. Sarvam
+  has done one twelve-trillion-token run. A year of uptime is not a rehearsal for
+  the second.
 
-**Agentic competence, measured by somebody else.** Sarvam's weakest public result
-is 1.5% on Terminal-Bench Hard against GLM-4.5-Air's 20.5%, and long-horizon
-agentic work is what enterprises are actually buying. Short-answer knowledge
-benchmarks, where Sarvam is genuinely competitive, are no longer what the market
-is purchasing.
+- **Agentic competence, measured by somebody else.** Sarvam's weakest public result
+  is 1.5% on Terminal-Bench Hard against GLM-4.5-Air's 20.5%, and long-horizon
+  agentic work is what enterprises are actually buying. Short-answer knowledge
+  benchmarks, where Sarvam is genuinely competitive, are no longer what the market
+  is purchasing.
 
-**A reasoning configuration that is not self-defeating.** Emitting 1,983 output
-tokens to answer a four-way multiple-choice question is not a research problem,
-it is a product defect, and it is the direct cause of the Pareto result above:
-the model's best-accuracy mode is beaten on both price and accuracy by three
-models on the same platform. An adaptive effort setting, or a reasoning budget
-that scales with question difficulty, would move Sarvam onto the frontier in the
-configuration it actually advertises. This is the most fixable item on the list.
+- **A reasoning configuration that is not self-defeating.** Emitting 1,983 output
+  tokens to answer a four-way multiple-choice question is not a research problem,
+  it is a product defect, and it is the direct cause of the Pareto result above:
+  the model's best-accuracy mode is beaten on both price and accuracy by two
+  models on the same platform in every language tested, and by three in English. An adaptive effort setting, or a reasoning budget
+  that scales with question difficulty, would move Sarvam onto the frontier in the
+  configuration it actually advertises. This is the most fixable item on the list.
 
-**Parity on everything that is not price.** Cost parity on a rented model is
-settled, to the cent. The rest of it is not, and this exercise could not settle
-it: a same-model latency comparison needs paid accounts on four foreign
-platforms. Time to first token, sustained throughput under concurrency, error
-rates at load, and whether a quoted rate is honoured or quietly rationed are what
-an enterprise is actually buying, and on a commodity model they are the only
-things left to compete on. Fireworks states outright that its cheapest tier
-returns 429s under load, which means a list price and a served experience are
-different products — and nobody has checked which one Sarvam sells. JarvisLabs,
-an Indian competitor that launched its own token factory about two months
-earlier, published a three-model comparison claiming parity or better on speed
-and latency. That is a claim worth replicating rather than repeating.
+- **Parity on everything that is not price.** Cost parity on a rented model is
+  settled, to the cent. The rest of it is not, and this exercise could not settle
+  it: a same-model latency comparison needs paid accounts on four foreign
+  platforms. Time to first token, sustained throughput under concurrency, error
+  rates at load, and whether a quoted rate is honoured or quietly rationed are what
+  an enterprise is actually buying, and on a commodity model they are the only
+  things left to compete on. Fireworks states outright that its cheapest tier
+  returns 429s under load, which means a list price and a served experience are
+  different products — and nobody has checked which one Sarvam sells. JarvisLabs,
+  an Indian competitor that launched its own token factory about two months
+  earlier, published a three-model comparison claiming parity or better on speed
+  and latency. That is a claim worth replicating rather than repeating. There is
+  a structural tell in the price list itself: Sarvam's voice products have four
+  tiers, with speech rates falling about 22% from pay-as-you-go to Business,
+  while the LLM table has one price per model and no tiers at all. An enterprise
+  that wants to commit volume on text in exchange for a rate has nothing to
+  sign, which is a strange gap in a business whose thesis is paid traffic at
+  scale.
 
-There is a structural tell in the price list itself. Sarvam's voice products have
-four tiers — pay as you go, Pro, Growth, Business — and its speech rates fall
-about 22% from the first to the last. The LLM table has one price per model and
-no tiers at all. An enterprise that wants to commit volume on text in exchange
-for a rate has nothing to sign, which is a strange gap in a business whose whole
-thesis is paid traffic at scale.
+- **Evidence that the traffic is becoming training data.** The fourth stage of the
+  wheel is the one no outsider can verify, and it is also the one the public has
+  the clearest interest in. Sarvam does not have to publish customer data to
+  address this; it could publish the shape of it — language distribution, task
+  mix, how much is being retained and under what consent terms. Without that, the
+  strongest argument for Token Factory's strategic value remains an argument from
+  plausibility.
 
-**Evidence that the traffic is becoming training data.** The fourth stage of the
-wheel is the one no outsider can verify, and it is also the one the public has
-the clearest interest in. Sarvam does not have to publish customer data to
-address this; it could publish the shape of it — language distribution, task
-mix, how much is being retained and under what consent terms. Without that, the
-strongest argument for Token Factory's strategic value remains an argument from
-plausibility.
-
-**Adoption, which is a separate problem from capability.** Sarvam-M drew 334
-Hugging Face downloads in its first two days and BharatGen's Param-1 drew twelve
-on AIKosh. A model nobody runs feeds nothing back into the wheel, however good
-it is. Open weights plus a cheap endpoint is a necessary condition for adoption
-and demonstrably not a sufficient one.
+- **Adoption, which is a separate problem from capability.** Sarvam-M drew 334
+  Hugging Face downloads in its first two days and BharatGen's Param-1 drew twelve
+  on AIKosh. A model nobody runs feeds nothing back into the wheel, however good
+  it is. Open weights plus a cheap endpoint is a necessary condition for adoption
+  and demonstrably not a sufficient one.
 
 Two clocks are running against all of this. The licences underneath Token Factory
 are tightening: GLM-5.3 left MIT in August 2026 for terms requiring security
@@ -791,15 +791,14 @@ business that can pay for the GPUs it runs on. Token Factory is that business.
 The Chinese models in the catalogue are not a confession. They are the rent.
 
 What the public bought, as far as these measurements reach, is a company with a
-real
-structural advantage on Indian languages, a serving stack that beats imported
+real structural advantage on Indian languages, a serving stack that beats imported
 models on its own hardware, a sustained price cut on its own model that it chose
 not to extend to the imported ones, and a model honest about its benchmark scores
 while not yet being the best model on its own shelf. That last clause is the
 whole problem in miniature. Sarvam has built the most cost-effective
 Indian-language inference in the world and has not yet built the most capable
-model to run on it. The first was the hard engineering. The second is the hard research, and
-it is still ahead of them.
+model to run on it. The first was the hard engineering. The second is the hard
+research, and it is still ahead of them.
 
 So, to the question in the title. A distraction would be a company spending a
 public subsidy on somebody else's roadmap. This is closer to the inverse: a
@@ -811,10 +810,14 @@ But the catalogue is not the business, and reading it as one is what both sides 
 the argument have got wrong. The six Chinese models are priced at a number Sarvam
 does not control and earns no defensible margin on; they are a shop window and a
 load generator, and the critics are right that there is no sovereignty in them.
-The business sits in four places the argument has not been about: the one model
-Sarvam owns, the languages no foreign lab has a reason to optimise for, voice
-sold by the minute rather than the token, and inference that happens under Indian
-law. Judge the strategy on those.
+The business sits in four places the argument has not been about:
+
+- the one model Sarvam owns;
+- the languages no foreign lab has a reason to optimise for;
+- voice sold by the minute rather than by the token;
+- inference that happens under Indian law.
+
+Judge the strategy on those.
 
 It is also only a step, and the easier of the two. Serving teaches you kernels,
 caches and scheduling, and it will not teach you what breaks a run across a

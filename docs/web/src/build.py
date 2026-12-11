@@ -34,14 +34,45 @@ def table(block):
     out.append("</tbody></table></div>")
     return "".join(out)
 
-blocks, buf = [], []
-for line in md.split("\n"):
+def is_item(s):
+    return s.strip().startswith("- ")
+
+def grab_list(lines, i):
+    """Consume one list. An item may wrap over several source lines; a blank
+    line only ends the list if the next non-blank line is not another item."""
+    items, cur = [], []
+    while i < len(lines):
+        s = lines[i]
+        if is_item(s):
+            if cur: items.append(" ".join(cur))
+            cur = [s.strip()[2:].strip()]; i += 1
+        elif not s.strip():
+            j = i
+            while j < len(lines) and not lines[j].strip():
+                j += 1
+            if j < len(lines) and is_item(lines[j]):
+                i = j; continue
+            break
+        elif cur and not s.startswith(("#", "|", "---")):
+            cur.append(s.strip()); i += 1          # continuation of this item
+        else:
+            break
+    if cur: items.append(" ".join(cur))
+    return items, i
+
+lines = md.split("\n")
+blocks, i = [], 0
+while i < len(lines):
+    line = lines[i]
     if line.startswith("|"):
-        buf.append(line); continue
-    if buf:
-        blocks.append(("table", "\n".join(buf))); buf = []
-    blocks.append(("line", line))
-if buf: blocks.append(("table", "\n".join(buf)))
+        buf = []
+        while i < len(lines) and lines[i].startswith("|"):
+            buf.append(lines[i]); i += 1
+        blocks.append(("table", "\n".join(buf))); continue
+    if is_item(line):
+        items, i = grab_list(lines, i)
+        blocks.append(("list", items)); continue
+    blocks.append(("line", line)); i += 1
 
 body, para = [], []
 def flush():
@@ -53,9 +84,17 @@ def flush():
             body.append(f"<p{cls}>{inline(txt)}</p>")
         para = []
 
+in_sources = False
 for kind, line in blocks:
     if kind == "table":
         flush(); body.append(table(line)); continue
+    if kind == "list":
+        flush()
+        cls = "srcs" if in_sources else "bul"
+        lis = "".join(f"<li>{inline(x)}</li>" for x in line)
+        body.append(f'<ul class="{cls}">{lis}</ul>'); continue
+    if line.startswith("## "):
+        in_sources = line[3:].strip().lower().startswith("sources")
     if line.startswith("### "):
         flush(); body.append(f'<p class="deck">{inline(line[4:])}</p>')
     elif line.startswith("## "):
@@ -64,12 +103,6 @@ for kind, line in blocks:
         flush(); body.append(f"<h1>{inline(line[2:])}</h1>")
     elif line.strip() == "---":
         flush(); body.append("<hr>")
-    elif line.strip().startswith("- "):
-        flush()
-        if not body or not body[-1].endswith("</ul>"):
-            body.append(f'<ul class="srcs"><li>{inline(line.strip()[2:])}</li></ul>')
-        else:
-            body[-1] = body[-1][:-5] + f"<li>{inline(line.strip()[2:])}</li></ul>"
     elif line.strip().startswith("<!--"):
         flush()
     elif not line.strip():

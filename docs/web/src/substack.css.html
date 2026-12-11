@@ -192,4 +192,13 @@ li{margin-bottom:.5rem}
   margin-top:.45rem;padding-top:.45rem;border-top:1px dotted var(--line-strong)}
 .fsrc a{color:var(--text-2);font-weight:500}
 figure .fsrc code{font-size:.95em}
+
+/* body lists: real bullets, not bolded paragraphs pretending */
+.bul{list-style:none;padding:0;margin:1.7rem 0}
+.bul li{position:relative;padding-left:1.45rem;margin-bottom:1.15rem}
+.bul li:last-child{margin-bottom:0}
+.bul li::before{content:"";position:absolute;left:.3rem;top:.68em;
+  width:.4rem;height:.4rem;border-radius:50%;background:var(--line-strong)}
+.bul li strong{font-weight:600;color:var(--text)}
+.bul li em{font-style:italic;color:var(--text-2)}
 </style>
