@@ -26,9 +26,10 @@ else's. [Analytics India Magazine](https://analyticsindiamag.com/ai-features/sar
 debate. If a publicly subsidised national champion ends up reselling DeepSeek,
 what did the public money buy?
 
-Rather than weigh the arguments, I measured the platform — 4,600 requests through
-Token Factory's billing path, the published tokenizer files of five model families
-run over a standard parallel corpus of 13,156 sentences, four months of pricing
+Rather than weigh the arguments, this piece measures the platform — 4,600
+requests through Token Factory's billing path, the published tokenizer files of
+five model families run over a standard parallel corpus of 13,156 sentences,
+four months of pricing
 recovered from the Internet Archive, an independent accuracy pass on translated
 MMLU, and every rented model's price checked against four foreign providers' own
 rate cards. Total spend, ₹123.
@@ -195,7 +196,8 @@ them set it, or whether the model's owner did, is not something these pages
 establish.
 
 Sarvam has achieved cost parity on other people's models — precisely, to the
-cent, which is the condition a serious inference provider has to meet. What it cannot do is beat
+cent, which is the condition a serious inference provider has to meet. What it
+cannot do is beat
 them. Nobody can, by pricing: the only quotes below the reference line are
 promotions and spare capacity. DeepInfra's GLM 5.3 carries a flagged 38%
 discount and its DeepSeek build 51%, both stated as promotional on the page.
@@ -291,8 +293,8 @@ at 1.18, Param2 at 1.22 — with Chariot's Indic Shift leading at 1.17. Sarvam h
 the best Indic tokenizer you can actually rent by the million tokens, which is a
 narrower claim and the one that pays rent.
 
-A token advantage only matters if it survives contact with a price list, so I
-sent the FLORES sentences through Token Factory itself — the same fifty sentences
+A token advantage only matters if it survives contact with a price list, so the
+FLORES sentences went through Token Factory itself — the same fifty sentences
 per language to every model, so that the comparison is paired rather than
 averaged across different samples — and converted the result into the only unit
 a buyer cares about: what it costs to process a million characters of real text.
@@ -311,7 +313,8 @@ English that is roughly what you pay — ₹2.78 against ₹2.07, and nobody wou
 a workload over it. On Hindi the same two models are ₹12.07 against ₹2.65. On
 Odia, ₹33.40 against ₹2.96.
 
-This is very hard to discount away. Prices are a decision, reversible next quarter by anyone with a balance sheet.
+This is very hard to discount away. Prices are a decision, reversible next
+quarter by anyone with a balance sheet.
 Fertility is a property baked into a trained artefact, and a competitor who
 halves its rate still needs 3.4 times as many tokens to carry a Hindi sentence
 and 8.4 times to carry Odia. For any Indian business whose customers actually
@@ -433,9 +436,9 @@ an efficient tokenizer should make a model smarter.
 same question exists in English, Hindi and Telugu with the same four options and
 the same correct answer. That makes a clean experiment possible: hold the content
 fixed, vary only the language, and give every model on the platform identical
-treatment. I sampled 114 questions stratified across all 57 subjects, ran them
-zero-shot at temperature 0, shuffled the arms so no model inherited another's
-warm cache, and re-derived every score from the stored replies with a unit-tested
+treatment. The run sampled 114 questions stratified across all 57 subjects,
+zero-shot at temperature 0, with the arms shuffled so no model inherited another's warm
+cache and every score re-derived from the stored replies by a unit-tested
 extractor rather than trusting the runner. Of 1,710 graded replies, the
 re-scoring disagreed with the runner exactly once.
 
@@ -450,7 +453,8 @@ re-scoring disagreed with the runner exactly once.
 Two things in that table matter, in this order.
 
 The first is good news for Sarvam, and it is the narrower of the two. Their
-reported MMLU score is 90.6. I measured 88.6 in English, with a 95% confidence
+reported MMLU score is 90.6. This run gives 88.6 in English, with a 95%
+confidence
 interval of 81.5 to 93.2 — so their published number sits comfortably inside what
 an outsider gets on a different protocol. On this benchmark, the self-reported
 figure replicates. That is not nothing, given that the loudest criticism of
@@ -580,8 +584,8 @@ subsidised GPUs matter commercially rather than symbolically.
 
 Which makes one absence conspicuous. Fireworks and DeepInfra state their data
 posture on the same page as their prices. Sarvam's price list says nothing about
-retention, residency or audit — I did not audit its separate policy pages, but on
-the page where it sells, its single defensible differentiator goes unmentioned.
+retention, residency or audit. Its separate policy pages go unchecked here, but
+on the page where it sells, its one defensible differentiator goes unmentioned.
 
 ## So which parts of the wheel are turning
 
@@ -779,7 +783,8 @@ marketing slogan — and then, having built the thing, you discover you need a
 business that can pay for the GPUs it runs on. Token Factory is that business.
 The Chinese models in the catalogue are not a confession. They are the rent.
 
-What the public bought, as far as I can measure it, is a company with a real
+What the public bought, as far as these measurements reach, is a company with a
+real
 structural advantage on Indian languages, a serving stack that beats imported
 models on its own hardware, a sustained price cut on its own model that it chose
 not to extend to the imported ones, and a model honest about its benchmark scores
@@ -793,7 +798,7 @@ So, to the question in the title. A distraction would be a company spending a
 public subsidy on somebody else's roadmap. This is closer to the inverse: a
 company that solved the cost of Indian-language inference first, and then built a
 business capable of paying for the next attempt at the part it has not solved. On
-the evidence I can gather, Token Factory is the right step.
+the evidence here, Token Factory is the right step.
 
 But the catalogue is not the business, and reading it as one is what both sides of
 the argument have got wrong. The six Chinese models are priced at a number Sarvam
@@ -869,7 +874,7 @@ so the comparison against Together, Fireworks, Novita and DeepInfra is of
 published prices only — no request was sent to any of them, nothing here measures
 their latency or throughput, and nothing here adjudicates the JarvisLabs
 comparison. Serving precision is not published by Sarvam, so two providers
-quoting one model name may not be serving the same artefact. My client was not in
+quoting one model name may not be serving the same artefact. The test client was not in
 an Indian datacentre, so only paired within-run latency differences mean
 anything. The Krutrim record stops in July 2026 because public reporting does.
 Total spend across all runs, ₹123.
