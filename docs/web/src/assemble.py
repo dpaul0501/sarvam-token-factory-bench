@@ -10,6 +10,10 @@ print("tables found:", len(tables))
 t_fert = next(t for t in tables if "relative to Sarvam" in t)
 body = body.replace(t_fert, F["F1"], 1)
 
+# 1b. the cross-provider price table becomes the chart
+t_xp = next(t for t in tables if "Together" in t and "DeepInfra" in t)
+body = body.replace(t_xp, t_xp + "\n" + F["F6"], 1)
+
 # 2. the frontier chart goes after the cost-per-correct table
 t_cpc = next(t for t in tables if "per correct answer" in t)
 body = body.replace(t_cpc, t_cpc + "\n" + F["F3"], 1)

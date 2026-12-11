@@ -1,7 +1,7 @@
 import io, json, sys
 recs=[json.loads(l) for l in io.open(sys.argv[1],encoding="utf-8")]
 P={"s105b-reason":(10,0.25,25),"s105b-noreason":(10,0.25,25),"gemma4":(35,10,90),
-   "glm53-flash":(13.5,2.5,45),"dsv41-flash":(14,0.25,55)}
+   "glm53-flash":(13.5,2.5,45),"dsv41-flash":(25,0.5,105)}
 for L in ["English","Hindi","Telugu"]:
     pts={}
     for arm in P:

@@ -1,0 +1,69 @@
+{
+  "captured": "2026-12-11",
+  "note": "List prices as published on each provider's own pricing page. No aggregator or third-party blog figures. Sarvam prices in INR per 1M tokens, GST status not stated on the LLM table. All other providers in USD per 1M tokens.",
+  "sarvam": {
+    "source": "https://www.sarvam.ai/pricing",
+    "currency": "INR",
+    "unit": "per 1M tokens",
+    "gst": "not stated on the LLM table; the Voice Agents page states prices exclude GST",
+    "columns": ["input", "cached_input", "output"],
+    "llm": {
+      "Sarvam 105B": {"input": 10.0, "cached_input": 0.25, "output": 25.0, "label": "Introductory pricing"},
+      "Gemma 4": {"input": 35.0, "cached_input": 10.0, "output": 90.0},
+      "GLM 5.3": {"input": 126.0, "cached_input": 20.0, "output": 390.0},
+      "GLM 5.3 Flash": {"input": 13.5, "cached_input": 2.5, "output": 45.0},
+      "DeepSeek V4.1 Flash 1017": {"input": 25.0, "cached_input": 0.5, "output": 105.0}
+    },
+    "voice": {
+      "source": "https://www.sarvam.ai/pricing and https://www.sarvam.ai/products/voice-agents/pricing",
+      "tiers": ["pay_as_you_go", "pro", "growth", "business"],
+      "tts_per_1000_chars": {
+        "Bulbul V4 Flash": [2.0, 1.85, 1.7, 1.6],
+        "Bulbul V3": [3.0, 2.85, 2.7, 2.6],
+        "Voice cloning": [2.0, 2.0, 2.0, 2.0]
+      },
+      "stt_per_minute": {
+        "real_time": [0.49, 0.45, 0.41, 0.38],
+        "batch": [0.49, 0.45, 0.41, 0.38],
+        "batch_with_diarization": [0.59, 0.54, 0.5, 0.47]
+      },
+      "voice_agents_per_minute": [3.5, 3.25, 3.15, 3.0],
+      "voice_agents_note": "end-to-end, models included, no separate token charge; GST excluded; telephony extra at INR 0.20 per 30-second pulse"
+    }
+  },
+  "comparators": {
+    "currency": "USD",
+    "unit": "per 1M tokens",
+    "GLM 5.3": {
+      "sarvam_inr": {"input": 126.0, "cached_input": 20.0, "output": 390.0},
+      "together": {"input": 1.26, "cached_input": 0.234, "output": 3.96, "tier": "serverless", "source": "https://www.together.ai/pricing"},
+      "fireworks": {"input": 1.4, "cached_input": 0.26, "output": 4.4, "tier": "standard", "source": "https://fireworks.ai/pricing"},
+      "fireworks_spot": {"input": 0.7, "cached_input": 0.13, "output": 2.2, "tier": "spot, 50% off, may return 429s under load", "source": "https://fireworks.ai/pricing"},
+      "novita": {"input": 1.4, "cached_input": 0.26, "output": 4.4, "source": "https://novita.ai/pricing"},
+      "deepinfra": {"input": 0.563, "cached_input": 0.125, "output": 2.5, "tier": "38% promotional discount applied, fp4", "source": "https://deepinfra.com/zai-org/GLM-5.3"}
+    },
+    "GLM 5.3 Flash": {
+      "sarvam_inr": {"input": 13.5, "cached_input": 2.5, "output": 45.0},
+      "together": {"input": 0.15, "cached_input": 0.03, "output": 0.5, "source": "https://www.together.ai/pricing"},
+      "fireworks": {"input": 0.15, "cached_input": 0.03, "output": 0.5, "tier": "standard", "source": "https://fireworks.ai/pricing"},
+      "fireworks_spot": {"input": 0.075, "cached_input": 0.015, "output": 0.25, "tier": "spot, 50% off", "source": "https://fireworks.ai/pricing"},
+      "novita": {"input": 0.15, "cached_input": 0.03, "output": 0.5, "source": "https://novita.ai/pricing"},
+      "deepinfra": {"input": 0.15, "cached_input": 0.03, "output": 0.5, "tier": "no promotion shown, fp4", "source": "https://deepinfra.com/zai-org/GLM-5.3-Flash"}
+    },
+    "DeepSeek V4.1 Flash 1017": {
+      "sarvam_inr": {"input": 25.0, "cached_input": 0.5, "output": 105.0},
+      "together": {"input": 0.3, "cached_input": 0.006, "output": 1.2, "source": "https://www.together.ai/pricing"},
+      "fireworks": {"input": 0.3, "cached_input": 0.006, "output": 1.2, "tier": "standard", "source": "https://fireworks.ai/pricing"},
+      "fireworks_spot": {"input": 0.15, "cached_input": 0.003, "output": 0.6, "tier": "spot, 50% off", "source": "https://fireworks.ai/pricing"},
+      "novita": {"input": 0.3, "cached_input": 0.006, "output": 1.2, "source": "https://novita.ai/pricing"},
+      "deepinfra": {"input": 0.098, "cached_input": 0.0029, "output": 0.294, "tier": "51% promotional discount applied, fp8", "source": "https://deepinfra.com/deepseek-ai/DeepSeek-V4.1-Flash-1017"}
+    }
+  },
+  "retention": {
+    "fireworks": "\"Zero data retention by default\" on the pricing page; docs say prompts and generations are not logged for open models without opt-in, excluding the Batch API and the Responses API with store=True (30-day retention). Sources: https://fireworks.ai/pricing, https://docs.fireworks.ai/guides/security_compliance/data_handling",
+    "together": "Zero retention is opt-in via Privacy & Security settings and \"applies only from the moment you enable it\". Default is not stated outright. Source: https://www.together.ai/privacy",
+    "deepinfra": "Per-model pages carry a \"Zero retention\" tag; the pricing page's Enterprise section cites zero data retention on DeepInfra-hosted models. Whether it is self-serve is not stated. Source: https://deepinfra.com/pricing",
+    "novita": "No retention policy stated on the pricing or model pages read.",
+    "sarvam": "Not stated on the pricing page; not checked against Sarvam's own policy pages."
+  }
+}

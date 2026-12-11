@@ -25,3 +25,4 @@ tok/
 *.tokenizer.json
 *.parquet
 *.tar.gz
+fert_paired.json

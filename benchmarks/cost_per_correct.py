@@ -1,8 +1,9 @@
 import io, json, sys, collections
 recs=[json.loads(l) for l in io.open(sys.argv[1],encoding="utf-8")]
-# Rs per 1M: input, cached_input, output  (list prices, 2026-12-09, GST excl)
+# Rs per 1M: input, cached_input, output. List prices verified against
+# https://www.sarvam.ai/pricing on 2026-12-11; GST excluded.
 P={"s105b-reason":(10,0.25,25),"s105b-noreason":(10,0.25,25),"gemma4":(35,10,90),
-   "glm53-flash":(13.5,2.5,45),"dsv41-flash":(14,0.25,55)}
+   "glm53-flash":(13.5,2.5,45),"dsv41-flash":(25,0.5,105)}
 LANGS=["English","Hindi","Telugu"]
 print(f"{'arm':<16}{'lang':<9}{'acc%':>7}{'in_tok':>8}{'out_tok':>8}"
       f"{'Rs/question':>13}{'Rs/correct':>12}")

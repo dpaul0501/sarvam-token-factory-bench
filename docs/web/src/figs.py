@@ -80,7 +80,7 @@ PTS = [  # (label, Rs per correct, accuracy %, on_frontier)
  ("sarvam-105b, reasoning off", 0.00350, 76.3, True),
  ("glm5.3-flash",               0.01143, 87.7, True),
  ("gemma4",                     0.02239, 86.0, False),
- ("deepseekv4.1-flash",         0.03347, 88.6, True),
+ ("deepseekv4.1-flash-1017",    0.06333, 88.6, True),
  ("sarvam-105b, reasoning on",  0.06050, 83.3, False),
 ]
 import math
@@ -91,7 +91,7 @@ def sy(a): return PADT + (92 - a) / (92 - 70) * (H - PADT - PADB)
 parts = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Accuracy against cost '
          'per correct answer in Hindi. Sarvam with reasoning off is cheapest at 76.3 '
          'percent. DeepSeek is most accurate at 88.6 percent. Sarvam with reasoning on '
-         'is both less accurate and more expensive than three other models.">',
+         'is both less accurate and more expensive than Gemma and GLM.">',
          f'<g font-family="Archivo, sans-serif" font-size="12">']
 for a in (75, 80, 85, 90):
     parts.append(f'<line x1="{PADL}" y1="{sy(a):.1f}" x2="{W-PADR}" y2="{sy(a):.1f}" '
@@ -126,8 +126,8 @@ F3 = fig(
  "temperature 0 &middot; measured tokens at list prices &middot; cached input credited "
  "at its own rate",
  "Sarvam holds the cheap end of the frontier with reasoning off. With reasoning "
- "on it falls off the frontier entirely, beaten on both counts by Gemma, GLM and "
- "DeepSeek. Source: SarvamBench.")
+ "on it falls off the frontier entirely, beaten on both price and accuracy by "
+ "Gemma and by GLM. Source: SarvamBench.")
 
 # ---- Figure 4: the price-history control experiment
 F4 = fig(

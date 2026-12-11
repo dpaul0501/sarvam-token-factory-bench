@@ -3,7 +3,7 @@ d = json.load(io.open(sys.argv[1], encoding="utf-8"))
 MODELS = ["sarvam-105b","gemma4","qwen38-27b","deepseekv4.1-flash-1017","glm5.3-flash"]
 LANGS = ["English","Hindi","Marathi","Tamil","Telugu","Odia"]
 PRICE = {"sarvam-105b":10.0,"gemma4":35.0,"qwen38-27b":18.0,
-         "deepseekv4.1-flash-1017":14.0,"glm5.3-flash":13.5}
+         "deepseekv4.1-flash-1017":25.0,"glm5.3-flash":13.5}
 by = {(r["model"], r["language"], r["idx"]): r for r in d["records"]}
 print("PAIRED on the items every model answered\n")
 out = {}

@@ -1,6 +1,6 @@
 # Sarvam's Token Factory: Distraction or the Right Step?
 
-### Sarvam was chosen under the IndiaAI Mission to build India's sovereign foundation model, and given 4,096 GPUs to do it. In November it opened an inference platform serving mostly models it did not train, and the sovereignty argument restarted. This is an independent measurement of that platform &mdash; 4,600 requests through Token Factory, 13,156 sentences of tokenizer analysis and a translated-MMLU accuracy pass &mdash; and what the numbers say about the strategy behind it.
+### Sarvam was chosen under the IndiaAI Mission to build India's sovereign foundation model, and given 4,096 GPUs to do it. In November it opened an inference platform serving mostly models it did not train, and the sovereignty argument restarted. This is an independent measurement of that platform &mdash; 4,600 requests through Token Factory, 13,156 sentences of tokenizer analysis, a translated-MMLU accuracy pass, and every rented model's price checked against four foreign providers &mdash; and what the numbers say about the strategy behind it.
 
 In 2024 the IndiaAI Mission had to answer a question no amount of money makes
 easy: who should build the country's own foundation model? Four companies were
@@ -32,17 +32,26 @@ money buy?
 Rather than weigh the arguments, I measured the platform — 4,600 requests through
 Token Factory's billing path, the published tokenizer files of five model families
 run over a standard parallel corpus of 13,156 sentences, four months of pricing
-recovered from the Internet Archive, and an independent accuracy pass on
-translated MMLU. Total spend, ₹123.
+recovered from the Internet Archive, an independent accuracy pass on translated
+MMLU, and every rented model's price checked against four foreign providers' own
+rate cards. Total spend, ₹123.
 
-Three findings, and they do not all favour the same conclusion.
+Four findings, and they do not all favour the same conclusion.
 
-**The cost advantage on Indian languages is real, structural and Sarvam's own.**
-A million characters of Hindi costs ₹2.65 on Sarvam's model and ₹12.07 on
-GLM-5.3 Flash running on the same hardware, because the same sentence becomes
-3.4 times as many tokens. In Odia the ratio is eleven to one. This comes from a
-tokenizer Sarvam trained itself, and it wins specifically where Sarvam claimed it
-would.
+**On models it did not train, Sarvam has matched the world's price exactly and
+cannot beat it.** Its rate for GLM-5.3 Flash is identical to Together's,
+Fireworks', Novita's and DeepInfra's; divide its rupee price by their dollar one
+and the implied exchange rate is 90.00 in all eight cells. That is a reference
+price being converted, not a cost being calculated. Reselling has no pricing
+power in it for anyone.
+
+**The advantage that is Sarvam's own comes from its tokenizer, and it lives in
+the third tier of Indian languages, not the first.** A million characters of
+Hindi costs ₹2.65 on Sarvam's model against ₹12.07 on GLM-5.3 Flash on the same
+hardware, because the sentence becomes 3.4 times as many tokens. But on Hindi,
+Google's Gemma tokenizes as efficiently as Sarvam does, so that gap is a pricing
+decision. Only from Telugu downwards — Punjabi, Odia, and the languages below
+them — is the advantage built into the artefact.
 
 **The serving engineering and the pricing are deliberate, not subsidised
 coasting.** On identical prompts Sarvam's own model reaches a 99.7% cache hit
@@ -56,10 +65,10 @@ self-reported MMLU score replicates almost exactly under independent testing,
 which is more than its critics expect. But on identical questions it is the least
 accurate of the four production models Token Factory serves, and in its
 reasoning-enabled configuration — the one its published scores come from — it is
-both less accurate and more expensive than three models it resells.
+both less accurate and more expensive than models it resells.
 
-Those three findings point at a conclusion neither side of the public argument
-has been making, which is where this starts.
+Those four findings point at a conclusion neither side of the public argument has
+been making, which is where this starts.
 
 ## What the argument is really about
 
@@ -155,7 +164,85 @@ training runs. Which makes the useful question not whether the catalogue is
 embarrassing, but which parts of that wheel are actually turning. That is
 measurable, and the rest of this is the measurement.
 
-## Finding one: the Indic cost advantage is structural
+## Finding one: on rented models there is no price to win on
+
+The public argument treats Token Factory as a question about sovereignty. For
+Sarvam it is also a question about revenue, which makes a narrower one the
+important one. On a model that anyone can rent anywhere, can Sarvam sell it for
+less than Together, Fireworks, DeepInfra or Novita?
+
+No. And the reason is more useful than the answer: the price is not Sarvam's to
+set.
+
+Sarvam's LLM price list carries five models, four of which it did not train.
+Checking each against the providers' own pricing pages — the aggregator summaries
+that come up first disagree with the primary pages, sometimes by a factor of two —
+produces a table that is odd on first reading.
+
+| USD per 1M tokens, input / output | Sarvam | Together | Fireworks | Novita | DeepInfra |
+|---|---:|---:|---:|---:|---:|
+| GLM 5.3 | 1.400 / 4.333 | 1.26 / 3.96 | 1.40 / 4.40 | 1.40 / 4.40 | 0.563 / 2.50 |
+| GLM 5.3 Flash | 0.150 / 0.500 | 0.15 / 0.50 | 0.15 / 0.50 | 0.15 / 0.50 | 0.15 / 0.50 |
+| DeepSeek V4.1 Flash 1017 | 0.278 / 1.167 | 0.30 / 1.20 | 0.30 / 1.20 | 0.30 / 1.20 | 0.098 / 0.294 |
+
+List prices from each provider's own pricing page, 11 December 2026. Sarvam
+publishes in rupees and is shown converted at ₹90 to the dollar, for reasons that
+the next paragraph makes clear. Model names are matched on their full build
+strings, including the `1017` suffix, which is what licenses the comparison.
+
+The GLM 5.3 Flash row is the same number five times. That is not a coincidence
+of rounding. Sarvam charges ₹13.50 per million input tokens and ₹45 per million
+output; divide by the dollar prices every other provider quotes and the implied
+exchange rate is 90.00 in all eight cells. Against Fireworks and Novita on the
+larger GLM 5.3 it is 90.0 and 88.6. Against the DeepSeek build it is 83.3 and
+87.5 — slightly under, which is a real if modest discount. Across every model and
+field where the market agrees on a price, the rates Sarvam's list implies fall in
+a band of 1.08 from end to end.
+
+A price list does not come out that way by costing out your own fleet. It comes
+out that way when you take a published reference price and convert it at a round
+₹90. The reference is almost certainly the model owner's own API rate, and
+Together, Fireworks and Novita are matching the same number to within 1%.
+
+This matters because of what it implies about the business. Sarvam has achieved
+cost parity on other people's models — precisely, to the cent, which is the
+condition a serious inference provider has to meet. What it cannot do is beat
+them. Nobody can, by pricing: the only quotes below the reference line are
+promotions and spare capacity. DeepInfra's GLM 5.3 carries a flagged 38%
+discount and its DeepSeek build 51%, both stated as promotional on the page.
+Fireworks sells the same models at half price on a spot tier whose own
+documentation says that "under heavy load your requests can return 429s."
+Measured against those, Sarvam is dearer by a factor of 1.9 to 4.0 — not because
+it is inefficient, but because it is quoting list where they are quoting a sale.
+
+One caveat belongs here, and it cuts against the cleanliness of the table.
+Identical model names do not guarantee identical artefacts. DeepInfra serves its
+GLM 5.3 at four-bit precision and its DeepSeek at eight; Novita and Together
+state eight. Sarvam does not publish a precision for any model it serves. Two
+providers quoting the same name at different prices may simply be selling
+different amounts of the model, and a cheaper quote can be a smaller one.
+
+So the rented half of the catalogue is a business with no pricing power in it.
+Sarvam's own model is the only line on the list it sets the price of, and there
+the numbers look different.
+
+| INR per 1M tokens | Sarvam 105B | GLM 5.3 Flash | ratio |
+|---|---:|---:|---:|
+| Input | 10.00 | 13.50 | 0.74 |
+| Cached input | 0.25 | 2.50 | 0.10 |
+| Output | 25.00 | 45.00 | 0.56 |
+
+Both models on Token Factory, list prices, GST excluded. GLM 5.3 Flash is the
+cheapest third-party model Sarvam sells, and because its price is the global
+reference price, the right-hand column is also Sarvam's own model against the
+cheapest price anyone charges for a comparable rented one.
+
+Sarvam's model undercuts it by 26% on input and 44% on output, and on cached
+input by a factor of ten. That is before a single word of Hindi has been
+tokenized — which is where the gap stops being a pricing decision and starts
+being a property of the artefact.
+
+## Finding two: the advantage Sarvam owns is in the tokenizer
 
 Start with the part of the stack that almost nobody outside the field thinks
 about,
@@ -225,13 +312,13 @@ per language to every model, so that the comparison is paired rather than
 averaged across different samples — and converted the result into the only unit
 a buyer cares about: what it costs to process a million characters of real text.
 
-| ₹ per million characters of input | `sarvam-105b` | `glm5.3-flash` | `deepseekv4.1-flash` | `qwen38-27b` | `gemma4` |
+| ₹ per million characters of input | `sarvam-105b` | `glm5.3-flash` | `deepseekv4.1-flash-1017` | `qwen38-27b` | `gemma4` |
 |---|---:|---:|---:|---:|---:|
-| English | 2.07 | 2.78 | 2.89 | 3.77 | 7.26 |
-| Hindi | 2.65 | 12.07 | 8.04 | 7.52 | 9.29 |
-| Tamil | 2.62 | 18.08 | 7.63 | 8.39 | 9.17 |
-| Telugu | 2.87 | 22.56 | 10.64 | 10.53 | 12.49 |
-| Odia | 2.96 | 33.40 | 15.40 | 14.42 | 24.68 |
+| English | 2.07 | 2.78 | 5.16 | 3.77 | 7.26 |
+| Hindi | 2.65 | 12.07 | 14.36 | 7.52 | 9.29 |
+| Tamil | 2.62 | 18.08 | 13.62 | 8.39 | 9.17 |
+| Telugu | 2.87 | 22.56 | 19.00 | 10.53 | 12.49 |
+| Odia | 2.96 | 33.40 | 27.49 | 14.42 | 24.68 |
 
 List prices, GST excluded. The published rates for these two models differ by
 35%: GLM-5.3 Flash asks ₹13.5 per million input tokens against Sarvam's ₹10. On
@@ -257,7 +344,27 @@ which is what makes it trustworthy: the tokenizer files say
 Sarvam leads Gemma by 1.22x on Telugu and 2.45x on Odia, and the live API, billed
 and metered, says 1.24x and 2.38x.
 
-## Finding two: the engineering and the pricing are deliberate
+Which points somewhere narrower than the phrase "Indian languages" suggests, and
+it is worth being blunt about it. Hindi is not defensible ground. Gemma
+tokenizes it as efficiently as Sarvam does, every frontier lab trains on it, and
+on the accuracy pass later in this piece two models Sarvam resells answer Hindi
+questions more accurately than Sarvam's own. A moat requires that somebody else
+find the ground expensive to take, and Hindi is ground everyone has already taken.
+
+The languages where Sarvam is alone are the ones nobody else has an incentive to
+serve: Telugu at 1.22, Punjabi at 1.73, Odia at 2.45, and below those the
+languages Sarvam names in its own launch post and this corpus cannot test —
+Santali, Manipuri. There is no business case for Google or Z.ai to optimise for
+Odia, which is exactly what makes Odia worth owning. The advantage is real, it is
+measurable, and it lives in the third tier rather than the first.
+
+The honest consequence is that the market it defends is small today. A bank's
+Hindi complaints queue is a large workload that Sarvam wins on price alone; a
+state helpline running in Odia is a small workload that Sarvam wins
+structurally. The second is the durable one. Whether it is big enough to fund a
+frontier lab is a different question, and the answer is probably not yet.
+
+## Finding three: the engineering and the pricing are deliberate
 
 The JarvisLabs challenge cannot be settled from here, and it is worth saying so
 plainly: their claim concerns speed and latency measured inside India, and
@@ -293,7 +400,8 @@ somebody an afternoon. `sarvam-105b` reasons before it answers unless instructed
 otherwise; reasoning tokens bill as output and draw from the same `max_tokens`
 budget as the answer, and they are emitted first. Asked to sort one-line Hindi
 customer-support messages into categories — thirty such tasks, three runs each —
-the median request produced 2,692 characters of reasoning before answering. At `max_tokens=300` — the value most OpenAI-shaped client libraries
+the median request produced 2,692 characters of reasoning before answering. At
+`max_tokens=300` — the value most OpenAI-shaped client libraries
 carry by default — the budget is exhausted before the first visible character and
 the response comes back empty. Raising it to 2,000 clears the median. Setting
 `reasoning_effort: "none"` drops median time-to-first-token from 2.02 seconds to
@@ -333,7 +441,7 @@ caveat is equally simple: these are introductory rates that expire at the end of
 2026, so this is a customer-acquisition price and not yet a demonstrated cost
 floor.
 
-## Finding three: the model is the weakest part of the platform
+## Finding four: the model is the weakest part of the platform
 
 This is the question the whole argument turns on, and there is no obvious reason
 an efficient tokenizer should make a model smarter.
@@ -389,14 +497,14 @@ actually spends, and it is where the tokenizer finally shows up.
 | `sarvam-105b`, reasoning off | 0.0043 | **0.0035** | **0.0035** |
 | `glm5.3-flash` | **0.0040** | 0.0114 | 0.0154 |
 | `gemma4` | 0.0194 | 0.0224 | 0.0240 |
-| `deepseekv4.1-flash` | 0.0214 | 0.0335 | 0.0400 |
+| `deepseekv4.1-flash-1017` | 0.0405 | 0.0633 | 0.0757 |
 | `sarvam-105b`, reasoning on | 0.0441 | 0.0605 | 0.0539 |
 
 Measured tokens at list prices, cached input credited at its own rate.
 
 Look at where the cheapest cell sits in each column. In English it is GLM-5.3
 Flash, and Sarvam is a whisker behind. In Hindi and Telugu it is Sarvam, by a
-factor of 3.3 against GLM and 9.6 against DeepSeek. The tokenizer advantage is
+factor of 3.3 against GLM and 18 against DeepSeek. The tokenizer advantage is
 real money, and it is specifically an Indian-language advantage — exactly the
 shape the fertility measurements predicted, arrived at by a completely different
 route. You can see the mechanism in the input counts: a Telugu question costs
@@ -420,17 +528,78 @@ sits between them. Gemma 4 is off it entirely, beaten by GLM on both price and
 accuracy.
 
 And Sarvam with reasoning on is off it in all three languages, beaten on both
-counts simultaneously by Gemma, by GLM and by DeepSeek. In the configuration its own
-published benchmark scores are produced with, its model is less accurate and more
-expensive than three models it resells to its own customers.
+counts simultaneously by Gemma and by GLM everywhere, and by DeepSeek in English
+as well. In the configuration its own published benchmark scores are produced
+with, its model is less accurate and more expensive than models it resells to its
+own customers.
 
 So the honest version of the sentence an enterprise would say is this. If you
 want the most accurate Indian-language answer, buy DeepSeek — which Sarvam will
 gladly sell you, at a margin. If you want the lowest cost per correct
-Indian-language answer, buy Sarvam, turn reasoning off, and accept roughly eleven
-points less accuracy for between a third and a ninth of the cost. There is a real and
-defensible business in that second sentence. It is not yet the business of
+Indian-language answer, buy Sarvam, turn reasoning off, and accept between
+eleven and twenty points less accuracy for between a third and a twentieth of the
+cost. There is a real and defensible business in that second sentence. It is not
+yet the business of
 owning the frontier.
+
+## The two places Sarvam is not a price-taker
+
+Finding one leaves the serving business looking thin. If the price of a rented
+model is set by its owner and matched by everyone, a reseller's margin is
+whatever it can shave off its own cost of goods, and the sovereign-AI objection
+lands: this is a distribution business dressed as a strategic one.
+
+The rest of Sarvam's price list says that is not the whole plan. Two lines on it
+have no reference price to match, and they are the two worth watching.
+
+**Voice is not sold by the token.** Speech to text is ₹0.49 a minute. Bulbul V4
+Flash text to speech is ₹2.00 per thousand characters. Voice Agents is ₹3.50 a
+minute, and the page is explicit that the rate is end to end with the models
+included, so there is no separate token charge at all.
+
+That last detail is the strategically interesting one, and it is easy to read
+past. A customer buying a voice agent by the minute never sees a token price,
+cannot look up what the underlying model costs on Together, and has nothing to
+comparison-shop. The pricing unit itself removes the discipline that makes
+Finding one true. Meanwhile the tokenizer advantage does not disappear — it stops
+being a discount Sarvam passes to the customer and becomes margin Sarvam keeps,
+because the customer is billed for a minute of speech regardless of how many
+tokens that minute cost to serve.
+
+The revenue density is on a different scale too. One minute of Voice Agents earns
+Sarvam what 140,000 output tokens of Sarvam 105B would earn it. A one-minute
+spoken exchange does not consume anything close to that. Speech recognition and
+synthesis are real compute and the comparison is revenue rather than margin, but
+no amount of inference cost closes a gap of that order.
+
+And there is no open-weight substitute waiting to collapse the price. The reason
+text inference is a commodity is that excellent open models keep arriving and
+every provider can host them the same afternoon. Nobody is publishing a strong
+open Odia text-to-speech model for a reseller to undercut Sarvam with. None of
+the four providers compared earlier publishes a price for Indian-language speech
+at all, in either direction, which is why there was no reference price to compute.
+
+**The second is jurisdiction, and it is narrower than the word "sovereignty"
+implies.** The intuitive version of the moat — Indian companies will pay to keep
+their data safe — does not survive contact with the comparators' own pages.
+Fireworks advertises "zero data retention by default" on its pricing page and its
+documentation says prompts and generations are not logged for open models without
+opt-in. DeepInfra tags its model pages zero-retention. Together offers zero
+retention as a setting, though it applies only from the moment it is switched on.
+Privacy is available from American providers and is not something Sarvam can sell
+as a differentiator.
+
+What those providers cannot offer is Indian jurisdiction: inference that happens
+on Indian soil, under Indian law, auditable against DPDP obligations and the
+sectoral localisation rules that already bind banks and insurers. That is not a
+preference, it is a procurement requirement, and it is the one thing on Sarvam's
+list that no amount of discounting from Oregon can match. It is also why the
+subsidised GPUs matter commercially rather than symbolically.
+
+Which makes one absence conspicuous. Fireworks and DeepInfra state their data
+posture on the same page as their prices. Sarvam's price list says nothing about
+retention, residency or audit — I did not audit its separate policy pages, but on
+the page where it sells, its single defensible differentiator goes unmentioned.
 
 ## So which parts of the wheel are turning
 
@@ -523,8 +692,9 @@ the model card conceded the size "left a lot to be desired." Headcount went from
 rather than at today.
 
 Three things separate Sarvam from that: a model of its own that is worth serving,
-external customers paying list prices, and a cost advantage on Indian languages
-that imported models cannot copy. Krutrim had the strategy and none of the three.
+external customers paying list prices, and a cost advantage in the smaller Indian
+languages that imported models have no incentive to copy. Krutrim had the
+strategy and none of the three.
 The strategy was never the hard part.
 
 ## What does not follow automatically
@@ -535,7 +705,7 @@ actually be decided. Three stages turning is a platform business. It is not a
 frontier lab, and nothing about running a good inference service produces one
 automatically.
 
-Five things still have to happen, and none of them is a consequence of the first
+Six things still have to happen, and none of them is a consequence of the first
 three.
 
 **A second training run, on materially more compute.** This is the one that
@@ -566,6 +736,26 @@ the model's best-accuracy mode is beaten on both price and accuracy by three
 models on the same platform. An adaptive effort setting, or a reasoning budget
 that scales with question difficulty, would move Sarvam onto the frontier in the
 configuration it actually advertises. This is the most fixable item on the list.
+
+**Parity on everything that is not price.** Cost parity on a rented model is
+settled, to the cent. The rest of it is not, and this exercise could not settle
+it: a same-model latency comparison needs paid accounts on four foreign
+platforms. Time to first token, sustained throughput under concurrency, error
+rates at load, and whether a quoted rate is honoured or quietly rationed are what
+an enterprise is actually buying, and on a commodity model they are the only
+things left to compete on. Fireworks states outright that its cheapest tier
+returns 429s under load, which means a list price and a served experience are
+different products — and nobody has checked which one Sarvam sells. JarvisLabs,
+an Indian competitor that launched its own token factory about two months
+earlier, published a three-model comparison claiming parity or better on speed
+and latency. That is a claim worth replicating rather than repeating.
+
+There is a structural tell in the price list itself. Sarvam's voice products have
+four tiers — pay as you go, Pro, Growth, Business — and its speech rates fall
+about 22% from the first to the last. The LLM table has one price per model and
+no tiers at all. An enterprise that wants to commit volume on text in exchange
+for a rate has nothing to sign, which is a strange gap in a business whose whole
+thesis is paid traffic at scale.
 
 **Evidence that the traffic is becoming training data.** The fourth stage of the
 wheel is the one no outsider can verify, and it is also the one the public has
@@ -622,14 +812,22 @@ it is still ahead of them.
 So, to the question in the title. A distraction would be a company spending a
 public subsidy on somebody else's roadmap. This is closer to the inverse: a
 company that solved the cost of Indian-language inference first, and then built a
-business capable of paying for the next attempt at the part it has not solved. On the evidence I can gather, Token Factory is the right step.
+business capable of paying for the next attempt at the part it has not solved. On
+the evidence I can gather, Token Factory is the right step.
+
+But the catalogue is not the business, and reading it as one is what both sides of
+the argument have got wrong. The six Chinese models are priced at a number Sarvam
+does not control and earns no defensible margin on; they are a shop window and a
+load generator, and the critics are right that there is no sovereignty in them.
+The business sits in four places the argument has not been about: the one model
+Sarvam owns, the languages no foreign lab has a reason to optimise for, voice
+sold by the minute rather than the token, and inference that happens under Indian
+law. Judge the strategy on those.
 
 It is also only a step, and the easier of the two. Serving teaches you kernels,
 caches and scheduling, and it will not teach you what breaks a run across a
 thousand GPUs. Sarvam has done that once. The 1.4 billion people this was
 undertaken for will judge it on the second run, not on the catalogue.
-
----
 
 ---
 
@@ -668,14 +866,33 @@ identical treatment, so comparisons between models and between languages hold.
 Intervals are Wilson score intervals; paired comparisons use the exact McNemar
 test with Holm–Bonferroni correction within each family.
 
+**Cross-provider prices.** Every figure is from the provider's own pricing page
+on 11 December 2026 — Sarvam, Together, Fireworks, Novita and DeepInfra — with
+the source URL for each recorded in the repository. Aggregator and vendor-blog
+summaries were discarded after they disagreed with the primary pages, in one case
+by a factor of two. Models are matched on their full build strings, including
+build suffixes. No December 2026 USD/INR rate could be established from a dated
+source — converters disagreed across a ₹84.6 to ₹96.5 band — so nothing is
+converted at an assumed rate; the analysis computes the rate implied by Sarvam's
+own list instead, and the ₹90 used for display is that implied figure rather than
+a market one. A reference price is reported only where a strict majority of
+providers quote the same number, so the larger GLM-5.3, where they do not, is
+reported as having no market price.
+
 **Limits.** The harness has its own audit log in the repository, listing the
-defects found in it and what was rerun as a result. Every arm runs on Sarvam's
-own infrastructure, so nothing here
-compares Indian serving against Together, Fireworks or DeepInfra, and nothing
-here adjudicates the JarvisLabs comparison. My client was not in an Indian
-datacentre, so only paired within-run latency differences mean anything. The
-Krutrim record stops in July 2026 because public reporting does. Total spend
-across all runs, ₹123.
+defects found in it and what was rerun as a result. A price correction belongs
+here too: an earlier version of this piece priced DeepSeek V4.1 Flash 1017 at
+₹14/₹55 per million tokens against a published ₹25/₹105, which understated its
+cost per correct answer by about a factor of 1.9. The frontier membership did not
+change; the DeepSeek figures did. Every arm runs on Sarvam's own infrastructure,
+so the comparison against Together, Fireworks, Novita and DeepInfra is of
+published prices only — no request was sent to any of them, nothing here measures
+their latency or throughput, and nothing here adjudicates the JarvisLabs
+comparison. Serving precision is not published by Sarvam, so two providers
+quoting one model name may not be serving the same artefact. My client was not in
+an Indian datacentre, so only paired within-run latency differences mean
+anything. The Krutrim record stops in July 2026 because public reporting does.
+Total spend across all runs, ₹123.
 
 Corrections are welcome, and the 5-shot rerun is the obvious next thing — the
 harness supports it.
@@ -693,3 +910,5 @@ harness supports it.
 - [Global-MMLU](https://huggingface.co/datasets/CohereLabs/Global-MMLU) — the translated MMLU release behind the accuracy table
 - [sarvamai/sarvam-105b](https://huggingface.co/sarvamai/sarvam-105b) and [google/gemma-3-27b-it](https://huggingface.co/google/gemma-3-27b-it) — the tokenizer files compared above
 - [The Indic Token Tax in 2026](https://arxiv.org/abs/2611.13058) — independent academic treatment of the same tokenizer disparity
+- Provider rate cards, all read 11 December 2026: [Sarvam](https://www.sarvam.ai/pricing) and [Sarvam Voice Agents](https://www.sarvam.ai/products/voice-agents/pricing), [Together](https://www.together.ai/pricing), [Fireworks](https://fireworks.ai/pricing) and its [serverless price list](https://docs.fireworks.ai/serverless/pricing), [Novita](https://novita.ai/pricing), [DeepInfra](https://deepinfra.com/pricing)
+- Data-retention posture, same date: [Fireworks data handling](https://docs.fireworks.ai/guides/security_compliance/data_handling), [Together privacy policy](https://www.together.ai/privacy)
