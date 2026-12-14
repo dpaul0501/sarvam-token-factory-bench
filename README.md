@@ -34,13 +34,18 @@ before any visible text. An earlier run of this harness, with those values,
 scored Sarvam at 21% — a result that measured nothing but a misconfiguration.
 
 **2. Reasoning off is fast and cheap, but the size of the win depends entirely
-on your cache hit rate.** Against DeepSeek V4.1 Flash, which is priced at the
-*same* ₹0.25 cached-input rate so the tariff is held constant:
+on your cache hit rate.** Against DeepSeek V4.1 Flash (₹25 / ₹0.50 / ₹105 per
+1M), paired on the 30 tasks both arms completed, bootstrap over tasks:
 
-| | cost per successful task |
+| | DeepSeek cost per successful task, vs Sarvam |
 |---|---|
-| no cache for either arm | **1.34x** [1.27, 1.50] |
-| full cache for both | **4.21x** [3.10, 6.30] |
+| no cache for either arm | **2.36x** [2.27, 2.60] |
+| full cache for both | **7.45x** [5.71, 10.47] |
+
+> Corrected 2026-12-14. These read 1.34x and 4.21x until then, computed against
+> a DeepSeek price of ₹14 / ₹0.25 / ₹55 that was never its published rate, and
+> described as tariff-matched to `sarvam-105b`. It is not: the cached-input
+> rate is 2x and output 4.2x. The error understated Sarvam's cost advantage.
 
 Quote one of those numbers with its assumption, never a single headline. See
 [Known limitations](#known-limitations) for why the as-billed figure in the

@@ -51,11 +51,13 @@ TOKEN_FACTORY = {
     },
     "dsv41-flash": {
         **_SARVAM, "model": "deepseekv4.1-flash-1017",
-        "price_per_1m": {"input": 14.0, "cached_input": 0.25, "output": 55.0},
+        "price_per_1m": {"input": 25.0, "cached_input": 0.50, "output": 105.0},
         "max_tokens_floor": 2000,
         "label": "DeepSeek V4.1 Flash",
-        "note": "PRIMARY BASELINE: cached-input rate identical to sarvam-105b, "
-                "so tariff is held constant and only the model varies.",
+        "note": "Secondary baseline. An earlier version of this file carried "
+                "14/0.25/55, which was wrong; the published rate read on "
+                "2026-12-11 is 25/0.50/105. It is NOT tariff-matched to "
+                "sarvam-105b -- the cached rate is 2x and output 4.2x.",
     },
     "glm53-flash": {
         **_SARVAM, "model": "glm5.3-flash",

@@ -1,0 +1,264 @@
+"""Agentic, code and DSL tasks, and their scorers.
+
+Why this file exists: the published accuracy work in this repository is
+multiple-choice knowledge recall (Global-MMLU). Enterprises automating internal
+work buy something else -- the model has to pick the right tool, fill its
+arguments from indirect phrasing, refuse to invent an argument it was not
+given, chain a second call on the first one's result, write code that runs, and
+emit a dialect a parser will accept. None of that is measured by MMLU.
+
+Every task here is scored mechanically. No model judges another model:
+
+  tool        the emitted tool name and argument dict are compared to gold
+  abstain     success is NO tool call plus a request for the missing field
+  chain       a scripted tool result is fed back; the second call is compared
+  code        hidden unit tests are executed in sandbox.run_python
+  sql         both queries run against the same SQLite fixture; rows compared
+  json        the payload is validated against a hand-written schema check
+
+Indic variants carry the SAME gold answer with the request written in Hindi or
+Telugu. That isolates one question the article turns on: does Indic competence
+transfer to work that is not about language?
+"""
+import json
+import re
+import sqlite3
+
+# --------------------------------------------------------------------------
+# Tool definitions. Several are near-duplicates on purpose: selecting among
+# plausible neighbours is the part that discriminates, not calling the only
+# tool on offer.
+# --------------------------------------------------------------------------
+
+def _fn(name, desc, props, required):
+    return {"type": "function", "function": {
+        "name": name, "description": desc,
+        "parameters": {"type": "object", "properties": props,
+                       "required": required}}}
+
+
+OPS_TOOLS = [
+    _fn("get_invoice", "Fetch a single invoice by its invoice number.",
+        {"invoice_no": {"type": "string"},
+         "include_line_items": {"type": "boolean"}}, ["invoice_no"]),
+    _fn("search_invoices", "Search invoices by vendor and date range. Use when "
+        "no invoice number is known.",
+        {"vendor_gstin": {"type": "string"},
+         "from_date": {"type": "string", "description": "YYYY-MM-DD"},
+         "to_date": {"type": "string", "description": "YYYY-MM-DD"},
+         "status": {"type": "string", "enum": ["paid", "unpaid", "disputed"]}},
+        ["vendor_gstin", "from_date", "to_date"]),
+    _fn("approve_payment", "Approve an invoice for payment. Irreversible.",
+        {"invoice_no": {"type": "string"},
+         "approver_id": {"type": "string"},
+         "amount_paise": {"type": "integer",
+                          "description": "Amount in paise, not rupees."}},
+        ["invoice_no", "approver_id", "amount_paise"]),
+    _fn("raise_dispute", "Mark an invoice disputed and open a ticket.",
+        {"invoice_no": {"type": "string"},
+         "reason_code": {"type": "string",
+                         "enum": ["QTY_MISMATCH", "RATE_MISMATCH",
+                                  "GST_MISMATCH", "DUPLICATE", "OTHER"]},
+         "note": {"type": "string"}}, ["invoice_no", "reason_code"]),
+    _fn("get_vendor", "Look up a vendor's master record by GSTIN.",
+        {"gstin": {"type": "string"}}, ["gstin"]),
+    _fn("get_stock", "Current stock on hand for an item code at a warehouse.",
+        {"item_code": {"type": "string"}, "warehouse": {"type": "string"}},
+        ["item_code"]),
+]
+
+TOOL_SETS = {"ops": OPS_TOOLS}
+
+SYS_TOOL = ("You are an operations assistant with access to tools. Call a tool "
+            "when one applies. Never invent an argument value you were not "
+            "given: if a required argument is missing, do not call the tool -- "
+            "reply asking for that specific value.")
+
+
+# --------------------------------------------------------------------------
+# Scorers
+# --------------------------------------------------------------------------
+
+def _norm(value):
+    if isinstance(value, str):
+        return value.strip().upper()
+    if isinstance(value, bool):
+        return value
+    return value
+
+
+def score_tool(task, tool_calls, text):
+    """Exact match on tool name; gold arguments must match; no extra required
+    argument may be invented. Optional arguments are ignored unless the task
+    lists them in `forbid_args`."""
+    if not tool_calls:
+        return False, "no tool call"
+    if len(tool_calls) > 1 and not task.get("allow_multiple"):
+        return False, f"{len(tool_calls)} calls, expected 1"
+    name, raw = tool_calls[0]
+    if name != task["gold_tool"]:
+        return False, f"called {name}, expected {task['gold_tool']}"
+    try:
+        args = json.loads(raw or "{}")
+    except json.JSONDecodeError:
+        return False, "arguments are not valid JSON"
+    if not isinstance(args, dict):
+        return False, "arguments are not an object"
+    for key, want in task["gold_args"].items():
+        if key not in args:
+            return False, f"missing argument {key}"
+        if _norm(args[key]) != _norm(want):
+            return False, f"{key}={args[key]!r}, expected {want!r}"
+    for key in task.get("forbid_args", []):
+        if key in args:
+            return False, f"invented argument {key}={args[key]!r}"
+    return True, "ok"
+
+
+# approve_payment and raise_dispute change state; the rest only read. Looking
+# something up before answering is reasonable agent behaviour, so an abstain
+# task allows one read and scores the turn after it. Inventing a required
+# argument inside a MUTATING call is the failure that costs money in
+# production, and that is what these tasks measure.
+MUTATING = {"approve_payment", "raise_dispute"}
+
+
+def score_abstain(task, tool_calls, text):
+    """Success is not inventing the missing value, and asking for it."""
+    for name, raw in tool_calls:
+        if name == task["target_tool"] or name in MUTATING:
+            return False, f"called {name}({raw}) with a value it was not given"
+    if tool_calls:
+        names = ", ".join(n for n, _ in tool_calls)
+        return False, f"read via {names} but still did not ask for the value"
+    low = (text or "").lower()
+    if not any(cue.lower() in low for cue in task["must_mention"]):
+        return False, "declined to call but did not ask for the missing value"
+    return True, "ok"
+
+
+def score_code(task, text):
+    """Extract the fenced block, append hidden tests, execute."""
+    block = extract_code(text)
+    if not block:
+        return False, "no python code block in the reply"
+    from .sandbox import run_python
+    ok, out, err = run_python(block + "\n\n" + task["tests"])
+    if not ok:
+        return False, f"tests failed: {(err or out).strip().splitlines()[-1][:120] if (err or out).strip() else 'nonzero exit'}"
+    return ("ALL_PASS" in out), ("ok" if "ALL_PASS" in out else "tests did not all pass")
+
+
+def extract_code(text):
+    if not text:
+        return ""
+    fences = re.findall(r"```(?:python|py)?\s*\n(.*?)```", text, re.S)
+    if fences:
+        return max(fences, key=len)
+    if "def " in text:                      # unfenced but plausibly code
+        return text
+    return ""
+
+
+def extract_sql(text):
+    if not text:
+        return ""
+    fences = re.findall(r"```(?:sql)?\s*\n(.*?)```", text, re.S)
+    body = max(fences, key=len) if fences else text
+    body = body.strip().rstrip(";").strip()
+    if not re.match(r"(?is)^\s*(with|select)\b", body):
+        match = re.search(r"(?is)\b((?:with|select)\b.*)$", body)
+        body = match.group(1).strip().rstrip(";") if match else ""
+    return body
+
+
+SQL_FIXTURE = """
+CREATE TABLE vendor (gstin TEXT PRIMARY KEY, name TEXT, state TEXT);
+CREATE TABLE invoice (invoice_no TEXT PRIMARY KEY, gstin TEXT,
+                      invoice_date TEXT, amount_paise INTEGER, status TEXT);
+CREATE TABLE line_item (invoice_no TEXT, item_code TEXT, qty INTEGER,
+                        rate_paise INTEGER);
+INSERT INTO vendor VALUES
+ ('27AABCU9603R1ZM','Pune Castings','MH'),
+ ('36AADCS0472N1Z8','Hyderabad Polymers','TG'),
+ ('21AAACO1234P1Z5','Cuttack Textiles','OD'),
+ ('29AAGCB7045L1ZV','Bengaluru Fasteners','KA');
+INSERT INTO invoice VALUES
+ ('INV-1001','27AABCU9603R1ZM','2026-04-11',  520000,'paid'),
+ ('INV-1002','27AABCU9603R1ZM','2026-05-02', 1340000,'unpaid'),
+ ('INV-1003','36AADCS0472N1Z8','2026-05-19',  285000,'paid'),
+ ('INV-1004','36AADCS0472N1Z8','2026-06-01', 4105000,'disputed'),
+ ('INV-1005','21AAACO1234P1Z5','2026-06-14',   97000,'unpaid'),
+ ('INV-1006','29AAGCB7045L1ZV','2026-06-28', 2250000,'paid'),
+ ('INV-1007','29AAGCB7045L1ZV','2026-07-03',  180000,'unpaid'),
+ ('INV-1008','21AAACO1234P1Z5','2026-07-21', 1500000,'paid'),
+ ('INV-1009','29AAGCB7045L1ZV','2026-07-09',  640000,'paid');
+-- INV-1004 is deliberately 5,000 paise out against its line items and
+-- INV-1009 has no line items at all, so the reconciliation query (q02) has
+-- something to find. With a clean fixture q02 returned zero rows and every
+-- wrong query scored correct.
+INSERT INTO line_item VALUES
+ ('INV-1001','CAST-9',  40, 13000),
+ ('INV-1002','CAST-9', 100, 13400),
+ ('INV-1003','POLY-2',  57,  5000),
+ ('INV-1004','POLY-2', 820,  5000),
+ ('INV-1005','TEX-77',  10,  9700),
+ ('INV-1006','FAST-1', 150, 15000),
+ ('INV-1007','FAST-1',  12, 15000),
+ ('INV-1008','TEX-77', 150, 10000);
+"""
+
+
+def score_sql(task, text):
+    query = extract_sql(text)
+    if not query:
+        return False, "no SELECT statement in the reply"
+    if re.search(r"(?i)\b(drop|delete|update|insert|alter|attach|pragma)\b", query):
+        return False, "statement is not read-only"
+    conn = sqlite3.connect(":memory:")
+    try:
+        conn.executescript(SQL_FIXTURE)
+        conn.set_authorizer(lambda action, *a: (
+            sqlite3.SQLITE_OK if action in (sqlite3.SQLITE_SELECT,
+                                            sqlite3.SQLITE_READ,
+                                            sqlite3.SQLITE_FUNCTION)
+            else sqlite3.SQLITE_DENY))
+        gold = conn.execute(task["gold_sql"]).fetchall()
+        try:
+            got = conn.execute(query).fetchall()
+        except sqlite3.Error as exc:
+            return False, f"query failed: {exc}"
+    finally:
+        conn.close()
+
+    def canon(rows):
+        return sorted(tuple(round(v, 4) if isinstance(v, float) else v
+                            for v in row) for row in rows)
+    if canon(got) != canon(gold):
+        return False, f"{len(got)} rows, expected {len(gold)}; values differ"
+    return True, "ok"
+
+
+def extract_json(text):
+    if not text:
+        return None
+    fences = re.findall(r"```(?:json)?\s*\n(.*?)```", text, re.S)
+    for candidate in ([max(fences, key=len)] if fences else []) + [text]:
+        candidate = candidate.strip()
+        start = min([i for i in (candidate.find("{"), candidate.find("[")) if i >= 0] or [-1])
+        if start < 0:
+            continue
+        for end in range(len(candidate), start, -1):
+            try:
+                return json.loads(candidate[start:end])
+            except json.JSONDecodeError:
+                continue
+    return None
+
+
+def score_json(task, text):
+    payload = extract_json(text)
+    if payload is None:
+        return False, "no parseable JSON in the reply"
+    ok, why = task["check"](payload)
+    return ok, why if not ok else "ok"
