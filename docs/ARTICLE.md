@@ -1,19 +1,20 @@
 # Sarvam's Token Factory: Distraction or the Right Step?
 
-### Sarvam was given 4,096 GPUs to build India's sovereign foundation model. In November it became an inference provider, mostly for models it did not train. Can it win that business? Inference is a commodity with published prices, so the question has an answer: five providers' rate cards, 4,600 requests through Token Factory, 13,156 sentences of tokenizer analysis and an independent accuracy pass.
+### The IndiaAI Mission backed Sarvam with 4,096 GPUs to build India's sovereign foundation model. In November Sarvam also became an inference provider, mostly for models it did not train. Can it win that business? Inference is a commodity with published prices, so the question has an answer: five providers' rate cards, 4,600 requests through Token Factory, 13,156 sentences of tokenizer analysis and an independent accuracy pass.
 
 The same open-weight models run on a dozen platforms at published prices, and a
 buyer can move between them in an afternoon. In November, Sarvam AI entered that
 business — the Bengaluru company the IndiaAI
-Mission chose in 2024 to build India's sovereign foundation model, with a ₹98.68
-crore subsidy for 4,096 NVIDIA H100 GPUs and the expectation of a frontier model
-trained on India's languages and running on Indian soil.
+Mission selected in 2024 to build India's sovereign foundation model, with
+₹98.68 crore of subsidised compute on 4,096 NVIDIA H100 GPUs and a stated
+mission: a frontier model trained on India's languages and running on Indian
+soil.
 
 Most of the argument since has been about sovereignty: six of the eight models
-on Token Factory at launch came from Chinese labs, and a publicly funded
-national champion reselling DeepSeek is an easy thing to object to. That
-argument cannot be settled from outside; the commercial one can, because every
-number it turns on is published. Can Sarvam win in commodity inference, and if
+on Token Factory at launch came from Chinese labs, and the compute was committed
+for a model of India's own. Whether serving imported weights serves that mission
+turns on judgments no outsider can settle. The commercial question can be
+settled, because every number it turns on is published. Can Sarvam win in commodity inference, and if
 so, where?
 
 The experiment points to four findings. Each explains something about how the
@@ -29,8 +30,8 @@ platform works, and each opens a question it cannot settle.
   rather than into the price list. *Is that market big enough to fund a frontier
   lab?*
 - **The model is the weakest component on its own platform.** Its self-reported
-  MMLU score replicates under independent testing, which is more than its critics
-  expect, but on identical questions it is the least accurate of the four
+  MMLU score replicates under independent testing, but on identical questions
+  it is the least accurate of the four
   production models Token Factory serves. *Can the research catch up to the
   engineering?*
 - **The margin is in the two lines nobody is arguing about.** Voice is sold by
@@ -178,8 +179,9 @@ Two things in that table matter, in this order.
 - **The self-reported score holds up.** Sarvam reports 90.6 on MMLU. This run
   gives 88.6 in English, with a 95% confidence interval of 81.5 to 93.2, so
   their published number sits comfortably inside what an outsider gets on a
-  different protocol. That is not nothing, given that the loudest criticism of
-  India's sovereign models is that nobody has checked their homework.
+  different protocol. That matters, because the common complaint about India's
+  sovereign models is that their published scores have never been independently
+  reproduced.
 - **The model is still last.** It trails DeepSeek V4.1 Flash by 6.1 points in
   English, 5.3 in Hindi and 8.8 in Telugu — and Telugu is one of the two
   languages where its tokenizer decisively beats everyone's, so the efficiency
@@ -346,10 +348,10 @@ passed on, and the cached input rate of ₹0.25 is the one to watch.
 But I do not think that is the way to bet, and the reason is the Odia column.
 Nobody builds a tokenizer twice as efficient as Google's on Odia because it
 closes enterprise deals; there is no Odia market worth the engineering. You do
-it because you have decided the 1.4 billion people whose languages are mostly
-absent from the internet's training data are the point rather than the slogan,
-and then you discover you need a business that pays for the GPUs. Token Factory
-is that business. The Chinese models are not a confession; they are the rent.
+it because the 1.4 billion people whose languages are mostly absent from the
+internet's training data are the mission, and then you discover you need a
+business that pays for the GPUs. Token Factory
+is that business, and the imported models are the rent on it.
 
 Sarvam has built the most cost-effective
 Indian-language inference in the world and has not yet built the most capable
