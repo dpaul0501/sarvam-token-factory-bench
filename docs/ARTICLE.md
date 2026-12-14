@@ -24,16 +24,17 @@ platform works, and each opens a question it cannot settle.
   cannot beat it.** Divide its rupee rate for GLM-5.3 Flash by the dollar rate
   Together, Fireworks, Novita and DeepInfra all quote, and the implied exchange
   rate is 90.00 in eight cells out of eight. *So where is the margin?*
-- **The advantage Sarvam owns is in its tokenizer, and it sits in the third tier
-  of Indian languages, not the first.** Gemma tokenizes Hindi as efficiently as
-  Sarvam does; only from Telugu downwards is the gap built into the artefact
-  rather than into the price list. *Is that market big enough to fund a frontier
-  lab?*
-- **The model is the weakest component on its own platform.** Its self-reported
-  MMLU score replicates under independent testing, but on identical questions
-  it is the least accurate of the four
-  production models Token Factory serves. *Can the research catch up to the
-  engineering?*
+- **The advantage Sarvam owns is its tokenizer, and it only pays inside its own
+  model.** Gemma tokenizes Hindi as efficiently as Sarvam does; from Telugu
+  downwards the gap is built into the trained artefact rather than the price
+  list. But a tokenizer travels with the model it was trained for, so a buyer
+  collects that efficiency only by choosing `sarvam-105b` over GLM or Qwen. *Is
+  the model good enough to be chosen?*
+- **Not yet.** Sarvam's self-reported MMLU score replicates under independent
+  testing, but on identical questions its model is the least accurate of the
+  four Token Factory serves, and on the long-horizon agentic work enterprises
+  are actually buying it scores 1.5% where GLM-4.5-Air scores 20.5%. *What
+  closes a gap like that?*
 - **The margin is in the two lines nobody is arguing about.** Voice is sold by
   the minute with no reference price anywhere to match, and Indian jurisdiction
   is the one thing no American provider can discount its way into. *Is Sarvam
@@ -152,8 +153,15 @@ Gemma ties there, every frontier lab trains on it, and two models Sarvam resells
 answer Hindi questions more accurately than Sarvam's own. The languages where
 Sarvam is alone are the ones no foreign lab has a reason to serve — Telugu,
 Punjabi, Odia, and below them Santali and Manipuri. That is a real moat around a
-small market, and whether it is big enough to fund a frontier lab is the open
+small market, and whether it is big enough to fund a frontier lab is an open
 question.
+
+There is a gate in front of it. A tokenizer is part of the model it was trained
+for: GLM's tokens are GLM's, and nothing Sarvam learned about Odia morphology
+makes GLM cheaper to run. A buyer collects the Odia advantage by sending Odia
+traffic to `sarvam-105b` and no other way. Efficiency is a reason to prefer that
+model; it is never a reason to accept it. Everything the tokenizer earns
+therefore sits behind one question about the model itself.
 
 ## The model is the weakest part of the platform
 
@@ -306,8 +314,28 @@ data mixture, building RL environments — none of these occur during inference.
 Sarvam has done one twelve-trillion-token run, and a year of uptime is not a
 rehearsal for the second.
 
-Four things short of that would move the argument, and none follows from the
-serving business:
+Three levers Sarvam already pulled do not close the gap, and the evidence here
+says so directly.
+
+- **Not the tokenizer.** Telugu is where its tokenizer most decisively beats
+  everyone's and where its accuracy deficit is widest, at 8.8 points. Cheap
+  tokens and correct answers are produced by different parts of the system.
+- **Not more tokens at inference.** The reasoning configuration spends 1,983
+  tokens on a multiple-choice question and still lands off the frontier in all
+  three languages. Thinking longer does not substitute for knowing more.
+- **Not parameter count.** The 105 billion was sized to fit one accelerator, as
+  above — a deployment number before it is a capability number. A bigger run of
+  the same kind buys a bigger model of the same shape.
+
+What separates GLM and Qwen from Sarvam is upstream of all three: the data
+mixture, the post-training stack, the RL environments, and the number of
+experiments a team can run per month before committing a large run. That is
+industrial capacity — clusters, pipelines, evaluation harnesses, failed runs
+nobody writes up — not a publication record. Papers are the exhaust; the
+throughput is the engine.
+
+Four things short of a second training run would move the argument, and none
+follows from the serving business:
 
 - **A reasoning configuration that is not self-defeating.** Emitting 1,983
   tokens for a multiple-choice question is a product defect, and it is the
@@ -354,9 +382,10 @@ business that pays for the GPUs. Token Factory
 is that business, and the imported models are the rent on it.
 
 Sarvam has built the most cost-effective
-Indian-language inference in the world and has not yet built the most capable
-model to run on it — the first was hard engineering, the second is hard research
-and it is still ahead of them. The catalogue is not the business, and reading it
+Indian-language inference in the world and has not yet built a model worth
+routing to it over GLM. The first was hard engineering and is done; the second
+is hard engineering of a different kind — data, experiments and clusters at a
+scale Sarvam has run through exactly once — and it is still ahead of them. The catalogue is not the business, and reading it
 as one is what both sides of the argument get wrong: those models are priced at
 a number Sarvam does not control and earns no defensible margin on. The business
 is the one model Sarvam owns, the languages no foreign lab will optimise for,
@@ -424,7 +453,10 @@ change; the DeepSeek figures did. Every arm runs on Sarvam's own infrastructure,
 so the comparison against Together, Fireworks, Novita and DeepInfra is of
 published prices only — no request was sent to any of them, nothing here measures
 their latency or throughput, and nothing here adjudicates the JarvisLabs
-comparison. Serving precision is not published by Sarvam, so two providers
+comparison. MMLU measures recall of knowledge under a fixed format, which is not what
+enterprises buy; the agentic and long-horizon claims here rest on Artificial
+Analysis' published scores rather than on anything measured in this run.
+Serving precision is not published by Sarvam, so two providers
 quoting one model name may not be serving the same artefact. The test client was not in
 an Indian datacentre, so only paired within-run latency differences mean
 anything. The Krutrim record stops in July 2026 because public reporting does.
