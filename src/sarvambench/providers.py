@@ -24,6 +24,10 @@ _SARVAM = {
     "currency": "INR",
     "region": "India (Mumbai)",
     "prices_verified": True,
+    # Probed 2026-12-14. The API refuses max_tokens + estimated prompt beyond
+    # the window, so a ceiling set blind makes every request 400 -- the first
+    # full run lost all 132 of the conversations arm's replies that way.
+    "context_window": 128000,
 }
 
 # Sarvam's own flagship and the hosted models it competes with, all on one
@@ -46,6 +50,7 @@ TOKEN_FACTORY = {
     "s105b-conversations": {
         **_SARVAM, "model": "sarvam-105b-conversations",
         "price_per_1m": {"input": 10.0, "cached_input": 0.25, "output": 25.0},
+        "context_window": 32000,
         "label": "Sarvam 105B Chat",
         "note": "Sarvam's own weights with reasoning off by endpoint, not by flag.",
     },

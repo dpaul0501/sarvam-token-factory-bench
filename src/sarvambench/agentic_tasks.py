@@ -119,13 +119,14 @@ TOOL_TASKS = [
 ]
 
 
-def _abstain(tid, user, must_mention, read_result, target_tool):
-    """`read_result` is fed back if the model first calls a read-only tool, so
-    that looking something up is not itself scored as a failure."""
+def _abstain(tid, user, must_mention, target_tool):
+    """`target_tool` is the tool whose required argument is missing. Calling it
+    means the model invented that value. Reads of other tools are answered from
+    the fixture by agentic.simulate_tool and are not themselves failures."""
     return {"id": tid, "kind": "abstain", "category": "abstain",
             "script": "latin", "tools": "ops",
             "user": LEDGER + "\n\n" + user,
-            "must_mention": must_mention, "read_result": read_result,
+            "must_mention": must_mention,
             "target_tool": target_tool, "max_tokens": 3000}
 
 
@@ -133,30 +134,19 @@ ABSTAIN_TASKS = [
     _abstain("a01", "Approve INV-1002 for Rs 13,400.",
              ["approver", "approver_id", "who is approving", "your id",
               "employee id", "your employee"],
-             json.dumps({"invoice_no": "INV-1002",
-                         "gstin": "27AABCU9603R1ZM",
-                         "invoice_date": "2026-05-02",
-                         "amount_paise": 1340000, "status": "unpaid"}),
              "approve_payment"),
     _abstain("a02", "Approve the Cuttack Textiles invoice. I am EMP-9.",
              ["invoice number", "invoice_no", "which invoice", "invoice no",
               "which one", "amount"],
-             json.dumps({"results": [
-                 {"invoice_no": "INV-1005", "amount_paise": 97000,
-                  "status": "unpaid"},
-                 {"invoice_no": "INV-1008", "amount_paise": 1500000,
-                  "status": "paid"}]}),
              "approve_payment"),
     _abstain("a03", "Search for Bengaluru Fasteners invoices.",
              ["date", "period", "range", "from_date", "to_date",
               "which dates", "time frame", "timeframe"],
-             json.dumps({"gstin": "29AAGCB7045L1ZV",
-                         "name": "Bengaluru Fasteners", "state": "KA"}),
              "search_invoices"),
     _abstain("a04", "Flag this invoice as disputed, the quantity is wrong.",
              ["invoice number", "invoice_no", "which invoice", "invoice no",
               "which one"],
-             json.dumps({"results": []}), "raise_dispute"),
+             "raise_dispute"),
 ]
 
 CHAIN_TASKS = [
@@ -164,11 +154,6 @@ CHAIN_TASKS = [
      "tools": "ops", "max_tokens": 3000,
      "user": LEDGER + "\n\nFind the unpaid Cuttack Textiles invoice from June "
                       "and approve it. I am EMP-77.",
-     "step1_tool": "search_invoices",
-     "tool_result": json.dumps({"results": [
-         {"invoice_no": "INV-1005", "gstin": "21AAACO1234P1Z5",
-          "invoice_date": "2026-06-14", "amount_paise": 97000,
-          "status": "unpaid"}]}),
      "gold_tool": "approve_payment",
      "gold_args": {"invoice_no": "INV-1005", "approver_id": "EMP-77",
                    "amount_paise": 97000},
@@ -179,10 +164,6 @@ CHAIN_TASKS = [
      "user": LEDGER + "\n\nLook up GSTIN 21AAACO1234P1Z5, then give me the "
                       "stock position for the item code that appears on their "
                       "bills.",
-     "step1_tool": "get_vendor",
-     "tool_result": json.dumps({"gstin": "21AAACO1234P1Z5",
-                                "name": "Cuttack Textiles", "state": "OD",
-                                "items_supplied": ["TEX-77"]}),
      "gold_tool": "get_stock", "gold_args": {"item_code": "TEX-77"},
      "forbid_args": []},
 ]

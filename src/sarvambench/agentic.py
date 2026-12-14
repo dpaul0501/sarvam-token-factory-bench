@@ -299,3 +299,93 @@ def score_json(task, text):
         return False, "no parseable JSON in the reply"
     ok, why = task["check"](payload)
     return ok, why if not ok else "ok"
+
+
+# --------------------------------------------------------------------------
+# A simulated environment.
+#
+# The first full run scored 126 failures across five arms as "called
+# get_invoice, expected raise_dispute". Reading a record before changing it is
+# correct agent behaviour, so a single-turn protocol was measuring whether a
+# model acts in one shot -- not whether it does the right thing. These tools
+# answer from the same SQLite fixture the SQL tasks use, so a model may look
+# before it acts and still be scored on the action.
+# --------------------------------------------------------------------------
+
+READ_ONLY = {"get_invoice", "search_invoices", "get_vendor", "get_stock"}
+
+# Deterministic stock, so get_stock has something to return.
+_STOCK = {"CAST-9": 310, "POLY-2": 1204, "POLY-7": 88, "TEX-77": 640,
+          "FAST-1": 57}
+
+_ITEMS_BY_VENDOR = {"27AABCU9603R1ZM": ["CAST-9"],
+                    "36AADCS0472N1Z8": ["POLY-2", "POLY-7"],
+                    "21AAACO1234P1Z5": ["TEX-77"],
+                    "29AAGCB7045L1ZV": ["FAST-1"]}
+
+
+def _fixture_conn():
+    conn = sqlite3.connect(":memory:")
+    conn.row_factory = sqlite3.Row
+    conn.executescript(SQL_FIXTURE)
+    return conn
+
+
+def simulate_tool(name, raw_args):
+    """Answer a read-only tool call from the fixture. Returns a JSON string."""
+    try:
+        args = json.loads(raw_args or "{}")
+        if not isinstance(args, dict):
+            args = {}
+    except json.JSONDecodeError:
+        return json.dumps({"error": "arguments were not valid JSON"})
+
+    conn = _fixture_conn()
+    try:
+        if name == "get_invoice":
+            row = conn.execute("SELECT * FROM invoice WHERE invoice_no = ?",
+                               (str(args.get("invoice_no", "")).upper(),)
+                               ).fetchone()
+            if row is None:
+                return json.dumps({"error": "no such invoice"})
+            out = dict(row)
+            if args.get("include_line_items") in (True, "true", "True"):
+                out["line_items"] = [dict(r) for r in conn.execute(
+                    "SELECT item_code, qty, rate_paise FROM line_item "
+                    "WHERE invoice_no = ?", (out["invoice_no"],))]
+            return json.dumps(out)
+
+        if name == "search_invoices":
+            sql = "SELECT * FROM invoice WHERE gstin = ?"
+            params = [str(args.get("vendor_gstin", "")).upper()]
+            if args.get("from_date"):
+                sql += " AND invoice_date >= ?"
+                params.append(args["from_date"])
+            if args.get("to_date"):
+                sql += " AND invoice_date <= ?"
+                params.append(args["to_date"])
+            if args.get("status"):
+                sql += " AND status = ?"
+                params.append(str(args["status"]).lower())
+            return json.dumps({"results": [dict(r) for r in
+                                           conn.execute(sql, params)]})
+
+        if name == "get_vendor":
+            gstin = str(args.get("gstin", "")).upper()
+            row = conn.execute("SELECT * FROM vendor WHERE gstin = ?",
+                               (gstin,)).fetchone()
+            if row is None:
+                return json.dumps({"error": "no such vendor"})
+            out = dict(row)
+            out["items_supplied"] = _ITEMS_BY_VENDOR.get(gstin, [])
+            return json.dumps(out)
+
+        if name == "get_stock":
+            code = str(args.get("item_code", "")).upper()
+            if code not in _STOCK:
+                return json.dumps({"error": "no such item code"})
+            return json.dumps({"item_code": code, "on_hand": _STOCK[code],
+                               "warehouse": args.get("warehouse", "ALL")})
+    finally:
+        conn.close()
+    return json.dumps({"error": f"{name} is not a read-only tool"})

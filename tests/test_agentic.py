@@ -21,7 +21,7 @@ def test_every_task_has_a_scorer_and_the_fields_it_needs():
         if t["kind"] in ("tool", "chain"):
             assert t["gold_tool"] and isinstance(t["gold_args"], dict)
         if t["kind"] == "abstain":
-            assert t["must_mention"] and t["target_tool"] and t["read_result"]
+            assert t["must_mention"] and t["target_tool"]
         if t["kind"] == "code":
             assert "ALL_PASS" in t["tests"]
 
@@ -198,3 +198,43 @@ def test_norm_does_not_equate_a_word_with_a_number():
     assert A._norm(0) != A._norm("false")      # 0 is not the boolean False
     assert A._norm(1) != A._norm("true")       # nor 1 the boolean True
     assert A._norm("EMP-1") != A._norm(1)
+
+
+# --- the simulated environment ---------------------------------------------
+
+def test_simulated_reads_answer_from_the_same_fixture_as_the_sql_tasks():
+    inv = json.loads(A.simulate_tool(
+        "get_invoice", '{"invoice_no":"INV-1004","include_line_items":true}'))
+    assert inv["amount_paise"] == 4105000          # the deliberate mismatch
+    assert inv["line_items"] == [{"item_code": "POLY-2", "qty": 820,
+                                  "rate_paise": 5000}]
+    assert json.loads(A.simulate_tool(
+        "get_vendor", '{"gstin":"21AAACO1234P1Z5"}'
+    ))["items_supplied"] == ["TEX-77"]
+    found = json.loads(A.simulate_tool(
+        "search_invoices",
+        '{"vendor_gstin":"21AAACO1234P1Z5","from_date":"2026-06-01",'
+        '"to_date":"2026-06-30","status":"unpaid"}'))["results"]
+    assert [r["invoice_no"] for r in found] == ["INV-1005"]
+
+
+def test_simulated_reads_are_read_only():
+    for name in ("approve_payment", "raise_dispute"):
+        assert "not a read-only tool" in A.simulate_tool(name, "{}")
+    assert A.MUTATING.isdisjoint(A.READ_ONLY)
+
+
+def test_simulated_reads_survive_junk_arguments():
+    assert "error" in json.loads(A.simulate_tool("get_invoice", "not json"))
+    assert "error" in json.loads(A.simulate_tool("get_invoice", '{"x":1}'))
+    assert "error" in json.loads(A.simulate_tool("get_stock",
+                                                 '{"item_code":"NOPE"}'))
+
+
+def test_chain_tasks_need_a_prior_read_to_be_answerable():
+    """c02 asks for the stock of 'the item code on their bills'. The item code
+    appears only in get_vendor's reply, so a model that cannot chain cannot
+    guess it."""
+    c02 = next(t for t in ALL_TASKS if t["id"] == "c02")
+    assert "TEX-77" not in c02["user"]
+    assert c02["gold_args"]["item_code"] == "TEX-77"

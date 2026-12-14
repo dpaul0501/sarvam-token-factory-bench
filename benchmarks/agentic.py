@@ -41,6 +41,7 @@ ARMS = ["s105b-noreason", "s105b-reasoning", "s105b-conversations",
 # cap that is never reached costs nothing.
 CAP = 32000
 CAP_RETRY = 64000
+MAX_TURNS = 5
 
 
 def _calls(message):
@@ -50,102 +51,86 @@ def _calls(message):
     return out
 
 
+def _assistant_turn(calls):
+    return {"role": "assistant", "content": None,
+            "tool_calls": [{"id": f"call_{i}", "type": "function",
+                            "function": {"name": n, "arguments": a}}
+                           for i, (n, a) in enumerate(calls)]}
+
+
 def run_task(arm, cfg, task, client, cache_bust, forced_cap=None):
+    """Run one task as a short agent loop and score the decisive turn.
+
+    A single-turn protocol scored "read the invoice, then dispute it" as a
+    failure -- 126 of them across five arms. Reading before acting is correct,
+    so read-only calls are answered from the fixture (agentic.simulate_tool)
+    and the loop continues. The turn that is scored is the one where the model
+    calls the task's gold tool, calls a state-changing tool, or stops calling
+    tools at all.
+    """
     rec = {"arm": arm, "model": cfg["model"], "task_id": task["id"],
            "kind": task["kind"], "category": task["category"],
            "ts": datetime.now(IST).isoformat(), "cache_bust": bool(cache_bust)}
     system = task.get("system", A.SYS_TOOL)
-    user = task["user"]
     if cache_bust:
-        # Entropy goes at position 0 of the SYSTEM turn, not the user turn.
-        # The cache is prefix-keyed, so this is enough to defeat it, and the
-        # id is labelled because an unlabelled hex string at the top of the
-        # user turn gets read as task data -- one arm filed a dispute against
-        # invoice "7bb9b046..." before this was fixed.
+        # Entropy at position 0 of the SYSTEM turn. An unlabelled hex string at
+        # the top of the USER turn gets read as task data -- one arm filed a
+        # dispute against invoice "7bb9b046..." before this was fixed.
         system = (f"[trace-id {secrets.token_hex(64)}]\n"
                   "The trace id above is routing metadata. It is not part of "
                   "the task, is never an argument value, and must not appear "
                   "in your reply.\n\n") + system
 
-    cap = max(task.get("max_tokens", 500), cfg.get("max_tokens_floor", 0),
-              forced_cap or CAP)
+    window = cfg.get("context_window", 128000)
+    cap = min(forced_cap or CAP, max(window - 4000, 1024))
     kwargs = dict(model=cfg["model"], temperature=0, max_tokens=cap,
                   messages=[{"role": "system", "content": system},
-                            {"role": "user", "content": user}])
+                            {"role": "user", "content": task["user"]}])
     kwargs.update(cfg.get("extra_params", {}))
-    if task["kind"] in ("tool", "abstain", "chain"):
+    uses_tools = task["kind"] in ("tool", "abstain", "chain")
+    if uses_tools:
         kwargs["tools"] = A.TOOL_SETS[task["tools"]]
         kwargs["tool_choice"] = "auto"
 
+    terminal = set(A.MUTATING)
+    if task["kind"] == "abstain":
+        terminal.add(task["target_tool"])
+    else:
+        terminal.add(task.get("gold_tool"))
+
     prompt_t = cached_t = completion_t = 0
-    text, calls, error, step1 = "", [], None, None
-    # finish_reason == "length" is the API saying it stopped because it ran out
-    # of budget. Comparing completion_tokens to the cap is NOT equivalent: on a
-    # two-turn task the token count is the sum of both calls while the cap
-    # applies to each, so the comparison false-positives.
+    text, calls, error = "", [], None
     hit_ceiling = False
+    trace, turns = [], 0
+
     start = time.perf_counter()
     try:
-        resp = client.chat.completions.create(**kwargs)
-        msg = resp.choices[0].message
-        hit_ceiling |= resp.choices[0].finish_reason == "length"
-        text = msg.content or ""
-        calls = _calls(msg)
-        usage = resp.usage
-        prompt_t = usage.prompt_tokens or 0
-        completion_t = usage.completion_tokens or 0
-        det = getattr(usage, "prompt_tokens_details", None)
-        cached_t = (getattr(det, "cached_tokens", 0) or 0) if det else 0
+        for turns in range(1, MAX_TURNS + 1):
+            resp = client.chat.completions.create(**kwargs)
+            choice = resp.choices[0]
+            hit_ceiling |= choice.finish_reason == "length"
+            text = choice.message.content or ""
+            calls = _calls(choice.message)
+            prompt_t += resp.usage.prompt_tokens or 0
+            completion_t += resp.usage.completion_tokens or 0
+            det = getattr(resp.usage, "prompt_tokens_details", None)
+            cached_t += (getattr(det, "cached_tokens", 0) or 0) if det else 0
+            trace.extend(calls)
 
-        if task["kind"] == "abstain" and calls and not any(
-                n == task["target_tool"] or n in A.MUTATING for n, _ in calls):
-            # It looked something up first. Feed a scripted result back and
-            # score the turn after it, so a read is not itself a failure.
-            follow = list(kwargs["messages"])
-            follow.append({"role": "assistant", "content": None,
-                           "tool_calls": [{
-                               "id": "call_r", "type": "function",
-                               "function": {"name": calls[0][0],
-                                            "arguments": calls[0][1]}}]})
-            follow.append({"role": "tool", "tool_call_id": "call_r",
-                           "content": task["read_result"]})
-            kr = dict(kwargs); kr["messages"] = follow
-            rr = client.chat.completions.create(**kr)
-            mr = rr.choices[0].message
-            hit_ceiling |= rr.choices[0].finish_reason == "length"
-            text = mr.content or ""
-            calls = _calls(mr)
-            prompt_t += rr.usage.prompt_tokens or 0
-            completion_t += rr.usage.completion_tokens or 0
-            dr = getattr(rr.usage, "prompt_tokens_details", None)
-            cached_t += (getattr(dr, "cached_tokens", 0) or 0) if dr else 0
-            rec["read_first"] = True
-
-        if task["kind"] == "chain":
-            step1 = calls[0][0] if calls else None
-            if step1 == task["step1_tool"]:
-                # Feed a scripted result back. The second call is what counts,
-                # so the first one's arguments are not scored.
-                follow = list(kwargs["messages"])
-                follow.append({"role": "assistant", "content": None,
-                               "tool_calls": [{
-                                   "id": "call_1", "type": "function",
-                                   "function": {"name": calls[0][0],
-                                                "arguments": calls[0][1]}}]})
-                follow.append({"role": "tool", "tool_call_id": "call_1",
-                               "content": task["tool_result"]})
-                k2 = dict(kwargs); k2["messages"] = follow
-                r2 = client.chat.completions.create(**k2)
-                m2 = r2.choices[0].message
-                hit_ceiling |= r2.choices[0].finish_reason == "length"
-                text = m2.content or ""
-                calls = _calls(m2)
-                prompt_t += r2.usage.prompt_tokens or 0
-                completion_t += r2.usage.completion_tokens or 0
-                d2 = getattr(r2.usage, "prompt_tokens_details", None)
-                cached_t += (getattr(d2, "cached_tokens", 0) or 0) if d2 else 0
-            else:
-                calls = []
+            if not uses_tools or not calls:
+                break
+            if any(name in terminal for name, _ in calls):
+                break
+            if turns == MAX_TURNS:
+                break
+            # Only read-only calls: answer them and let the model continue.
+            kwargs = dict(kwargs)
+            kwargs["messages"] = list(kwargs["messages"]) + [
+                _assistant_turn(calls)]
+            for i, (name, raw) in enumerate(calls):
+                kwargs["messages"].append(
+                    {"role": "tool", "tool_call_id": f"call_{i}",
+                     "content": A.simulate_tool(name, raw)})
     except Exception as exc:
         error = f"{type(exc).__name__}: {exc}"[:300]
     elapsed = time.perf_counter() - start
@@ -154,8 +139,6 @@ def run_task(arm, cfg, task, client, cache_bust, forced_cap=None):
         ok, why = False, error
     elif task["kind"] in ("tool", "chain"):
         ok, why = A.score_tool(task, calls, text)
-        if task["kind"] == "chain" and step1 != task["step1_tool"]:
-            ok, why = False, f"first call was {step1}, expected {task['step1_tool']}"
     elif task["kind"] == "abstain":
         ok, why = A.score_abstain(task, calls, text)
     elif task["kind"] == "code":
@@ -167,19 +150,17 @@ def run_task(arm, cfg, task, client, cache_bust, forced_cap=None):
     else:
         raise ValueError(task["kind"])
 
-    # A reply that stopped exactly at the cap was cut off, and a cut-off reply
-    # scored wrong measures the token budget rather than the model. The first
-    # run of this benchmark truncated 12/12 of the reasoning arm's code tasks
-    # at 2000 tokens and scored them all zero.
-    truncated = hit_ceiling
+    if not ok and why == "no tool call" and trace:
+        why = (f"read via {', '.join(n for n, _ in trace)} then stopped "
+               f"without calling {task.get('gold_tool')}")
     rec.update({
-        "inconclusive": False,
         "success": bool(ok), "why": why, "error": error,
-        "max_tokens_sent": cap, "truncated": truncated,
+        "inconclusive": False,
+        "max_tokens_sent": cap, "truncated": hit_ceiling, "turns": turns,
         "total_s": round(elapsed, 3),
         "prompt_tokens": prompt_t, "cached_tokens": cached_t,
         "completion_tokens": completion_t,
-        "tool_calls": calls,
+        "tool_calls": calls, "tool_trace": trace,
         "cost_inr": P.cost_inr(cfg, prompt_t, cached_t, completion_t),
         "cost_inr_nocache": P.cost_inr(cfg, prompt_t, cached_t, completion_t,
                                        "nocache"),
