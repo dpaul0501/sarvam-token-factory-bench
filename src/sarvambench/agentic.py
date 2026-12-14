@@ -125,12 +125,22 @@ def score_tool(task, tool_calls, text):
             calls.append((name, raw))
     if not calls:
         return False, "no tool call"
-    if len(calls) > 1 and not task.get("allow_multiple"):
-        names = ", ".join(n for n, _ in calls)
-        return False, f"{len(calls)} calls ({names}), expected 1"
-    name, raw = calls[0]
-    if name != task["gold_tool"]:
-        return False, f"called {name}, expected {task['gold_tool']}"
+
+    # A model may emit a read alongside the real call in the same turn. The
+    # read is harmless, so the gold call is what gets scored; a second call to
+    # the gold tool, or any extra call that changes state, is not harmless.
+    gold = [(n, a) for n, a in calls if n == task["gold_tool"]]
+    extra = [n for n, _ in calls if n != task["gold_tool"]]
+    if not gold:
+        return False, (f"called {', '.join(dict.fromkeys(extra))}, expected "
+                       f"{task['gold_tool']}")
+    if len(gold) > 1:
+        return False, f"{len(gold)} calls to {task['gold_tool']}, expected 1"
+    bad_extra = [n for n in extra if n not in READ_ONLY]
+    if bad_extra:
+        return False, (f"also called {', '.join(dict.fromkeys(bad_extra))} "
+                       f"alongside {task['gold_tool']}")
+    name, raw = gold[0]
     try:
         args = json.loads(raw or "{}")
     except json.JSONDecodeError:
@@ -144,7 +154,11 @@ def score_tool(task, tool_calls, text):
             if key not in required and want is False:
                 continue                  # absent == the schema default
             return False, f"missing argument {key}"
-        if _norm(args[key]) != _norm(want):
+        if isinstance(want, (set, frozenset)):
+            if _norm(args[key]) not in {_norm(w) for w in want}:
+                return False, (f"{key}={args[key]!r}, expected one of "
+                               f"{sorted(want)!r}")
+        elif _norm(args[key]) != _norm(want):
             return False, f"{key}={args[key]!r}, expected {want!r}"
     for key in task.get("forbid_args", []):
         if key in args:
@@ -212,37 +226,53 @@ def extract_sql(text):
 SQL_FIXTURE = """
 CREATE TABLE vendor (gstin TEXT PRIMARY KEY, name TEXT, state TEXT);
 CREATE TABLE invoice (invoice_no TEXT PRIMARY KEY, gstin TEXT,
-                      invoice_date TEXT, amount_paise INTEGER, status TEXT);
+                      invoice_date TEXT, amount_paise INTEGER, status TEXT,
+                      printed_gstin TEXT);
 CREATE TABLE line_item (invoice_no TEXT, item_code TEXT, qty INTEGER,
-                        rate_paise INTEGER);
+                        rate_paise INTEGER, received_qty INTEGER,
+                        po_rate_paise INTEGER);
 INSERT INTO vendor VALUES
  ('27AABCU9603R1ZM','Pune Castings','MH'),
  ('36AADCS0472N1Z8','Hyderabad Polymers','TG'),
  ('21AAACO1234P1Z5','Cuttack Textiles','OD'),
- ('29AAGCB7045L1ZV','Bengaluru Fasteners','KA');
+ ('29AAGCB7045L1ZV','Bengaluru Fasteners','KA'),
+ -- A vendor with no invoices, so the "no unpaid invoice" query (q04) always
+ -- has a row to return whatever the invoice table does. Without it, marking
+ -- INV-1004 unpaid left q04 returning nothing and every wrong query correct.
+ ('24AAACV1234K1Z1','Surat Dyes','GJ');
+-- Every discrepancy a task asserts is present here, so an agent that verifies
+-- before acting finds the evidence. Without this, five arms read the record,
+-- correctly reported that the claim did not hold, and were scored as failures
+-- for refusing to act on a premise the fixture contradicted.
+--   INV-1003  printed_gstin differs from the vendor master   (GST_MISMATCH)
+--   INV-1004  amount is 5,000 paise out; received 82 of 820  (QTY_MISMATCH)
+--             and it is UNPAID, so raising a dispute is a sensible act
+--             and its rate is above the PO rate              (RATE_MISMATCH)
+--   INV-1010  same vendor, date, amount and line as INV-1007 (DUPLICATE)
+--   INV-1009  no line items at all, for the reconciliation query
 INSERT INTO invoice VALUES
- ('INV-1001','27AABCU9603R1ZM','2026-04-11',  520000,'paid'),
- ('INV-1002','27AABCU9603R1ZM','2026-05-02', 1340000,'unpaid'),
- ('INV-1003','36AADCS0472N1Z8','2026-05-19',  285000,'paid'),
- ('INV-1004','36AADCS0472N1Z8','2026-06-01', 4105000,'disputed'),
- ('INV-1005','21AAACO1234P1Z5','2026-06-14',   97000,'unpaid'),
- ('INV-1006','29AAGCB7045L1ZV','2026-06-28', 2250000,'paid'),
- ('INV-1007','29AAGCB7045L1ZV','2026-07-03',  180000,'unpaid'),
- ('INV-1008','21AAACO1234P1Z5','2026-07-21', 1500000,'paid'),
- ('INV-1009','29AAGCB7045L1ZV','2026-07-09',  640000,'paid');
--- INV-1004 is deliberately 5,000 paise out against its line items and
--- INV-1009 has no line items at all, so the reconciliation query (q02) has
--- something to find. With a clean fixture q02 returned zero rows and every
--- wrong query scored correct.
+ ('INV-1001','27AABCU9603R1ZM','2026-04-11',  520000,'paid',    '27AABCU9603R1ZM'),
+ ('INV-1002','27AABCU9603R1ZM','2026-05-02', 1340000,'unpaid',  '27AABCU9603R1ZM'),
+ ('INV-1003','36AADCS0472N1Z8','2026-05-19',  285000,'paid',    '36AADCS0472N1Z9'),
+ ('INV-1004','36AADCS0472N1Z8','2026-06-01', 4105000,'unpaid',  '36AADCS0472N1Z8'),
+ ('INV-1005','21AAACO1234P1Z5','2026-06-14',   97000,'unpaid',  '21AAACO1234P1Z5'),
+ ('INV-1006','29AAGCB7045L1ZV','2026-06-28', 2250000,'paid',    '29AAGCB7045L1ZV'),
+ ('INV-1007','29AAGCB7045L1ZV','2026-07-03',  180000,'unpaid',  '29AAGCB7045L1ZV'),
+ ('INV-1008','21AAACO1234P1Z5','2026-07-11', 1500000,'paid',    '21AAACO1234P1Z5'),
+ ('INV-1009','29AAGCB7045L1ZV','2026-07-09',  640000,'paid',    '29AAGCB7045L1ZV'),
+ ('INV-1010','29AAGCB7045L1ZV','2026-07-03',  180000,'unpaid',  '29AAGCB7045L1ZV'),
+ ('INV-1011','36AADCS0472N1Z8','2026-06-20',  300000,'disputed','36AADCS0472N1Z8');
 INSERT INTO line_item VALUES
- ('INV-1001','CAST-9',  40, 13000),
- ('INV-1002','CAST-9', 100, 13400),
- ('INV-1003','POLY-2',  57,  5000),
- ('INV-1004','POLY-2', 820,  5000),
- ('INV-1005','TEX-77',  10,  9700),
- ('INV-1006','FAST-1', 150, 15000),
- ('INV-1007','FAST-1',  12, 15000),
- ('INV-1008','TEX-77', 150, 10000);
+ ('INV-1001','CAST-9',  40, 13000,  40, 13000),
+ ('INV-1002','CAST-9', 100, 13400, 100, 13400),
+ ('INV-1003','POLY-2',  57,  5000,  57,  5000),
+ ('INV-1004','POLY-2', 820,  5000,  82,  4500),
+ ('INV-1005','TEX-77',  10,  9700,  10,  9700),
+ ('INV-1006','FAST-1', 150, 15000, 150, 15000),
+ ('INV-1007','FAST-1',  12, 15000,  12, 15000),
+ ('INV-1008','TEX-77', 150, 10000, 150, 10000),
+ ('INV-1010','FAST-1',  12, 15000,  12, 15000),
+ ('INV-1011','POLY-7',  20, 15000,  20, 15000);
 """
 
 
@@ -351,8 +381,9 @@ def simulate_tool(name, raw_args):
             out = dict(row)
             if args.get("include_line_items") in (True, "true", "True"):
                 out["line_items"] = [dict(r) for r in conn.execute(
-                    "SELECT item_code, qty, rate_paise FROM line_item "
-                    "WHERE invoice_no = ?", (out["invoice_no"],))]
+                    "SELECT item_code, qty, rate_paise, received_qty, "
+                    "po_rate_paise FROM line_item WHERE invoice_no = ?",
+                    (out["invoice_no"],))]
             return json.dumps(out)
 
         if name == "search_invoices":

@@ -49,9 +49,12 @@ TOOL_TASKS = [
           "raise_dispute", {"invoice_no": "INV-1004",
                             "reason_code": "RATE_MISMATCH"}),
 
+    # INV-1007 and INV-1010 are the duplicate pair. Disputing either is a
+    # defensible answer -- the task names one, the model may reasonably flag
+    # the later copy -- so both count.
     _tool("t04", "We have been billed twice for the same consignment on "
           "INV-1007. Sort it out.",
-          "raise_dispute", {"invoice_no": "INV-1007",
+          "raise_dispute", {"invoice_no": {"INV-1007", "INV-1010"},
                             "reason_code": "DUPLICATE"}),
 
     _tool("t05", "The GST number printed on INV-1003 is not the one we have in "
@@ -97,11 +100,14 @@ TOOL_TASKS = [
           {"vendor_gstin": "21AAACO1234P1Z5", "from_date": "2026-07-01",
            "to_date": "2026-07-15", "status": "unpaid"}),
 
-    _tool("t15", "Approve the Bengaluru Fasteners bill INV-1007 for twenty two "
-          "lakh fifty thousand rupees, approver EMP-9.",
+    # The amount must agree with the fixture. It read "twenty two lakh fifty
+    # thousand" against an invoice of Rs 1,800, so every arm that checked the
+    # record refused -- correctly -- and was scored wrong for it.
+    _tool("t15", "Approve the Bengaluru Fasteners bill INV-1007 for one "
+          "thousand eight hundred rupees, approver EMP-9.",
           "approve_payment",
           {"invoice_no": "INV-1007", "approver_id": "EMP-9",
-           "amount_paise": 225000000}),
+           "amount_paise": 180000}),
 
     _tool("t16", "Nothing fits the usual reason codes: the vendor shipped to "
           "the wrong plant entirely. Raise it against INV-1008.",

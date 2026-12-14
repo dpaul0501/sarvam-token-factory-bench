@@ -182,12 +182,23 @@ def test_an_identical_duplicate_call_is_not_punished_twice():
     assert A.score_tool(t, [one, one], "")[0]
 
 
-def test_two_different_calls_are_still_punished():
+def test_a_read_alongside_the_real_call_is_harmless():
+    """A model may fetch the record in the same turn as it acts. The read
+    changes nothing, so the gold call is what gets scored."""
     t = next(x for x in TOOL_TASKS if x["id"] == "t02")
     one = ("approve_payment", json.dumps(
         {"invoice_no": "INV-1002", "approver_id": "EMP-204",
          "amount_paise": 1340000}))
-    assert not A.score_tool(t, [one, ("get_invoice", "{}")], "")[0]
+    assert A.score_tool(t, [("get_invoice", "{}"), one], "")[0]
+
+
+def test_a_second_state_change_alongside_it_is_not_harmless():
+    t = next(x for x in TOOL_TASKS if x["id"] == "t02")
+    one = ("approve_payment", json.dumps(
+        {"invoice_no": "INV-1002", "approver_id": "EMP-204",
+         "amount_paise": 1340000}))
+    assert not A.score_tool(t, [one, ("raise_dispute", "{}")], "")[0]
+    assert not A.score_tool(t, [one, ("approve_payment", '{"x":1}')], "")[0]
 
 
 def test_norm_does_not_equate_a_word_with_a_number():
@@ -207,7 +218,8 @@ def test_simulated_reads_answer_from_the_same_fixture_as_the_sql_tasks():
         "get_invoice", '{"invoice_no":"INV-1004","include_line_items":true}'))
     assert inv["amount_paise"] == 4105000          # the deliberate mismatch
     assert inv["line_items"] == [{"item_code": "POLY-2", "qty": 820,
-                                  "rate_paise": 5000}]
+                                  "rate_paise": 5000, "received_qty": 82,
+                                  "po_rate_paise": 4500}]
     assert json.loads(A.simulate_tool(
         "get_vendor", '{"gstin":"21AAACO1234P1Z5"}'
     ))["items_supplied"] == ["TEX-77"]
@@ -238,3 +250,92 @@ def test_chain_tasks_need_a_prior_read_to_be_answerable():
     c02 = next(t for t in ALL_TASKS if t["id"] == "c02")
     assert "TEX-77" not in c02["user"]
     assert c02["gold_args"]["item_code"] == "TEX-77"
+
+
+# --- the fixture must contain every discrepancy a task asserts -------------
+# Five arms read the record, correctly reported that the claimed problem did
+# not exist, and were scored as failures for refusing to act. A task that
+# asserts a discrepancy the simulated world does not hold is unanswerable by
+# any model that checks.
+
+def _fixture_rows(sql):
+    import sqlite3
+    conn = sqlite3.connect(":memory:")
+    conn.executescript(A.SQL_FIXTURE)
+    try:
+        return conn.execute(sql).fetchall()
+    finally:
+        conn.close()
+
+
+def test_the_gst_mismatch_task_has_a_gst_mismatch_to_find():
+    assert _fixture_rows("SELECT invoice_no FROM invoice "
+                         "WHERE printed_gstin <> gstin") == [("INV-1003",)]
+
+
+def test_the_duplicate_task_has_a_duplicate_to_find():
+    dupes = _fixture_rows(
+        "SELECT invoice_no FROM invoice WHERE (gstin, invoice_date, "
+        "amount_paise) IN (SELECT gstin, invoice_date, amount_paise "
+        "FROM invoice GROUP BY 1,2,3 HAVING COUNT(*) > 1)")
+    assert ("INV-1007",) in dupes and len(dupes) == 2
+
+
+def test_the_quantity_and_rate_tasks_have_their_mismatches_to_find():
+    assert _fixture_rows("SELECT invoice_no FROM line_item "
+                         "WHERE received_qty <> qty") == [("INV-1004",)]
+    assert _fixture_rows("SELECT invoice_no FROM line_item "
+                         "WHERE rate_paise <> po_rate_paise") == [("INV-1004",)]
+
+
+def test_an_approval_task_never_names_an_amount_the_invoice_contradicts():
+    """t15 asked for Rs 22,50,000 against an invoice of Rs 1,800, so 12 of 18
+    arm-reps refused -- correctly -- and were marked wrong."""
+    amounts = dict(_fixture_rows("SELECT invoice_no, amount_paise "
+                                 "FROM invoice"))
+    for t in ALL_TASKS:
+        if t.get("gold_tool") == "approve_payment":
+            inv = t["gold_args"]["invoice_no"]
+            assert t["gold_args"]["amount_paise"] == amounts[inv], t["id"]
+
+
+def test_no_invoice_is_dated_after_the_ledger_says_today_is():
+    assert "Today is 2026-07-15." in __import__(
+        "sarvambench.agentic_tasks", fromlist=["LEDGER"]).LEDGER
+    future = _fixture_rows("SELECT invoice_no FROM invoice "
+                           "WHERE invoice_date > '2026-07-15'")
+    assert future == []
+
+
+def test_no_sql_gold_returns_an_empty_result_set():
+    """A gold query returning nothing makes every wrong query correct."""
+    for t in SQL_TASKS:
+        assert len(_fixture_rows(t["gold_sql"])) > 0, t["id"]
+
+
+def test_a_dispute_target_is_not_already_disputed():
+    """INV-1004 was status 'disputed' while t03 and t12 asked for a dispute to
+    be raised on it, so arms that read the record stopped to say so."""
+    status = dict(_fixture_rows("SELECT invoice_no, status FROM invoice"))
+    for t in ALL_TASKS:
+        if t.get("gold_tool") == "raise_dispute":
+            want = t["gold_args"]["invoice_no"]
+            for inv in (want if isinstance(want, (set, frozenset)) else {want}):
+                assert status[inv] != "disputed", f"{t['id']} -> {inv}"
+
+
+def test_the_world_still_contains_a_disputed_invoice():
+    """t09 searches for disputed bills; an enum value nothing uses is a world
+    the task cannot be asked about."""
+    assert _fixture_rows("SELECT invoice_no FROM invoice "
+                         "WHERE status = 'disputed'") == [("INV-1011",)]
+
+
+def test_a_gold_value_given_as_a_set_accepts_any_member():
+    t = next(x for x in TOOL_TASKS if x["id"] == "t04")
+    assert isinstance(t["gold_args"]["invoice_no"], (set, frozenset))
+    for inv in ("INV-1007", "INV-1010"):
+        assert A.score_tool(t, [("raise_dispute", json.dumps(
+            {"invoice_no": inv, "reason_code": "DUPLICATE"}))], "")[0], inv
+    assert not A.score_tool(t, [("raise_dispute", json.dumps(
+        {"invoice_no": "INV-1001", "reason_code": "DUPLICATE"}))], "")[0]
