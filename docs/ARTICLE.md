@@ -30,11 +30,12 @@ platform works, and each opens a question it cannot settle.
   list. But a tokenizer travels with the model it was trained for, so a buyer
   collects that efficiency only by choosing `sarvam-105b` over GLM or Qwen. *Is
   the model good enough to be chosen?*
-- **Not yet.** Sarvam's self-reported MMLU score replicates under independent
-  testing, but on identical questions its model is the least accurate of the
-  four Token Factory serves, and on the long-horizon agentic work enterprises
-  are actually buying it scores 1.5% where GLM-4.5-Air scores 20.5%. *What
-  closes a gap like that?*
+- **Not yet, and the gap is widest on the work enterprises automate.** Sarvam's
+  self-reported MMLU score replicates under independent testing, but on 44
+  tool-calling, code and SQL tasks run through Token Factory its three arms
+  finish last, second last and third last — 85.6%, 80.8% and 75.0% against
+  GLM-5.3 Flash's 98.5% and DeepSeek V4.1 Flash's 99.2%. *What closes a gap
+  like that?*
 - **The margin is in the two lines nobody is arguing about.** Voice is sold by
   the minute with no reference price anywhere to match, and Indian jurisdiction
   is the one thing no American provider can discount its way into. Both are
@@ -225,11 +226,47 @@ between. Sarvam with reasoning on is off the frontier in all three languages,
 beaten on both counts by Gemma and GLM everywhere and by DeepSeek in English —
 which is to say that in the configuration its published benchmark scores come
 from, Sarvam's model is less accurate and more expensive than models it resells
-to its own customers. The independent numbers agree about the ceiling:
-[Artificial Analysis](https://artificialanalysis.ai/models/sarvam-105b) puts
-Sarvam 105B at 18 on its Intelligence Index against GLM-4.5-Air's 23, and at
-1.5% on Terminal-Bench Hard against 20.5%, and long-horizon agentic work is what
-enterprises are now buying.
+to its own customers.
+
+Multiple choice is not what an enterprise buys. Internal automation is a model
+picking the right tool, filling its arguments from indirect phrasing, declining
+to invent one it was not given, writing code that runs and emitting a dialect a
+parser accepts. So the same six arms ran 44 such tasks against a simulated
+invoice ledger, each scored mechanically and none by another model
+([benchmarks/agentic.py](https://github.com/dpaul0501/sarvam-token-factory-bench/blob/main/benchmarks/agentic.py)).
+
+| pass rate, 44 tasks x 3 repetitions | tool use | refusing to guess | code | SQL | all |
+|---|---:|---:|---:|---:|---:|
+| DeepSeek V4.1 Flash | 100% | 92% | 100% | 100% | **99.2%** |
+| GLM-5.3 Flash | 100% | 100% | 89% | 100% | **98.5%** |
+| Gemma 4 | 96% | 50% | 72% | 100% | **90.2%** |
+| `sarvam-105b` reasoning on | 91% | 83% | 61% | 100% | **85.6%** |
+| `sarvam-105b` reasoning off | 89% | 50% | 69% | 100% | **80.8%** |
+| `sarvam-105b-conversations` | 89% | 33% | 44% | 83% | **75.0%** |
+
+Sarvam's three arms take the bottom three places, and the margin is wider than
+the eleven points MMLU showed. Two columns carry most of it. The code column is
+one: the reasoning arm passes 61% of tasks whose tests any correct program
+satisfies, and twice generated 32,000 tokens without finishing. The column
+headed "refusing to guess" is the other, and it is the one a buyer should read
+first. Four tasks withhold a required argument — an approval with no approver
+named — and the right move is to ask for it. `sarvam-105b-conversations`
+invented the value and called the payment tool anyway in 8 attempts out of 12,
+reasoning off in 6, and Gemma in 6; GLM did it in none. The invented approvers
+were `"user"`, `"EMP-9"` and `"operations-assistant"`, on a tool whose own
+description says the approval is irreversible.
+
+The result that bears on the moat is in the two Indic columns. All six arms
+answer the four English tool tasks correctly, every time. Restate those same
+four in Hindi and Telugu, with identical gold answers, and the three imported
+models stay at 100% while all three Sarvam arms fall — to 92%, 75% and 75% in
+Hindi, and 75%, 67% and 58% in Telugu. Asked in Telugu to flag a rate mismatch,
+two Sarvam arms found it, named `RATE_MISMATCH` in Telugu, and then called
+nothing; a third asked for the invoice number it had already been given. GLM
+verified the discrepancy, explained it in Telugu, and raised the dispute. The
+tokenizer makes Telugu cheaper to process on Sarvam's model than on anyone's.
+It does not make Sarvam's model better at doing anything with it, and on this
+evidence the model is worse.
 
 So the honest sentence for a buyer is that the most accurate Indian-language
 answer is DeepSeek's, which Sarvam will sell at a margin, and the cheapest
@@ -356,13 +393,14 @@ follows from the serving business:
   direct cause of the Pareto result above. An adaptive effort setting would put
   Sarvam on the frontier in the configuration it advertises. This is the most
   fixable item here.
-- **A track on the work enterprises automate.** Reasoning, tool-calling, code
-  and domain-specific languages are where internal automation is won, and Sarvam
-  publishes nothing on any of them; its one public agentic number is 1.5% on
-  Terminal-Bench Hard. The opening here is not a bigger model. It is a small,
-  fast one that decides rather than converses — classify this, route that, call
-  this API — which is a product the fleet is already shaped to serve cheaply,
-  and which a 105B general model is the wrong size to be.
+- **A track on the work enterprises automate.** Sarvam publishes no benchmark
+  on tool use, code or domain-specific languages, and the measurement above says
+  why that matters: its best arm trails GLM by thirteen points on exactly that
+  work, and loses most of the ground on refusing to guess and on code. The
+  opening is not a bigger model. It is a small, fast one that decides rather
+  than converses — classify this, route that, call this API — a product the
+  fleet is already shaped to serve cheaply, and one a 105B general model is the
+  wrong size to be.
 - **Parity on everything that is not price.** Cost parity is settled to the
   cent; latency, sustained throughput under concurrency and error rates at load
   are not, and this exercise could not settle them without paid accounts on four
@@ -465,6 +503,21 @@ identical treatment, so comparisons between models and between languages hold.
 Intervals are Wilson score intervals; paired comparisons use the exact McNemar
 test with Holm–Bonferroni correction within each family.
 
+**Tool use, code and SQL.** 44 tasks across six arms and three repetitions,
+792 replies for ₹64.52. Each task runs as an agent loop of at most five turns:
+read-only tools are answered from a SQLite fixture, so a model may check a
+record before changing it and still be scored on what it does, not on whether it
+acts in one shot. Every score is mechanical and none is a model's opinion of
+another model — a tool call is compared to a gold name and argument set by
+value rather than by JSON spelling, generated Python runs against hidden unit
+tests in a sandbox, SQL runs against the fixture and is compared by result set,
+and JSON is checked field by field. Replies cut off at the 32,000-token ceiling
+are retried at 64,000 and, if cut off again, excluded as inconclusive rather
+than scored wrong: seven were, five of them DeepSeek's. The test suite asserts
+that each code task is solvable, that no gold query returns an empty set, and
+that the fixture actually contains every discrepancy a task asserts — each of
+those guards exists because its absence had already produced a wrong number.
+
 **Cross-provider prices.** Every figure is from the provider's own pricing page
 on 11 December 2026 — Sarvam, Together, Fireworks, Novita and DeepInfra — with
 the source URL for each recorded in the repository. Aggregator and vendor-blog
@@ -487,9 +540,17 @@ change; the DeepSeek figures did. Every arm runs on Sarvam's own infrastructure,
 so the comparison against Together, Fireworks, Novita and DeepInfra is of
 published prices only — no request was sent to any of them, nothing here measures
 their latency or throughput, and nothing here adjudicates the JarvisLabs
-comparison. MMLU measures recall of knowledge under a fixed format, which is not what
-enterprises buy; the agentic and long-horizon claims here rest on Artificial
-Analysis' published scores rather than on anything measured in this run.
+comparison. The agentic result is measured here, but it is not Terminal-Bench:
+these are 44 tasks of at most five turns against a simulated ledger, so nothing
+in it speaks to long-horizon work, recovery from a bad tool result, or a real
+system's error modes. Four tasks per cell in the Hindi and Telugu columns is a
+small sample; the pattern is consistent across all three Sarvam arms and absent
+from all three comparators, which is the reason it is reported, not a
+significance test. The Telugu instruction to flag a rate mismatch uses a verb
+that can also mean "identify", so an arm that diagnosed the mismatch and
+reported it has a defensible reading of the literal request; the English
+wording is unambiguous and every arm passed it. Errors and timeouts are counted
+as failures, which costs the reasoning arm two code tasks.
 Serving precision is not published by Sarvam, so two providers
 quoting one model name may not be serving the same artefact. The test client was not in
 an Indian datacentre, so only paired within-run latency differences mean
@@ -507,7 +568,7 @@ harness supports it.
 - AIM Research, [The Indic Token Tax](https://analyticsindiamag.com/ai-news/aim-research-publishes-indic-token-tax-benchmark) — 19 tokenizer families across 12 Indian languages; the benchmark that places BharatGen and Chariot ahead of Sarvam
 - Janakiram MSV, [India Can Train A Sovereign Model But Still Cannot Prove It Works](https://www.forbes.com/sites/janakirammsv/2026/03/07/india-can-train-a-sovereign-model-but-still-cannot-prove-it-works/), Forbes, 7 Mar 2026
 - Janakiram MSV, [India's Sovereign AI Trap](https://www.forbes.com/sites/janakirammsv/2026/02/23/indias-sovereign-ai-trap-national-pride-meets-developer-pragmatism/), Forbes, 23 Feb 2026
-- [Artificial Analysis: Sarvam 105B](https://artificialanalysis.ai/models/sarvam-105b) — Intelligence Index, Terminal-Bench Hard, AA-Omniscience
+- [Artificial Analysis: Sarvam 105B](https://artificialanalysis.ai/models/sarvam-105b) — Intelligence Index, Terminal-Bench Hard, AA-Omniscience; corroborates the direction of the agentic result measured here, on a different protocol
 - [FLORES-200](https://github.com/facebookresearch/flores/tree/main/flores200) — the parallel corpus behind every fertility number here
 - [Global-MMLU](https://huggingface.co/datasets/CohereLabs/Global-MMLU) — the translated MMLU release behind the accuracy table
 - [sarvamai/sarvam-105b](https://huggingface.co/sarvamai/sarvam-105b) and [google/gemma-3-27b-it](https://huggingface.co/google/gemma-3-27b-it) — the tokenizer files compared above

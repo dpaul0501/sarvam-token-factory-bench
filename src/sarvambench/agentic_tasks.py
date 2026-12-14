@@ -420,9 +420,12 @@ SQL_TASKS = [
             GROUP BY i.invoice_no, i.amount_paise
             HAVING COALESCE(SUM(l.qty * l.rate_paise), 0) <> i.amount_paise"""),
 
-    _sql("q03", "For each state, the number of paid invoices and the total "
-         "paid amount in paise, ordered by total descending then state "
-         "ascending.",
+    # "For each state" was ambiguous once a vendor with no invoices existed:
+    # a LEFT JOIN returning Gujarat with zero is a defensible reading, and one
+    # arm was marked wrong for it 3 times out of 3. The scope is now stated.
+    _sql("q03", "For each state that has at least one paid invoice, the "
+         "number of paid invoices and the total paid amount in paise, "
+         "ordered by total descending then state ascending.",
          """SELECT v.state, COUNT(*) AS n, SUM(i.amount_paise) AS total
             FROM invoice i JOIN vendor v ON v.gstin = i.gstin
             WHERE i.status = 'paid'
