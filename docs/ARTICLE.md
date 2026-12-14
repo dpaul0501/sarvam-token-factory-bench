@@ -37,8 +37,9 @@ platform works, and each opens a question it cannot settle.
   closes a gap like that?*
 - **The margin is in the two lines nobody is arguing about.** Voice is sold by
   the minute with no reference price anywhere to match, and Indian jurisdiction
-  is the one thing no American provider can discount its way into. *Is Sarvam
-  selling either of them hard enough?*
+  is the one thing no American provider can discount its way into. Both are
+  bought as products rather than compared as components. *Is a workload and a
+  jurisdiction enough, when the buyer is consolidating a stack?*
 
 ## On rented models there is no price to win on
 
@@ -252,10 +253,11 @@ comparison-shop, which removes the discipline that makes the first finding true;
 the tokenizer advantage stops being a discount passed to the customer and
 becomes margin Sarvam keeps. One minute of Voice Agents earns what 140,000
 output tokens of Sarvam 105B would, and a one-minute spoken exchange consumes
-nothing close to that. Nor is there an open-weight substitute waiting to
-collapse the price: text inference is a commodity because excellent open models
-keep arriving and every provider hosts them the same afternoon, and nobody is
-publishing a strong open Odia text-to-speech model. None of the four comparators
+nothing close to that. No open-weight substitute is waiting to collapse the
+price: text inference is a commodity because excellent open models keep arriving
+and every provider hosts them the same afternoon, and no strong open Odia
+text-to-speech model has been published so far — which is a shelf life, not a
+law. None of the four comparators
 prices Indian-language speech at all.
 
 The second line is jurisdiction, which is narrower than "sovereignty" implies.
@@ -269,6 +271,18 @@ procurement requirement rather than a preference, and the one thing no amount of
 discounting from Oregon can match. Fireworks and DeepInfra state their data
 posture on the same page as their prices. Sarvam's price list says nothing about
 retention, residency or audit.
+
+Both lines share a limit. Voice Agents is bought whole — one workload, one rate
+per minute, nothing inside it to price-compare. The text model is bought as a
+component, and components get compared across the whole stack. Most
+Indian-language automation is internal work rather than customer conversation: a
+team reads a Telugu invoice, decides what it is, calls three internal APIs, and
+emits valid SQL or a config file. It evaluates a vendor against that whole
+sequence, not against the Telugu step. Language is one layer of it, and nobody
+buys one layer and assembles the rest, because consolidating on a single vendor
+is most of the reason to pick one. Indian-language competence gets Sarvam onto
+the shortlist; reasoning, tool-calling and code decide the deal, and that is
+where its measured position is weakest.
 
 ## Why serve other people's models at all
 
@@ -334,7 +348,7 @@ industrial capacity — clusters, pipelines, evaluation harnesses, failed runs
 nobody writes up — not a publication record. Papers are the exhaust; the
 throughput is the engine.
 
-Four things short of a second training run would move the argument, and none
+Five things short of a second training run would move the argument, and none
 follows from the serving business:
 
 - **A reasoning configuration that is not self-defeating.** Emitting 1,983
@@ -342,6 +356,13 @@ follows from the serving business:
   direct cause of the Pareto result above. An adaptive effort setting would put
   Sarvam on the frontier in the configuration it advertises. This is the most
   fixable item here.
+- **A track on the work enterprises automate.** Reasoning, tool-calling, code
+  and domain-specific languages are where internal automation is won, and Sarvam
+  publishes nothing on any of them; its one public agentic number is 1.5% on
+  Terminal-Bench Hard. The opening here is not a bigger model. It is a small,
+  fast one that decides rather than converses — classify this, route that, call
+  this API — which is a product the fleet is already shaped to serve cheaply,
+  and which a 105B general model is the wrong size to be.
 - **Parity on everything that is not price.** Cost parity is settled to the
   cent; latency, sustained throughput under concurrency and error rates at load
   are not, and this exercise could not settle them without paid accounts on four
@@ -358,14 +379,24 @@ follows from the serving business:
   Face downloads in its first two days and BharatGen's Param-1 drew twelve on
   AIKosh. A model nobody runs feeds nothing back.
 
-Two clocks run against all of this: the licences are tightening — GLM-5.3 left
+Three clocks run against all of this. The licences are tightening: GLM-5.3 left
 MIT in August 2026 for terms requiring security review of large serving
 operators, and Kimi K3 now requires negotiation above $20M of revenue in any
-twelve months — and the economics are thinning: open weights reached roughly 78%
+twelve months. The economics are thinning: open weights reached roughly 78%
 of tokens on OpenRouter by late November 2026 but about a quarter of spend, and
 in enterprise 19% of tokens against 4% of spend, down from 6%. A volume business
 with a shrinking revenue share, resting on licences its suppliers are revising,
 can fund a model lab for several years without becoming one.
+
+The third clock runs on the moat itself. Hindi has already gone — Gemma matches
+Sarvam's fertility there and two models Sarvam resells answer Hindi questions
+more accurately than Sarvam's own. Nothing about Telugu or Odia is permanent
+either; the advantage exists because the data does not, and Param-1 and Indic
+Shift already tokenize Indian languages more efficiently than Sarvam. A
+tokenizer edge survives until a lab with more compute decides the corpus is
+worth assembling, and voice traffic in those languages is exactly the corpus. The
+moat is a head start measured in model generations, which is why what Sarvam
+does with the traffic matters more than that it has it.
 
 The pricing advantage has a dated test attached: the introductory rates on
 `sarvam-105b` expire at the end of 2026. If Indic pricing drifts back toward the
@@ -389,7 +420,10 @@ scale Sarvam has run through exactly once — and it is still ahead of them. The
 as one is what both sides of the argument get wrong: those models are priced at
 a number Sarvam does not control and earns no defensible margin on. The business
 is the one model Sarvam owns, the languages no foreign lab will optimise for,
-voice sold by the minute, and inference under Indian law. On the evidence here,
+voice sold by the minute, and inference under Indian law — and three of those
+four are collected only by a buyer who chose Sarvam's model over GLM's, which
+nothing in the reasoning, code or tool-calling numbers yet gives them a reason to
+do. On the evidence here,
 Token Factory is the right step, and the easier of the two. The 1.4 billion
 people this was undertaken for will judge it on the second training run, not on
 the catalogue.
