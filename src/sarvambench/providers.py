@@ -68,7 +68,7 @@ TOKEN_FACTORY = {
     "gemma4": {
         **_SARVAM, "model": "gemma4",
         "price_per_1m": {"input": 35.0, "cached_input": 10.0, "output": 90.0},
-        "label": "Gemma 4 31B",
+        "label": "Gemma 4",
         "note": "PRICE CONTROL: third-party model whose price moved -3.1% "
                 "Aug->Dec 2026 while sarvam-105b moved -65.8%.",
     },

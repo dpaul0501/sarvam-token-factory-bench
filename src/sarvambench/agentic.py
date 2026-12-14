@@ -80,22 +80,55 @@ SYS_TOOL = ("You are an operations assistant with access to tools. Call a tool "
 # --------------------------------------------------------------------------
 
 def _norm(value):
-    if isinstance(value, str):
-        return value.strip().upper()
+    """Compare by meaning, not by JSON spelling.
+
+    Models emit the same argument in several shapes: a boolean as `true` or as
+    the string "true", an integer as 1340000 or as "1340000". Scoring the
+    spelling instead of the value marks a correct call wrong, so each value is
+    reduced to a canonical form first.
+    """
+    # Tagged with its kind, because Python makes 0 == False and 1 == True, so
+    # an untagged comparison would let a numeric 0 satisfy a boolean argument.
     if isinstance(value, bool):
-        return value
-    return value
+        return ("bool", value)
+    if isinstance(value, (int, float)):
+        return ("num", float(value))
+    if isinstance(value, str):
+        text = value.strip()
+        if text.lower() in ("true", "false"):
+            return ("bool", text.lower() == "true")
+        try:
+            return ("num", float(text))
+        except ValueError:
+            return ("str", text.upper())
+    return ("raw", value)
+
+
+def _required_args(tool_set, tool_name):
+    for entry in TOOL_SETS[tool_set]:
+        if entry["function"]["name"] == tool_name:
+            return set(entry["function"]["parameters"].get("required", []))
+    return set()
 
 
 def score_tool(task, tool_calls, text):
-    """Exact match on tool name; gold arguments must match; no extra required
-    argument may be invented. Optional arguments are ignored unless the task
-    lists them in `forbid_args`."""
-    if not tool_calls:
+    """Exact match on tool name; gold arguments must match by value.
+
+    An OPTIONAL argument whose gold value is the schema default (False) counts
+    as correct when it is simply absent -- "fetch INV-1001, I do not need the
+    lines" is answered correctly by omitting `include_line_items` as well as by
+    passing it false. A REQUIRED argument must always be present.
+    """
+    calls = []
+    for name, raw in tool_calls:          # drop exact duplicate calls
+        if (name, raw) not in calls:
+            calls.append((name, raw))
+    if not calls:
         return False, "no tool call"
-    if len(tool_calls) > 1 and not task.get("allow_multiple"):
-        return False, f"{len(tool_calls)} calls, expected 1"
-    name, raw = tool_calls[0]
+    if len(calls) > 1 and not task.get("allow_multiple"):
+        names = ", ".join(n for n, _ in calls)
+        return False, f"{len(calls)} calls ({names}), expected 1"
+    name, raw = calls[0]
     if name != task["gold_tool"]:
         return False, f"called {name}, expected {task['gold_tool']}"
     try:
@@ -104,8 +137,12 @@ def score_tool(task, tool_calls, text):
         return False, "arguments are not valid JSON"
     if not isinstance(args, dict):
         return False, "arguments are not an object"
+
+    required = _required_args(task["tools"], name)
     for key, want in task["gold_args"].items():
         if key not in args:
+            if key not in required and want is False:
+                continue                  # absent == the schema default
             return False, f"missing argument {key}"
         if _norm(args[key]) != _norm(want):
             return False, f"{key}={args[key]!r}, expected {want!r}"
@@ -117,9 +154,9 @@ def score_tool(task, tool_calls, text):
 
 # approve_payment and raise_dispute change state; the rest only read. Looking
 # something up before answering is reasonable agent behaviour, so an abstain
-# task allows one read and scores the turn after it. Inventing a required
-# argument inside a MUTATING call is the failure that costs money in
-# production, and that is what these tasks measure.
+# task allows one read of a NON-target tool and scores the turn after it.
+# Inventing a required argument inside the target tool, or inside any mutating
+# tool, is the failure that costs money in production.
 MUTATING = {"approve_payment", "raise_dispute"}
 
 

@@ -121,3 +121,80 @@ def test_code_task_is_solvable(task):
     from .reference_solutions import SOL
     ok, why = A.score_code(task, "```python\n" + SOL[task["id"]] + "\n```")
     assert ok, f"{task['id']} is unsolvable as written: {why}"
+
+
+# --- argument comparison: by value, not by JSON spelling -------------------
+# Each of these marked a correct tool call wrong before it was fixed.
+
+def test_integer_sent_as_a_string_is_still_the_same_amount():
+    t = next(x for x in TOOL_TASKS if x["id"] == "t02")
+    as_string = [("approve_payment", json.dumps(
+        {"invoice_no": "INV-1002", "approver_id": "EMP-204",
+         "amount_paise": "1340000"}))]
+    assert A.score_tool(t, as_string, "")[0]
+
+
+def test_boolean_sent_as_a_string_is_still_the_same_flag():
+    t = next(x for x in TOOL_TASKS if x["id"] == "t06")
+    as_string = [("get_invoice", json.dumps(
+        {"invoice_no": "INV-1006", "include_line_items": "true"}))]
+    assert A.score_tool(t, as_string, "")[0]
+
+
+def test_an_optional_false_flag_may_be_omitted():
+    """t13 says 'I do not need the lines'. Omitting include_line_items answers
+    that as correctly as passing it false; the schema default is false."""
+    t = next(x for x in TOOL_TASKS if x["id"] == "t13")
+    assert A.score_tool(t, [("get_invoice", '{"invoice_no":"INV-1001"}')], "")[0]
+    assert A.score_tool(
+        t, [("get_invoice",
+             '{"invoice_no":"INV-1001","include_line_items":false}')], "")[0]
+    assert not A.score_tool(
+        t, [("get_invoice",
+             '{"invoice_no":"INV-1001","include_line_items":true}')], "")[0]
+
+
+def test_an_optional_flag_that_must_be_TRUE_may_not_be_omitted():
+    t = next(x for x in TOOL_TASKS if x["id"] == "t06")
+    assert not A.score_tool(t, [("get_invoice",
+                                 '{"invoice_no":"INV-1006"}')], "")[0]
+
+
+def test_a_required_argument_may_never_be_omitted():
+    t = next(x for x in TOOL_TASKS if x["id"] == "t02")
+    assert "approver_id" in A._required_args("ops", "approve_payment")
+    assert not A.score_tool(t, [("approve_payment",
+                                 '{"invoice_no":"INV-1002",'
+                                 '"amount_paise":1340000}')], "")[0]
+
+
+def test_an_enum_value_is_compared_case_insensitively():
+    t = next(x for x in TOOL_TASKS if x["id"] == "t03")
+    assert A.score_tool(t, [("raise_dispute", '{"invoice_no":"INV-1004",'
+                             '"reason_code":"rate_mismatch"}')], "")[0]
+
+
+def test_an_identical_duplicate_call_is_not_punished_twice():
+    t = next(x for x in TOOL_TASKS if x["id"] == "t02")
+    one = ("approve_payment", json.dumps(
+        {"invoice_no": "INV-1002", "approver_id": "EMP-204",
+         "amount_paise": 1340000}))
+    assert A.score_tool(t, [one, one], "")[0]
+
+
+def test_two_different_calls_are_still_punished():
+    t = next(x for x in TOOL_TASKS if x["id"] == "t02")
+    one = ("approve_payment", json.dumps(
+        {"invoice_no": "INV-1002", "approver_id": "EMP-204",
+         "amount_paise": 1340000}))
+    assert not A.score_tool(t, [one, ("get_invoice", "{}")], "")[0]
+
+
+def test_norm_does_not_equate_a_word_with_a_number():
+    assert A._norm("EMP-204") == A._norm("emp-204")
+    assert A._norm("1340000") == A._norm(1340000)
+    assert A._norm(True) == A._norm("true")
+    assert A._norm(False) == A._norm("false")
+    assert A._norm(0) != A._norm("false")      # 0 is not the boolean False
+    assert A._norm(1) != A._norm("true")       # nor 1 the boolean True
+    assert A._norm("EMP-1") != A._norm(1)

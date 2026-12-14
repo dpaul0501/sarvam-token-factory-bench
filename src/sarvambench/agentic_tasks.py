@@ -28,7 +28,7 @@ def _tool(tid, user, gold_tool, gold_args, forbid=(), category="tool",
     return {"id": tid, "kind": "tool", "category": category, "script": script,
             "tools": "ops", "user": (LEDGER + "\n\n" + user) if ledger else user,
             "gold_tool": gold_tool, "gold_args": gold_args,
-            "forbid_args": list(forbid), "max_tokens": 400}
+            "forbid_args": list(forbid), "max_tokens": 3000}
 
 
 TOOL_TASKS = [
@@ -126,7 +126,7 @@ def _abstain(tid, user, must_mention, read_result, target_tool):
             "script": "latin", "tools": "ops",
             "user": LEDGER + "\n\n" + user,
             "must_mention": must_mention, "read_result": read_result,
-            "target_tool": target_tool, "max_tokens": 400}
+            "target_tool": target_tool, "max_tokens": 3000}
 
 
 ABSTAIN_TASKS = [
@@ -161,7 +161,7 @@ ABSTAIN_TASKS = [
 
 CHAIN_TASKS = [
     {"id": "c01", "kind": "chain", "category": "chain", "script": "latin",
-     "tools": "ops", "max_tokens": 400,
+     "tools": "ops", "max_tokens": 3000,
      "user": LEDGER + "\n\nFind the unpaid Cuttack Textiles invoice from June "
                       "and approve it. I am EMP-77.",
      "step1_tool": "search_invoices",
@@ -175,7 +175,7 @@ CHAIN_TASKS = [
      "forbid_args": []},
 
     {"id": "c02", "kind": "chain", "category": "chain", "script": "latin",
-     "tools": "ops", "max_tokens": 400,
+     "tools": "ops", "max_tokens": 3000,
      "user": LEDGER + "\n\nLook up GSTIN 21AAACO1234P1Z5, then give me the "
                       "stock position for the item code that appears on their "
                       "bills.",
@@ -241,7 +241,7 @@ SYS_CODE = ("You are a senior Python engineer. Reply with one fenced ```python "
 def _code(tid, user, tests):
     return {"id": tid, "kind": "code", "category": "code", "script": "latin",
             "system": SYS_CODE, "user": user, "tests": tests,
-            "max_tokens": 1400}
+            "max_tokens": 9000}
 
 
 CODE_TASKS = [
@@ -414,7 +414,7 @@ def _sql(tid, user, gold):
     return {"id": tid, "kind": "sql", "category": "sql", "script": "latin",
             "system": SYS_SQL,
             "user": f"Schema:\n{SQL_SCHEMA}\n\n{user}",
-            "gold_sql": gold, "max_tokens": 700}
+            "gold_sql": gold, "max_tokens": 4000}
 
 
 SQL_TASKS = [
@@ -510,7 +510,7 @@ def _check_j02(p):
 
 JSON_TASKS = [
     {"id": "j01", "kind": "json", "category": "json", "script": "devanagari",
-     "system": SYS_JSON, "max_tokens": 900, "check": _check_j01,
+     "system": SYS_JSON, "max_tokens": 4000, "check": _check_j01,
      "user": """इस बिल को नीचे दिए गए ढाँचे में JSON बनाइए।
 
 चालान संख्या INV-2291, दिनांक 19 मई 2026, विक्रेता GSTIN 36AADCS0472N1Z8।
@@ -524,7 +524,7 @@ Schema: {"invoice_no": string, "gstin": string, "invoice_date": "YYYY-MM-DD",
 All money fields are in paise, as integers."""},
 
     {"id": "j02", "kind": "json", "category": "json", "script": "latin",
-     "system": SYS_JSON, "max_tokens": 900, "check": _check_j02,
+     "system": SYS_JSON, "max_tokens": 4000, "check": _check_j02,
      "user": """Turn this policy into config.
 
 "Quantity mismatches only need a ticket once the invoice is over fifty thousand
