@@ -1,6 +1,6 @@
 # Sarvam's Token Factory: Distraction or the Right Step?
 
-### The IndiaAI Mission backed Sarvam with 4,096 GPUs to build India's sovereign foundation model. In November Sarvam also became an inference provider, mostly for models it did not train. Can it win that business? Inference is a commodity with published prices, so the question has an answer: five providers' rate cards, 4,600 requests through Token Factory, 13,156 sentences of tokenizer analysis and an independent accuracy pass.
+### The IndiaAI Mission backed Sarvam with 4,096 GPUs to build India's sovereign foundation model. In November Sarvam also became an inference provider, mostly for models it did not train. Was that the right move? Inference is sold at published prices, so part of the answer is already on the internet and the rest can be measured by running the thing: five providers' rate cards, 4,600 requests through Token Factory, 792 agent runs on tool use, code and SQL, 13,156 sentences of tokenizer analysis and an independent accuracy pass.
 
 The same open-weight models run on a dozen platforms at published prices, and a
 buyer can move between them in an afternoon. In November, Sarvam AI entered that
@@ -12,13 +12,21 @@ soil.
 
 Most of the argument since has been about sovereignty: six of the eight models
 on Token Factory at launch came from Chinese labs, and the compute was committed
-for a model of India's own. Whether serving imported weights serves that mission
-turns on judgments no outsider can settle. The commercial question can be
-settled, because every number it turns on is published. Can Sarvam win in commodity inference, and if
-so, where?
+for a model of India's own. Whether serving imported weights honours that mission
+turns on judgments no outsider can settle, and this article does not try.
 
-The experiment points to four findings. Each explains something about how the
-platform works, and each opens a question it cannot settle.
+The commercial decision can be settled. Inference is sold at published prices, so
+most of what the decision turns on is already on the internet, and the rest can be
+measured by running the platform and reading the bill. **This article tries to
+answer one question: was becoming an inference provider the right move for
+Sarvam?**
+
+A move like that is right if it does one of two things — pay for itself, or build
+what Sarvam needs next. So the question splits in two, and everything below
+belongs to one half or the other.
+
+**Does the business pay?** Four measurements answer that, and each one forces the
+next.
 
 - **On models it did not train, Sarvam matches the world's price exactly and
   cannot beat it.** Divide its rupee rate for GLM-5.3 Flash by the dollar rate
@@ -34,13 +42,28 @@ platform works, and each opens a question it cannot settle.
   self-reported MMLU score replicates under independent testing, but on 44
   tool-calling, code and SQL tasks run through Token Factory its three arms
   finish last, second last and third last — 85.6%, 80.8% and 75.0% against
-  GLM-5.3 Flash's 98.5% and DeepSeek V4.1 Flash's 99.2%. *What closes a gap
-  like that?*
-- **The margin is in the two lines nobody is arguing about.** Voice is sold by
-  the minute with no reference price anywhere to match, and Indian jurisdiction
-  is the one thing no American provider can discount its way into. Both are
-  bought as products rather than compared as components. *Is a workload and a
-  jurisdiction enough, when the buyer is consolidating a stack?*
+  GLM-5.3 Flash's 98.5% and DeepSeek V4.1 Flash's 99.2%. *Then is there margin
+  anywhere that does not wait on the model being picked?*
+- **Yes, in the two lines nobody is arguing about.** Voice is sold by the minute
+  with no reference price anywhere to match, and Indian jurisdiction is the one
+  thing no American provider can discount its way into. Both are bought whole,
+  as products, rather than compared as components — which is exactly why the
+  first measurement does not bite on them. *So the business pays, narrowly, on
+  two lines out of the whole catalogue.*
+
+**Does it build what Sarvam needs next?** Partly, and not the part that costs
+money. Serving teaches kernels, numerics, scheduling and failure handling under
+real load, and Sarvam is visibly good at it — a 99.7% cache hit on its own
+weights where an imported model reaches 83.3%, on the same hardware. What serving
+never touches is the data mixture, the post-training stack, the RL environments
+and the ablations that choose them, which is where a second training run is won
+and where the money goes. Worse, a fleet earning revenue has a utilisation target,
+and experiments are the first thing a utilisation target kills.
+
+Those two answers are the whole article. Several other things turned up along the
+way — the harness's own defects, how the reasoning configuration spends its
+tokens, what the August price history shows — and they appear below only where
+they bear on the decision. The rest is left for somewhere else.
 
 ## On rented models there is no price to win on
 
@@ -321,6 +344,35 @@ is most of the reason to pick one. Indian-language competence gets Sarvam onto
 the shortlist; reasoning, tool-calling and code decide the deal, and that is
 where its measured position is weakest.
 
+## Voice is the right bet about India and the wrong bet about the task
+
+The strongest thing in Sarvam's positioning is that it understood what Indians
+will do with a computer. Typing Telugu or Devanagari on a phone means a
+transliteration scheme or a layout almost nobody was taught; speaking requires
+neither. For the users this mission is actually about, voice is not a feature on
+top of the product — it is the only interface that was ever going to work. Sarvam
+built for that early, prices it by the minute, is the only one of the five
+providers here that prices Indian-language speech at all, and holds the one line
+on its rate card with volume tiers to sign. On the question of how India will
+reach a model, Sarvam is right and the American providers have not noticed the
+question exists.
+
+What the bet does not cover is what happens after the model has heard you. Voice
+is the interface; the task is still the task. An agent that understands a spoken
+Telugu complaint perfectly, then invents an approver's name and calls the payment
+API, has not helped anyone — and that is the measured behaviour, eight times in
+twelve, from the arm Sarvam ships for conversations. MMLU has the same blind
+spot from the other direction: it asks what a model knows, and the buyer is
+asking what it can finish. Both numbers sit one step away from the thing being
+purchased. Reaching the user in their own language and completing the user's work
+are separate engineering problems, and Sarvam has solved the first one better
+than anybody and has not yet solved the second.
+
+That closes the first question. The business pays — on voice, on jurisdiction,
+and on nothing in the catalogue of rented models, which is a thinner answer than
+the launch implied but not a no. Which leaves the second question, and it is the
+one that decides whether the thin answer was worth having.
+
 ## Why serve other people's models at all
 
 Training runs are bursty — months of preparation, weeks of saturation, then
@@ -397,30 +449,6 @@ first thing a utilisation target kills. The serving business pays for the GPUs
 and competes with the research for them, and which way that competition resolves
 is the single fact that will decide whether Sarvam's second model is better than
 its first. Nothing on the price list tells you.
-
-## Voice is the right bet about India and the wrong bet about the task
-
-The strongest thing in Sarvam's positioning is that it understood what Indians
-will do with a computer. Typing Telugu or Devanagari on a phone means a
-transliteration scheme or a layout almost nobody was taught; speaking requires
-neither. For the users this mission is actually about, voice is not a feature on
-top of the product — it is the only interface that was ever going to work. Sarvam
-built for that early, prices it by the minute, is the only one of the five
-providers here that prices Indian-language speech at all, and holds the one line
-on its rate card with volume tiers to sign. On the question of how India will
-reach a model, Sarvam is right and the American providers have not noticed the
-question exists.
-
-What the bet does not cover is what happens after the model has heard you. Voice
-is the interface; the task is still the task. An agent that understands a spoken
-Telugu complaint perfectly, then invents an approver's name and calls the payment
-API, has not helped anyone — and that is the measured behaviour, eight times in
-twelve, from the arm Sarvam ships for conversations. MMLU has the same blind
-spot from the other direction: it asks what a model knows, and the buyer is
-asking what it can finish. Both numbers sit one step away from the thing being
-purchased. Reaching the user in their own language and completing the user's work
-are separate engineering problems, and Sarvam has solved the first one better
-than anybody and has not yet solved the second.
 
 ## What would have to change
 
@@ -518,21 +546,24 @@ internet's training data are the mission, and then you discover you need a
 business that pays for the GPUs. Token Factory
 is that business, and the imported models are the rent on it.
 
-Sarvam has built the most cost-effective
-Indian-language inference in the world and has not yet built a model worth
-routing to it over GLM. The first was hard engineering and is done; the second
-is hard engineering of a different kind — data, experiments and clusters at a
-scale Sarvam has run through exactly once — and it is still ahead of them. The catalogue is not the business, and reading it
-as one is what both sides of the argument get wrong: those models are priced at
-a number Sarvam does not control and earns no defensible margin on. The business
-is the one model Sarvam owns, the languages no foreign lab will optimise for,
-voice sold by the minute, and inference under Indian law — and three of those
-four are collected only by a buyer who chose Sarvam's model over GLM's, which
-nothing in the reasoning, code or tool-calling numbers yet gives them a reason to
-do. On the evidence here,
-Token Factory is the right step, and the easier of the two. The 1.4 billion
-people this was undertaken for will judge it on the second training run, not on
-the catalogue.
+Sarvam has built the most cost-effective Indian-language inference in the world
+and has not yet built a model worth routing to it over GLM. The first was hard
+engineering and it is done; the second is hard engineering of a different kind,
+and Sarvam has been through it exactly once.
+
+So, the question this started with. Was becoming an inference provider the right
+move? Yes — on both counts, thinly. It pays, on voice and on jurisdiction and on
+nothing in the rented catalogue, because those models are priced at a number
+Sarvam does not control. And it builds something real, though only the cheap half
+of what a second model needs. The mistake available to everyone arguing about
+this is to read the catalogue as the business. The business is the one model
+Sarvam owns, the languages no foreign lab will optimise for, voice sold by the
+minute, and inference under Indian law — and three of those four reach Sarvam
+only through a buyer who picked `sarvam-105b` over GLM, which nothing in the
+reasoning, code or tool-calling numbers yet gives them a reason to do. Token
+Factory is the right step and the easier of the two, and the 1.4 billion people
+this was undertaken for will judge it on the second training run, not on the
+catalogue.
 
 ---
 
