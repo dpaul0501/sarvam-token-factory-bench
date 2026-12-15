@@ -353,12 +353,80 @@ entry rather than a business. Headcount went from 550-plus in August 2025 to bet
 Sarvam: a model of its own worth serving, external customers paying list prices,
 and a cost advantage in the smaller Indian languages nobody else will build.
 
+## The expensive part is the part nobody can buy
+
+A foundation-model business compounds three things: infrastructure, data, and
+experiments. Token Factory buys the first outright and a slice of the second. It
+buys none of the third, and the third is where both the money and the advantage
+sit.
+
+Infrastructure answers one question — can you serve a hundred users or a hundred
+million, and at what cost per token — and Sarvam now has the best answer in
+India. A 99.7% cache hit on its own weights, a 65.8% price cut on its own model
+while imported prices held, cached input down to ₹0.25: that is a serving stack
+being tuned by people who understand it, under load, against a bill. Learning to
+run GLM and DeepSeek well is how you learn to run anything well, and the learning
+is real. It also has a ceiling. Serving teaches you to move weights and tokens
+efficiently. It does not teach you which weights to make.
+
+Compute, tokens and parameters are raw materials, and this article has now
+watched all three fail to produce the result. Sarvam has 4,096 H100s, a
+twelve-trillion-token run, and 105 billion parameters, and it still finishes
+below a model it resells on tool use, code and SQL. The advantage in this
+industry is a recipe: the training objective, the data mixture, the post-training
+stack, the RL environments, and the dozen tricks for scaling each of them that
+only show up when a run is already in flight. Most of that recipe is published.
+Anyone can read how GLM was post-trained. What nobody can read is the thousand
+small decisions between the paper and the checkpoint — which ablation to believe,
+which mixture to discard at 30% of the schedule, when a loss curve is a bug and
+when it is the data. That is execution, and it is bought only by running the
+experiments.
+
+Which is where the cost concentrates. The figure quoted for any frontier model is
+the final run, and the final run is the last line on the bill. Everything that
+chose its configuration — the ablations, the failed mixtures, the post-training
+attempts nobody shipped — comes before it and produces nothing you can sell. No
+lab publishes that ratio, so treat the claim as structural rather than measured:
+a team that can afford one run must get it right the first time, and getting it
+right the first time is the thing experiments buy. Sarvam has run once.
+
+Token Factory creates that tension and does not resolve it. The same accelerators
+cannot bill an enterprise and discard a failed data mixture in the same hour. A
+fleet earning revenue is a fleet with a utilisation target, and ablations are the
+first thing a utilisation target kills. The serving business pays for the GPUs
+and competes with the research for them, and which way that competition resolves
+is the single fact that will decide whether Sarvam's second model is better than
+its first. Nothing on the price list tells you.
+
+## Voice is the right bet about India and the wrong bet about the task
+
+The strongest thing in Sarvam's positioning is that it understood what Indians
+will do with a computer. Typing Telugu or Devanagari on a phone means a
+transliteration scheme or a layout almost nobody was taught; speaking requires
+neither. For the users this mission is actually about, voice is not a feature on
+top of the product — it is the only interface that was ever going to work. Sarvam
+built for that early, prices it by the minute, is the only one of the five
+providers here that prices Indian-language speech at all, and holds the one line
+on its rate card with volume tiers to sign. On the question of how India will
+reach a model, Sarvam is right and the American providers have not noticed the
+question exists.
+
+What the bet does not cover is what happens after the model has heard you. Voice
+is the interface; the task is still the task. An agent that understands a spoken
+Telugu complaint perfectly, then invents an approver's name and calls the payment
+API, has not helped anyone — and that is the measured behaviour, eight times in
+twelve, from the arm Sarvam ships for conversations. MMLU has the same blind
+spot from the other direction: it asks what a model knows, and the buyer is
+asking what it can finish. Both numbers sit one step away from the thing being
+purchased. Reaching the user in their own language and completing the user's work
+are separate engineering problems, and Sarvam has solved the first one better
+than anybody and has not yet solved the second.
+
 ## What would have to change
 
-Serving teaches kernels, numerics, scheduling and failure handling, and all of
-it transfers. What does not transfer is the part that destroys large training
-runs. Serving a 105B model is bound by memory bandwidth and barely touches the
-interconnect; a run across a thousand accelerators lives or dies on collective
+The specifics of what serving does not teach are worth naming, because they are
+the specifics that destroy large training runs. Serving a 105B model is bound by
+memory bandwidth and barely touches the interconnect; a run across a thousand accelerators lives or dies on collective
 communication across exactly that fabric. A loss spike seventy percent through
 the schedule, a straggler node, recovery from a stale checkpoint, designing a
 data mixture, building RL environments — none of these occur during inference.
